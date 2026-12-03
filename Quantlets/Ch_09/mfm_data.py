@@ -2,10 +2,10 @@
 mfm_data.py -- Incarcarea datelor pentru Capitolul 9 (MFM): volatilitate realizata
 ===================================================================================
   * read_market(symbol)     -- seria zilnica din data/market/
-  * daily_returns(name)     -- randamente log zilnice (in %), pe calendarul propriu al seriei
+  * daily_returns(name)     -- randamente logaritmice zilnice (in %), pe calendarul propriu al seriei
   * spy_intraday()          -- SPY, bare de 5 minute, doar sesiunea regulata din SUA (09:30-16:00, ora New York)
   * btc_intraday()          -- Bitcoin, bare de 5 minute, zile UTC complete (24 de ore)
-  * intraday_returns(P)     -- randamentele log de 5 minute ale fiecarei zile (in %)
+  * intraday_returns(P)     -- randamentele logaritmice de 5 minute ale fiecarei zile (in %)
 
 Conventii:
   * barele sunt etichetate cu ora de inceput; pretul unei bare = pretul de inchidere;

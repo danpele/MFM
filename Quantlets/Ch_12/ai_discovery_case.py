@@ -6,8 +6,8 @@ Ipoteza: prima de risc a varianței (VRP = IV - RV) prognozează randamentul în
   1. replicare pe eșantionul publicat (ian. 1990 -- dec. 2007), erori standard Hodrick (1992) ca în lucrare;
   2. același test pe eșantionul extins până la zi;
   3. test în afara eșantionului din ian. 2008: R^2_OS (Campbell & Thompson, 2008) și testul Clark--West.
-Definiții (BTZ, 2009): IV_t = VIX_t^2 / 12 la sfârșitul lunii; RV_t = suma randamentelor log (%) la pătrat din luna t;
-randamentul în exces = randamentul log lunar al S&P 500 minus TB3MS/12 (FRED), anualizat: (12/h) * suma pe h luni.
+Definiții (BTZ, 2009): IV_t = VIX_t^2 / 12 la sfârșitul lunii; RV_t = suma randamentelor logaritmice (%) la pătrat din luna t;
+randamentul în exces = randamentul logaritmic lunar al S&P 500 minus TB3MS/12 (FRED), anualizat: (12/h) * suma pe h luni.
 Limitare de date: RV din randamente zilnice, nu din randamente la 5 minute (indisponibile pentru 1990--2007).
 Ieșire: ai_discovery_case.json
 """
@@ -54,7 +54,7 @@ def nw_t(x, lags):
 
 def monthly_data():
     """Date lunare BTZ (2009): IV = VIX^2/12, RV = suma randamentelor zilnice (%) la patrat, VRP = IV - RV (ex ante),
-    randamentul in exces = randamentul log lunar S&P 500 minus TB3MS/12 (FRED)."""
+    randamentul in exces = randamentul logaritmic lunar S&P 500 minus TB3MS/12 (FRED)."""
     spx, vix = read('GSPC.INDX'), read('VIX.INDX')
     px = pd.concat([spx, vix], axis=1, keys=['spx', 'vix']).dropna().sort_index()
     cutoff = min(pd.Timestamp(END), px.index.max())

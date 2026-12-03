@@ -3,7 +3,7 @@ mfm_data.py -- Incarcarea datelor pentru Capitolul 18 (MFM): risc sistemic si re
 =====================================================================================
   * bank_price(key)      -- pretul ajustat zilnic al unei banci din data/market/
   * index_close(key)     -- indicii S&P 500, Euro Stoxx 50, BET si VIX (pret de inchidere)
-  * joint_returns(keys)  -- randamente log (%) intre date comune: intai join pe PRETURI in zilele comune, apoi
+  * joint_returns(keys)  -- randamente logaritmice (%) intre date comune: intai join pe PRETURI in zilele comune, apoi
                            randamente; un randament acopera mai multe sedinte cand o piata a fost deschisa intr-o zi
                            eliminata din intersectie (orizont variabil, nu exclusiv o zi)
   * bank_range_vol(keys) -- volatilitatea zilnica Parkinson din maximul si minimul zilei

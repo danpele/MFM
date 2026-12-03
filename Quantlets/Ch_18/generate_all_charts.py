@@ -4,7 +4,7 @@ Generator pentru toate graficele si cifrele din Capitolul 18: risc sistemic si r
 Toate graficele: fundal transparent, etichete ENG, legenda in afara, jos; fara serii sau text gri.
 Date zilnice de piata (data/market), 2010-2026: 6 banci americane, 5 banci europene, 2 banci romanesti (BVB),
 S&P 500, Euro Stoxx 50, BET, VIX. Scenariile istorice pentru bancile internationale incep in 2007.
-Conventie: randamente log zilnice in %; nivelul alpha = probabilitatea cozii (CoVaR 1%, MES 5%); pierderi pozitive.
+Conventie: randamente logaritmice zilnice in %; nivelul alpha = probabilitatea cozii (CoVaR 1%, MES 5%); pierderi pozitive.
 Cifrele sunt salvate in ch18_results.json (folosite de generatoarele de slide-uri).
 Modelarea Pietelor Financiare - Daniel Traian PELE
 """

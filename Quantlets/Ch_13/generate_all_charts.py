@@ -635,7 +635,7 @@ D_FROZEN_END = '2009-12-31'      # d al caracteristicii FFD ales doar pe date an
 
 
 def next_close_return(index):
-    """Decizia la inchiderea t, tranzactia la inchiderea t+1: pozitia cistiga randamentul log
+    """Decizia la inchiderea t, tranzactia la inchiderea t+1: pozitia cistiga randamentul logaritmic
     dintre inchiderile t+1 si t+2."""
     return np.log(spx).diff().shift(-2).reindex(index)
 
@@ -723,7 +723,7 @@ def fig_expected_max_sharpe():
 # FIG 12: Backtest overfitting: Sharpe in-sample vs out-of-sample
 # =============================================================================
 def btc_grid_returns():
-    """Randamentele log zilnice ale celor 1 284 de reguli long/cash (MA rapida, MA lenta, banda) pe BTC.
+    """Randamentele logaritmice zilnice ale celor 1 284 de reguli long/cash (MA rapida, MA lenta, banda) pe BTC.
     Decizia la inchiderea t, tranzactia la inchiderea t+1: pozitia cistiga randamentul dintre inchiderile
     t+1 si t+2 (semnal decalat cu doua zile fata de randamentul r_t = x_t - x_{t-1}).
     Semnalul lipseste (NaN) pana cand ambele medii exista; toate regulile incep in prima zi in care

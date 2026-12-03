@@ -164,6 +164,42 @@ def fig_loss_distribution():
     return dict(var1=v, es1=e, var2_5=v2, es2_5=e2, n_beyond=int((L >= v).sum()), N=len(L))
 
 
+def fig_return_distribution():
+    """The same VaR and ES read on the return distribution: the alpha-quantile q_alpha(X) = -VaR_alpha and the mean
+    of the returns below it, E[X | X <= q_alpha] = -ES_alpha, both in the left tail."""
+    r = rets['sp500']
+    v, e = hs_var_es(-r, 0.01)
+    v2, e2 = hs_var_es(-r, 0.025)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.4), gridspec_kw={'width_ratios': [1.3, 1]})
+    ax = axes[0]
+    bins = np.linspace(min(-12, np.floor(r.min())), max(8, np.ceil(r.max())), 161)
+    ax.hist(r, bins=bins, density=True, color=MainBlue, alpha=0.55, label='S&P 500 daily log returns, 2000-2026')
+    x = np.linspace(bins[0], bins[-1], 600)
+    ax.plot(x, stats.norm.pdf(x, r.mean(), r.std()), color=Orange, lw=1.2, label='Normal distribution, same mean and s.d.')
+    ax.axvspan(bins[0], -v, color=IDAred, alpha=0.12, lw=0, label='Worst 1% of days')
+    ax.axvline(-v, color=IDAred, lw=1.3, label=f'1% quantile = \u2212VaR 1% = \u2212{v:.2f}%')
+    ax.axvline(-e, color=IDAred, lw=1.3, ls='--', label=f'Mean below it = \u2212ES 1% = \u2212{e:.2f}%')
+    ax.set_xlim(bins[0], bins[-1])
+    ax.set_xlabel('Daily log return r (%)')
+    ax.set_ylabel('Density')
+    ax.set_title('Return distribution')
+    legend_outside_bottom(ax, 2, -0.2)
+    ax = axes[1]
+    lo = min(-12, np.floor(r.min()))
+    ax.hist(r[r < -2], bins=np.linspace(lo, -2, 51), color=MainBlue, alpha=0.55, label='Returns below \u22122%')
+    ax.axvline(-v, color=IDAred, lw=1.3, label='\u2212VaR 1%')
+    ax.axvline(-e, color=IDAred, lw=1.3, ls='--', label='\u2212ES 1%')
+    ax.axvline(-v2, color=Amber, lw=1.3, label=f'\u2212VaR 2.5% = \u2212{v2:.2f}%')
+    ax.axvline(-e2, color=Amber, lw=1.3, ls='--', label=f'\u2212ES 2.5% = \u2212{e2:.2f}%')
+    ax.set_xlabel('Daily log return (%)')
+    ax.set_ylabel('Number of days')
+    ax.set_title('Left tail of the returns')
+    legend_outside_bottom(ax, 2, -0.2)
+    plt.tight_layout()
+    save_fig('ch7_return_distribution')
+    return dict(var1=v, es1=e, var2_5=v2, es2_5=e2, q1=-v, n_below=int((r <= -v).sum()), N=len(r))
+
+
 # =============================================================================
 # 2. SUBADDITIVITY: the two-bond counterexample
 # =============================================================================
@@ -625,6 +661,7 @@ if __name__ == '__main__':
     t = summary_table()
     RES['table'] = {k: {c: (v if isinstance(v, str) else float(v)) for c, v in row.items()} for k, row in t.iterrows()}
     RES['loss_dist'] = fig_loss_distribution()
+    RES['ret_dist'] = fig_return_distribution()
     ex = bonds_example()
     RES['bonds'] = ex
     fig_subadditivity(ex)

@@ -2,7 +2,7 @@
 mfm_data.py -- Incarcarea datelor pentru Capitolul 2 (MFM): eficienta pietei
 ==========================================================================
   * load_close(name)   -- pretul de inchidere zilnic din data/market/ (sau cursul de referinta BNR)
-  * log_returns(name)  -- randamente log pe calendarul propriu al fiecarei serii
+  * log_returns(name)  -- randamente logaritmice pe calendarul propriu al fiecarei serii
   * MARKETS            -- piete dezvoltate, emergente/de frontiera, cripto si EUR/RON
 
 Conventii (ca in capitolele 0 si 1):

@@ -2,7 +2,7 @@ Name of QuantLet: 'MFM_ch6_seminar'
 
 Published in: 'Modelling Financial Markets (MFM)'
 
-Description: 'Seminar 6 of Modelling Financial Markets, student version: setup, data, helper functions and the solved exercises A1, A1 Extended, A2, A2 Extended, A3, B1, B1 Extended, B2, B2 Extended with code and output. The proposed exercises A4, A5, A6, B3, B4, B5, B6, C1, C2, C3 are not solved here (an empty code cell where they need code); their solutions are discussed in the seminar.'
+Description: 'Seminar 6 of Modelling Financial Markets, student version: setup, data, helper functions and the solved exercises A1, A1 Extended, A2, A2 Extended, A3, B1 Extended, B2, B2 Extended with code and output. The proposed exercises A4, A5, A6, B1, B3, B4, B5, B6, C1, C2, C3 are not solved here (an empty code cell where they need code); their solutions are discussed in the seminar.'
 
 Keywords: 'tail dependence, copula goodness of fit, DCC, bootstrap, Forbes-Rigobon, contagion, Bitcoin, BET, market integration'
 

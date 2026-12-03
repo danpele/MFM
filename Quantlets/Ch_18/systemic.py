@@ -7,7 +7,7 @@ systemic.py -- Masurile de risc sistemic din Capitolul 18 (MFM)
   * var_fit / gfevd / spillover_table -- conectivitatea Diebold-Yilmaz (VAR + descompunerea generalizata a dispersiei)
   * lasso_qr_gacv                -- regresie cuantila penalizata L1 cu lambda ales prin GACV (Financial Risk Meter)
 
-Conventii: randamente log zilnice in %; X = randament, pierderea L = -X; nivelul alpha = probabilitatea cozii.
+Conventii: randamente logaritmice zilnice in %; X = randament, pierderea L = -X; nivelul alpha = probabilitatea cozii.
 Modelarea Pietelor Financiare - Daniel Traian PELE
 """
 

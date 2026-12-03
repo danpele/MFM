@@ -844,7 +844,7 @@ def fig_cs_pdv_vix(vix, fit, scores):
 
 
 def fig_cs_pdv_kernels(params):
-    """Figure 3.1 / B.1 replicat: ponderile zilnice K(i dt) dt ale celor doi nuclei, scala log-log."""
+    """Figure 3.1 / B.1 replicat: ponderile zilnice K(i dt) dt ale celor doi nuclei, scala dublu logaritmică."""
     lag = np.arange(1, PDV_LAGS)
     p3 = PDV_TABLE3_VIX
     fig, ax = plt.subplots(figsize=(6.4, 3.2))

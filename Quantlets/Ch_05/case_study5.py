@@ -3,7 +3,7 @@ case_study5.py -- Capitolul 5, studiul de caz: modele bazate pe un cvasi-scor (B
 ==============================================================================================================
 Replicarea Sectiunii 5.1 din lucrare pe cele 11 actiuni din data/market care erau in S&P 500 in februarie 2019
 si au cel putin 4000 de randamente zilnice in fereastra 3 ianuarie 1995 (sau mai tarziu) -- 28 februarie 2019.
-  * randamente log zilnice in procente (adjusted_close), medie AR(1) (nota 6 din lucrare);
+  * randamente logaritmice zilnice in procente (adjusted_close), medie AR(1) (nota 6 din lucrare);
   * X_t = VIX_t^2 / 252 (patratul VIX convertit la orizont zilnic), preturile unite cu VIX pe zilele comune;
   * QSD GARCH(1,1)-t, ec. (31) cu Psi din ec. (32), c = 1000, zeta in (-1, 1/2), inovatii Student-t
     standardizate cu 1/xi grade de libertate; GARCH(1,1)-t (zeta = 0) si Beta-t-GARCH (zeta = xi);
@@ -40,7 +40,7 @@ QSD = {}
 
 
 def qsd_data(ticker):
-    """Randamente log (%) ale actiunii si X_t = VIX_t^2/252, pe zilele comune (join pe preturi)."""
+    """Randamente logaritmice (%) ale actiunii si X_t = VIX_t^2/252, pe zilele comune (join pe preturi)."""
     p = read_market(f'{ticker}.US')['adjusted_close'].rename('p')
     v = read_market('VIX.INDX')['close'].rename('vix')
     df = pd.concat([p, v], axis=1, join='inner').loc[:QSD_END].dropna()

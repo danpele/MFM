@@ -1,0 +1,15 @@
+Name of QuantLet: 'MFM_ch7_return_distribution'
+
+Published in: 'Modelling Financial Markets (MFM)'
+
+Description: 'Daily log returns of the S&P 500 (2000-2026) with VaR and Expected Shortfall marked in the left tail: the 1% and 2.5% quantiles (-VaR) and the mean return below them (-ES).'
+
+Keywords: 'value-at-risk, expected shortfall, return distribution, quantile, left tail, S&P 500'
+
+Author: 'Daniel Traian Pele'
+
+Submitted: 'Tuesday, 22 September 2026'
+
+Datafile: 'Daily market data of the course: S&P 500, BET, Bitcoin, gold (USD per troy ounce), SPY, TLT, GLD and eight Bucharest Stock Exchange blue chips; EUR/RON official reference rate of the National Bank of Romania'
+
+Output: 'ch7_return_distribution.pdf'

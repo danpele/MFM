@@ -1,7 +1,7 @@
 """
 mfm_tsfm.py -- date, modele de baza, modele fundationale si teste pentru Capitolul 14
 ====================================================================================
-  * load_returns(name)  -- randamente log zilnice in %: S&P 500, Bitcoin, BET (data/market)
+  * load_returns(name)  -- randamente logaritmice zilnice in %: S&P 500, Bitcoin, BET (data/market)
   * load_rv()           -- varianta realizata zilnica a SPY (suma patratelor randamentelor la 5 minute, %^2)
   * fm_forecast(...)    -- prognoze zero-shot la o zi: Chronos-2, Chronos-Bolt (small), TimesFM-2.5
   * baseline: medie istorica, AR(1), GARCH(1,1)-t, HS, FHS, HAR-RV, LSTM

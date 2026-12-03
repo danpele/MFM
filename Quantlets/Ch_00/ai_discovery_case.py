@@ -2,7 +2,7 @@
 ai_discovery_case.py -- Capitolul 0, sectiunea "AI for Scientific Discovery": mini-caz
 =====================================================================================
 Ipoteza: indicele ponderat cu capitalizarea (SPY) bate indicele echiponderat (RSP) -- o prima de concentrare.
-H0: E[d_t] = 0, d_t = r_SPY,t - r_RSP,t (randamente log zilnice din preturile ajustate, join pe zilele comune).
+H0: E[d_t] = 0, d_t = r_SPY,t - r_RSP,t (randamente logaritmice zilnice din preturile ajustate, join pe zilele comune).
 Test: t Newey-West pe esantionul complet si pe doua sub-esantioane (robustete la alegerea ferestrei).
 Iesire: ai_discovery_case.json
 Modelarea Pietelor Financiare - Daniel Traian PELE

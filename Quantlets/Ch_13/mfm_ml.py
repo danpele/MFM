@@ -113,7 +113,7 @@ def exact_local_whittle(x, m=None, alpha=0.65):
 # ETICHETARE: METODA CELOR TREI BARIERE
 # =============================================================================
 def get_daily_vol(close, span=50):
-    """Volatilitatea EWMA: radacina patrata a mediei EWMA a abaterilor patratice ale randamentelor log zilnice."""
+    """Volatilitatea EWMA: radacina patrata a mediei EWMA a abaterilor patratice ale randamentelor logaritmice zilnice."""
     return np.log(close).diff().ewm(span=span).std()
 
 

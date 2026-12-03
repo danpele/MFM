@@ -2,7 +2,7 @@
 mfm_data.py -- Datele pentru Capitolul 12 (MFM): optiuni si suprafata de volatilitate
 ===================================================================================
   * load_close(name)      -- pretul zilnic din data/market/ (S&P 500, SPY, Bitcoin, VIX, VIX9D, VIX3M, VVIX)
-  * log_returns(name)     -- randamente log pe calendarul propriu al seriei
+  * log_returns(name)     -- randamente logaritmice pe calendarul propriu al seriei
   * spy_open_close()      -- deschiderea si inchiderea zilnica SPY (acelasi raport, neafectat de ajustari)
   * deribit_chain()       -- lantul de optiuni BTC de pe Deribit (instantaneu datat, ch12_deribit_snapshot.csv)
   * dvol_history()        -- indicele de volatilitate implicita DVOL (Deribit) pentru Bitcoin

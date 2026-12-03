@@ -29,7 +29,7 @@ from mfm_data import log_returns   # noqa: E402
 ALPHA = 0.01
 d = pd.read_csv(os.path.join(HERE, 'ch7_rolling_sp500.csv'), index_col='date', parse_dates=True).loc['2006-01-01':]
 r = log_returns('sp500')
-max_gap = float((d["loss"] + 100 * r.reindex(d.index)).abs().max())  # pierderea = -100 x randamentul log
+max_gap = float((d["loss"] + 100 * r.reindex(d.index)).abs().max())  # pierderea = -100 x randamentul logaritmic
 
 # GARCH cu socuri Normale: ES din aceeasi medie si volatilitate ca VaR-ul salvat
 z = stats.norm.ppf(1 - ALPHA)

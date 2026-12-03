@@ -6,7 +6,7 @@ Ipoteza testata: lansarea ETF-urilor spot pe Bitcoin (11 ian. 2024) a integrat B
   * diferenta de corelatii, cu interval bootstrap pe blocuri circulare (blocuri de 20 de zile, 5000 de replicari)
   * scanare a datei de ruptura: statistica z Fisher intre 500 de zile comune inainte si 500 dupa fiecare data
     candidat; data ETF este comparata cu data aleasa de date (ruptura cea mai puternica)
-Datele: data/market (Bitcoin, S&P 500), join pe PRETURI in zilele comune, apoi randamente log.
+Datele: data/market (Bitcoin, S&P 500), join pe PRETURI in zilele comune, apoi randamente logaritmice.
 Iesire: ai_discovery_case.json si graficul charts/ch16_ai_zscan (statistica z pe datele candidate)
 """
 

@@ -2,7 +2,7 @@
 mfm_data.py -- Incarcarea datelor pentru Capitolul 6 (MFM): volatilitate multivariata si dependenta
 =================================================================================================
   * load_price(name)          -- pretul zilnic (ETF/actiuni: adjusted_close; indici/cripto: close)
-  * joint_returns(names, ...) -- JOIN pe preturi in zilele comune, APOI randamente log (regula pentru analize comune)
+  * joint_returns(names, ...) -- JOIN pe preturi in zilele comune, APOI randamente logaritmice (regula pentru analize comune)
   * weekly_returns(names,...) -- preturi comune de vineri (ultima zi de tranzactionare a saptamanii), apoi randamente
 
 Conventii: indicii si actiunile doar in zilele lucratoare, fara zilele cu pret identic cu ziua precedenta si

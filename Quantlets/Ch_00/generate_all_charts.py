@@ -639,7 +639,7 @@ def data_pitfall():
 
 
 # =============================================================================
-# FIG: Istoria BVB - BET 1997-2011, BET-XT din 2011, BET-TR din 2014 (scara log)
+# FIG: Istoria BVB - BET 1997-2011, BET-XT din 2011, BET-TR din 2014 (scara logaritmică)
 # =============================================================================
 def fig_bvb_history():
     """BET index 1997-2026 on a log scale, official closing values, with events marked."""
