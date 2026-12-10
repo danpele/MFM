@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261016e">
-<link rel="stylesheet" href="interactive.css?v=20261106c">
+<link rel="stylesheet" href="interactive.css?v=20261210a">
 <script>window.MFM_LANG = 'ro';</script>
-<link rel="preload" as="script" href="ch9.js?v=20261106c">
+<link rel="preload" as="script" href="ch9.js?v=20261210a">
 <script>
 (function (early, page, rest) {
   'use strict';
@@ -34,7 +34,7 @@
   early.forEach(src => add(src, 0, r => { ok = ok && r; left--; go(); }, false));
   if (!parsed) document.addEventListener('DOMContentLoaded', () => { parsed = true; go(); });
   go();
-})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch9_data.js?v=20261106c", "ch9_text_ro.js?v=20261106c", "common.js?v=20261109m"], "ch9.js?v=20261106c", []);
+})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch9_data.js?v=20261210a", "ch9_text_ro.js?v=20261210a", "common.js?v=20261109m"], "ch9.js?v=20261210a", []);
 </script>
 </head>
 <body>
@@ -68,8 +68,8 @@
 <section class="blk" id="rv-series">
   <h3>Volatilitatea realizată zilnică: SPY și Bitcoin</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=13" target="_blank" rel="noopener"><img src="slides/ch9_rv_series_ro.jpg" alt="Slide-ul 12: Volatilitatea realizată zilnică: SPY și Bitcoin" loading="lazy"></a>
-      <figcaption>Slide-ul 12</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=14" target="_blank" rel="noopener"><img src="slides/ch9_rv_series_ro.jpg" alt="Slide-ul 13: Volatilitatea realizată zilnică: SPY și Bitcoin" loading="lazy"></a>
+      <figcaption>Slide-ul 13</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="rs-k">Cele mai volatile zile excluse din medie: <b id="rs-k-v"></b></label><input type="range" id="rs-k" min="0" max="100" step="1" value="0"></div><button class="btn play" id="rs-play" type="button"></button></div><div class="charts "><div class="chart" id="rs-chart"></div></div><ul class="out" id="rs-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Volatilitatea SPY calculată din RV medie este 12,9% pe an, iar mediana zilnică 9,7%. Cît scade prima valoare dacă excludem cele mai volatile 20 de zile?</div>
@@ -78,18 +78,18 @@
 <section class="blk" id="overnight">
   <h3>Riscul intraday și riscul peste noapte</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=15" target="_blank" rel="noopener"><img src="slides/ch9_overnight_ro.jpg" alt="Slide-ul 14: Riscul intraday și riscul peste noapte" loading="lazy"></a>
-      <figcaption>Slide-ul 14</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=16" target="_blank" rel="noopener"><img src="slides/ch9_overnight_ro.jpg" alt="Slide-ul 15: Riscul intraday și riscul peste noapte" loading="lazy"></a>
+      <figcaption>Slide-ul 15</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="on-g">Agregarea</label><select id="on-g"><option value="year" selected>Pe ani</option><option value="quarter">Pe trimestre</option><option value="month">Pe luni</option></select></div><div class="ctl"><label for="on-c">Factorul de scalare c al RV intraday: <b id="on-c-v"></b></label><input type="range" id="on-c" min="1" max="2" step="0.01" value="1"></div><button class="btn play" id="on-play" type="button"></button></div><div class="charts "><div class="chart" id="on-chart"></div></div><ul class="out" id="on-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Volatilitatea calculată din RV intraday medie este 12,9% pe an. Dacă înmulțim fiecare RV intraday cu c = 1,62, aproximativ cît devine această volatilitate?</div>
   <details><summary>Răspuns</summary><p>Circa 16,4%: volatilitatea se înmulțește cu √1,62, deci 12,9% × √1,62 ≈ 16,4% (readout-ul arată 16,5%, fiindcă pornește de la 12,93% nerotunjit). Valoarea 20,9% aplică factorul varianței direct volatilității; 10,1% este volatilitatea componentei overnight. Randamentele peste noapte aduc 38% din varianța zilnică SPY; scalarea egalează mediile varianțelor, nu reconstruiește componenta overnight a fiecărei zile.</p></details>
 </section><h2 class="sec" id="s-noise">Zgomotul de microstructură</h2>
 <section class="blk" id="signature">
-  <h3>Signature plot-ul pe date reale</h3>
+  <h3>Graficul de semnătură pe date reale</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=21" target="_blank" rel="noopener"><img src="slides/ch9_signature_ro.jpg" alt="Slide-ul 20: Signature plot-ul pe date reale" loading="lazy"></a>
-      <figcaption>Slide-ul 20</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=26" target="_blank" rel="noopener"><img src="slides/ch9_signature_ro.jpg" alt="Slide-ul 25: Graficul de semnătură pe date reale" loading="lazy"></a>
+      <figcaption>Slide-ul 25</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="sg-y">Perioada</label><select id="sg-y"><option value="all" selected>Tot eșantionul</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></div><div class="ctl"><label for="sg-w">Zgomot i.i.d. adăugat, abaterea standard ω: <b id="sg-w-v"></b></label><input type="range" id="sg-w" min="0" max="0.05" step="0.001" value="0"></div><button class="btn play" id="sg-play" type="button"></button></div><div class="charts "><div class="chart" id="sg-s"></div><div class="chart" id="sg-b"></div></div><ul class="out" id="sg-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> În aproximația cu 78 de intervale pe zi, ce abatere standard ω a zgomotului independent adăugat logaritmilor prețurilor ridică volatilitatea SPY la 5 minute de la 12,9% la aproximativ 14,0% pe an?</div>
@@ -98,8 +98,8 @@
 <section class="blk" id="jumps">
   <h3>Zile cu salt: SPY și Bitcoin</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=26" target="_blank" rel="noopener"><img src="slides/ch9_jumps_ro.jpg" alt="Slide-ul 25: Zile cu salt: SPY și Bitcoin" loading="lazy"></a>
-      <figcaption>Slide-ul 25</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=31" target="_blank" rel="noopener"><img src="slides/ch9_jumps_ro.jpg" alt="Slide-ul 30: Zile cu salt: SPY și Bitcoin" loading="lazy"></a>
+      <figcaption>Slide-ul 30</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="jp-a">Nivelul testului α: <b id="jp-a-v"></b></label><input type="range" id="jp-a" min="0" max="6" step="1" value="4"></div><div class="ctl"><label for="jp-m">Testarea multiplă</label><select id="jp-m"><option value="none" selected>Fără corecție</option><option value="bh">Benjamini–Hochberg, FDR = α</option></select></div><button class="btn play" id="jp-play" type="button"></button></div><div class="charts "><div class="chart" id="jp-chart"></div></div><ul class="out" id="jp-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Dacă niciuna dintre cele 1 489 de zile SPY nu conține salturi și fiecare test respinge eronat cu probabilitatea de 5%, cîte respingeri false avem în medie, înaintea corecției pentru testarea multiplă?</div>
@@ -108,8 +108,8 @@
 <section class="blk" id="distributions">
   <h3>Distribuții: log RV și randamente standardizate</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=33" target="_blank" rel="noopener"><img src="slides/ch9_distributions_ro.jpg" alt="Slide-ul 32: Distribuții: log RV și randamente standardizate" loading="lazy"></a>
-      <figcaption>Slide-ul 32</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=41" target="_blank" rel="noopener"><img src="slides/ch9_distributions_ro.jpg" alt="Slide-ul 40: Distribuții: log RV și randamente standardizate" loading="lazy"></a>
+      <figcaption>Slide-ul 40</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ds-m">Activul</label><select id="ds-m"><option value="spy" selected>SPY</option><option value="btc">Bitcoin</option></select></div><div class="ctl"><label for="ds-lam">Parametrul Box–Cox λ (0: logaritm, 1: nivel): <b id="ds-lam-v"></b></label><input type="range" id="ds-lam" min="0" max="1" step="0.05" value="0"></div><button class="btn play" id="ds-play" type="button"></button></div><div class="charts "><div class="chart" id="ds-l"></div><div class="chart" id="ds-r"></div></div><ul class="out" id="ds-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pentru SPY, asimetria log RV este 0,29 la λ = 0. Aproximativ cît devine dacă mutăm parametrul Box–Cox la λ = 1?</div>
@@ -118,8 +118,8 @@
 <section class="blk" id="persistence">
   <h3>Persistența volatilității realizate</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=35" target="_blank" rel="noopener"><img src="slides/ch9_acf_ro.jpg" alt="Slide-ul 34: Persistența volatilității realizate" loading="lazy"></a>
-      <figcaption>Slide-ul 34</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=43" target="_blank" rel="noopener"><img src="slides/ch9_acf_ro.jpg" alt="Slide-ul 42: Persistența volatilității realizate" loading="lazy"></a>
+      <figcaption>Slide-ul 42</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ac-c">Comparația</label><select id="ac-c"><option value="none" selected>Fără</option><option value="ar1">AR(1) cu ρ</option><option value="har">log-HAR estimat (SPY)</option></select></div><div class="ctl"><label for="ac-r">ρ al AR(1): <b id="ac-r-v"></b></label><input type="range" id="ac-r" min="0.3" max="0.99" step="0.01" value="0.64"></div><button class="btn play" id="ac-play" type="button"></button></div><div class="charts "><div class="chart" id="ac-chart"></div></div><ul class="out" id="ac-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Autocorelația log RV pentru SPY este 0,64 la lagul 1. Cît ar fi la lagul 22 pentru un AR(1) cu aceeași autocorelație la lagul 1?</div>
@@ -128,8 +128,8 @@
 <section class="blk" id="vix">
   <h3>Volatilitatea implicită față de cea realizată</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=37" target="_blank" rel="noopener"><img src="slides/ch9_vix_ro.jpg" alt="Slide-ul 36: Volatilitatea implicită față de cea realizată" loading="lazy"></a>
-      <figcaption>Slide-ul 36</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=62" target="_blank" rel="noopener"><img src="slides/ch9_vix_ro.jpg" alt="Slide-ul 61: Volatilitatea implicită față de cea realizată" loading="lazy"></a>
+      <figcaption>Slide-ul 61</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="vx-h">Orizontul volatilității realizate (zile de tranzacționare): <b id="vx-h-v"></b></label><input type="range" id="vx-h" min="5" max="63" step="1" value="21"></div><div class="ctl"><label for="vx-t">Data: <b id="vx-t-v"></b></label><input type="range" id="vx-t" min="0" max="1468" step="1" value="1467"></div><button class="btn play" id="vx-play" type="button"></button></div><div class="charts "><div class="chart" id="vx-l"></div><div class="chart" id="vx-r"></div></div><ul class="out" id="vx-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> VIX depășește volatilitatea realizată în următoarele 21 de zile de tranzacționare în 88% din zile. Este suficient acest procent, singur, pentru a stabili că diferența medie este pozitivă?</div>
@@ -138,8 +138,8 @@
 <section class="blk" id="forecasts">
   <h3>Prognozele în timp</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=52" target="_blank" rel="noopener"><img src="slides/ch9_oos_ro.jpg" alt="Slide-ul 51: Prognozele în timp" loading="lazy"></a>
-      <figcaption>Slide-ul 51</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=54" target="_blank" rel="noopener"><img src="slides/ch9_oos_ro.jpg" alt="Slide-ul 53: Prognozele în timp" loading="lazy"></a>
+      <figcaption>Slide-ul 53</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="oo-l">Funcția de pierdere</label><select id="oo-l"><option value="qlike" selected>QLIKE</option><option value="mse">MSE</option></select></div><div class="ctl"><label for="oo-t">Evaluarea începe în: <b id="oo-t-v"></b></label><input type="range" id="oo-t" min="0" max="48" step="1" value="0"></div><button class="btn play" id="oo-play" type="button"></button></div><div class="charts "><div class="chart" id="oo-f"></div><div class="chart" id="oo-c"></div></div><ul class="out" id="oo-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Dacă evaluarea SPY începe în ianuarie 2024, cu aproximativ cît este QLIKE mediu al log-HAR mai mic decît al GARCH(1,1)-t, raportat la GARCH?</div>
@@ -148,8 +148,8 @@
 <section class="blk" id="rough">
   <h3>Scalarea incrementelor log-volatilității</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=57" target="_blank" rel="noopener"><img src="slides/ch9_rough_ro.jpg" alt="Slide-ul 56: Scalarea incrementelor log-volatilității" loading="lazy"></a>
-      <figcaption>Slide-ul 56</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=76" target="_blank" rel="noopener"><img src="slides/ch9_rough_ro.jpg" alt="Slide-ul 75: Scalarea incrementelor log-volatilității" loading="lazy"></a>
+      <figcaption>Slide-ul 75</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ro-a">Lagurile Δ folosite în regresie: <b id="ro-a-v"></b></label><input type="range" id="ro-a" min="1" max="20" step="1" value="1"></div><button class="btn play" id="ro-play" type="button"></button></div><div class="charts "><div class="chart" id="ro-m"></div><div class="chart" id="ro-z"></div></div><ul class="out" id="ro-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Cum se schimbă Ĥ pentru SPY dacă regresia folosește doar lagurile de la 5 la 30 de zile?</div>
@@ -158,8 +158,8 @@
 <section class="blk" id="ml-vs-har">
   <h3>Studiu de caz: cîștigurile pe orizonturi</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=62" target="_blank" rel="noopener"><img src="slides/ch9_csv_horizons_ro.jpg" alt="Slide-ul 61: Studiu de caz: cîștigurile pe orizonturi" loading="lazy"></a>
-      <figcaption>Slide-ul 61</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=66" target="_blank" rel="noopener"><img src="slides/ch9_csv_horizons_ro.jpg" alt="Slide-ul 65: Studiu de caz: cîștigurile pe orizonturi" loading="lazy"></a>
+      <figcaption>Slide-ul 65</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="cs-m">Modelul evidențiat</label><select id="cs-m"><option value="HAR-X">HAR-X (OLS, all predictors)</option><option value="LogHAR">log-HAR</option><option value="LevHAR">HAR with leverage</option><option value="SHAR">SHAR</option><option value="HARQ">HARQ</option><option value="RR">Ridge</option><option value="LA">Lasso</option><option value="EN">Elastic net</option><option value="A-LA">Adaptive lasso</option><option value="P-LA">Post-lasso</option><option value="BG">Bagging</option><option value="RF">Random forest</option><option value="GB">Gradient boosting</option><option value="NN1_1">NN 1 layer, 1 fit</option><option value="NN10_1">NN 1 layer, 10 fits</option><option value="NN1_2">NN 2 layers, 1 fit</option><option value="NN10_2" selected>NN 2 layers, 10 fits</option><option value="NN1_3">NN 3 layers, 1 fit</option><option value="NN10_3">NN 3 layers, 10 fits</option><option value="NN1_4">NN 4 layers, 1 fit</option><option value="NN10_4">NN 4 layers, 10 fits</option></select></div><button class="btn play" id="cs-play" type="button"></button></div><div class="charts "><div class="chart" id="cs-chart"></div></div><ul class="out" id="cs-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> La orizontul de o lună, cu toți cei 12 predictori, random forest are MSE egal cu 0,604 din MSE al HAR. Cu cît este mai mic MSE-ul său, raportat la HAR?</div>
@@ -168,8 +168,8 @@
 <section class="blk" id="partial">
   <h3>Studiu de caz: pierderea în funcție de prag, SPY și Bitcoin</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=65" target="_blank" rel="noopener"><img src="slides/ch9_partial_q_ro.jpg" alt="Slide-ul 64: Studiu de caz: pierderea în funcție de prag, SPY și Bitcoin" loading="lazy"></a>
-      <figcaption>Slide-ul 64</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol9_volatilitate_realizata.pdf#page=70" target="_blank" rel="noopener"><img src="slides/ch9_partial_q_ro.jpg" alt="Slide-ul 69: Studiu de caz: pierderea în funcție de prag, SPY și Bitcoin" loading="lazy"></a>
+      <figcaption>Slide-ul 69</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="pv-k">Cele mai volatile zile excluse din evaluare: <b id="pv-k-v"></b></label><input type="range" id="pv-k" min="0" max="30" step="1" value="0"></div><button class="btn play" id="pv-play" type="button"></button></div><div class="charts "><div class="chart" id="pv-m"></div><div class="chart" id="pv-q"></div></div><ul class="out" id="pv-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pentru SPY, SV-HAR are MSE egal cu 0,908 din MSE al RV-HAR. Ce se întîmplă cu acest raport dacă excludem din evaluare cele 10 zile cu cea mai mare RV, păstrînd prognozele deja calculate?</div>
