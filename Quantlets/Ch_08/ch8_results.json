@@ -9890,5 +9890,59 @@
    "T": 104
   },
   "conformal": {}
+ },
+ "flow_charts": {
+  "sign": {
+   "day": "2018-10-10",
+   "ret": -3.341640460506312,
+   "loss": 3.341640460506312,
+   "var": 1.4895934134507345,
+   "breaches_in_window": 1,
+   "T": 86
+  },
+  "elicit_parts": {
+   "q": 1.963243161477561,
+   "es": 2.823871251815408,
+   "v_min": 1.96,
+   "fz_v": 1.96,
+   "fz_e": 2.8183333333333334
+  },
+  "assets": {
+   "sp500": {
+    "start": "2007-01-03",
+    "end": "2026-09-18",
+    "T": 4959,
+    "available_days": 4959,
+    "unavailable_days": 0
+   },
+   "bet": {
+    "start": "2007-01-03",
+    "end": "2026-09-18",
+    "T": 4937,
+    "available_days": 4937,
+    "unavailable_days": 0
+   },
+   "btc": {
+    "start": "2017-06-14",
+    "end": "2026-09-18",
+    "T": 3384,
+    "available_days": 1724,
+    "unavailable_days": 1660
+   },
+   "eurron": {
+    "start": "2009-06-11",
+    "end": "2026-09-18",
+    "T": 4352,
+    "available_days": 4332,
+    "unavailable_days": 20
+   }
+  },
+  "conf_path": {
+   "covid_split": 6,
+   "covid_aci": 4,
+   "covid_T": 50,
+   "covid_inf": 37,
+   "alpha_min": 0.0009000000000003068
+  }
  }
 }

@@ -69,7 +69,11 @@ def save_fig(name):
     # Local geometry for the final full-width chart boxes; numerical code is unchanged.
     boxes = {'ch8_sem_c3_esr': (410, 94), 'ch8_sem_a8_mass': (410, 95), 'ch8_sem_b8_mcs': (410, 95), 'ch8_kupiec_curve': (240, 175), 'ch8_murphy': (240, 175),
              'ch8_elicitability': (410, 108), 'ch8_sem_a10_aci': (410, 103),
-             'ch8_sem_b4_conformal': (410, 103), 'ch8_sem_b3_null': (410, 132)}
+             'ch8_sem_b4_conformal': (410, 103), 'ch8_sem_b3_null': (410, 132),
+             # 10 Dec 2026 (teaching-flow revision): charts with text below them, and the new column charts
+             'ch8_four_assets': (408.2, 138.0), 'ch8_conformal_path': (408.2, 122.0),
+             'ch8_conformal_path_returns': (408.2, 160.5), 'ch8_sign_convention': (236.8, 160.0),
+             'ch8_elicitability_pinball': (236.8, 150.0), 'ch8_elicitability_fz0': (236.8, 150.0)}
     if name in boxes:
         slide_fit.SIZES[name] = boxes[name]
     os.makedirs(CHART_DIR, exist_ok=True)
@@ -583,8 +587,8 @@ def fig_four_assets():
         out[name]=dict(start=str(df.index[0].date()),end=str(df.index[-1].date()),T=len(df),
                        available_days=int(available.sum()),unavailable_days=missing)
     handles,labels=axs[0,0].get_legend_handles_labels()
-    fig.legend(handles,labels,loc='lower center',ncol=3,frameon=False,fontsize=8)
-    fig.tight_layout(rect=(0,.08,1,1))
+    axs[1,0].legend(handles,labels,loc='upper center',bbox_to_anchor=(1.1,-0.32),ncol=3,frameon=False,fontsize=8)
+    fig.tight_layout(h_pad=0.6)
     save_fig('ch8_four_assets')
     return out
 
@@ -1111,6 +1115,77 @@ def fig_conformal_path_returns():
 def returns_charts():
     return dict(four_assets=fig_four_assets_returns(), sp500=fig_sp500_var_returns(), covid=fig_covid_zoom_returns(),
                 conformal=fig_conformal_path_returns())
+
+
+# =============================================================================
+# 10 Dec 2026 (teaching-flow revision): the sign convention shown once, on one day; the two elicitability panels
+# as separate charts (pinball next to the VaR slide, FZ0 next to the FZ0 slide)
+# =============================================================================
+def fig_sign_convention(a='2018-08-01', b='2018-11-30', day='2018-10-10'):
+    df = fc('sp500')[0]['GARCH-EVT'].loc[a:b]
+    r, L, v = -100 * df['L'], 100 * df['L'], 100 * df['VaR1']
+    d = pd.Timestamp(day)
+    fig, axs = plt.subplots(2, 1, figsize=(4.2, 3.6), sharex=True)
+    ax = axs[0]
+    ax.bar(r.index, r, color=Orange, alpha=.6, width=1.0, label='Daily log return $r_t$')
+    ax.plot(v.index, -v, color=IDAred, lw=1.0, label='$-$VaR 1% (GARCH-EVT)')
+    ax.axhline(0, color='black', lw=.4)
+    ax.set_ylabel('Return (%)')
+    ax = axs[1]
+    ax.bar(L.index, L, color=Orange, alpha=.6, width=1.0, label='Daily loss $L_t=-r_t$')
+    ax.plot(v.index, v, color=MainBlue, lw=1.0, label='VaR 1% (GARCH-EVT)')
+    ax.axhline(0, color='black', lw=.4)
+    ax.set_ylabel('Loss (%)')
+    for ax, y in ((axs[0], r.loc[d]), (axs[1], L.loc[d])):
+        ax.axvline(d, color=Navy, ls='--', lw=.8)
+        ax.plot([d], [y], 'o', color=MainBlue, ms=4, zorder=4)
+    axs[1].plot([], [], 'o', color=MainBlue, ms=4, label=f'Breach on {d.strftime("%d %b %Y")}')
+    axs[1].xaxis.set_major_formatter(mdates.DateFormatter('%b %Y'))
+    h1, l1 = axs[0].get_legend_handles_labels()
+    h2, l2 = axs[1].get_legend_handles_labels()
+    axs[1].legend(h1 + h2, l1 + l2, loc='upper center', bbox_to_anchor=(0.5, -0.25), ncol=2, frameon=False)
+    save_fig('ch8_sign_convention')
+    return dict(day=day, ret=float(r.loc[d]), loss=float(L.loc[d]), var=float(v.loc[d]),
+                breaches_in_window=int((L > v).sum()), T=len(r))
+
+
+def fig_elicitability_parts(nu=4, a=0.025, n=2_000_000, seed=3):
+    rng = np.random.default_rng(seed)
+    L = rng.standard_t(nu, n) * np.sqrt((nu - 2) / nu)
+    q_true, es_true = M.t_std_q(nu, a), M.t_std_es(nu, a)
+    vs = np.linspace(1.2, 3.6, 121)
+    m_plus = np.array([np.mean(np.maximum(L - v, 0)) for v in vs])
+    pin = m_plus - a * (np.mean(L) - vs)
+    fig, ax = plt.subplots(figsize=(4.0, 3.0))
+    ax.plot(vs, pin, color=MainBlue, label='Expected pinball loss')
+    ax.axvline(q_true, color=IDAred, ls='--', lw=0.9, label=f'True VaR 2.5% = {q_true:.2f}')
+    ax.set_xlabel('Reported VaR v')
+    ax.set_ylabel('Expected loss')
+    legend_outside_bottom(ax, ncol=1, y=-0.2)
+    plt.tight_layout()
+    save_fig('ch8_elicitability_pinball')
+    es_grid = np.linspace(1.6, 5.0, 121)
+    V, E = np.meshgrid(vs, es_grid)
+    FZ = np.interp(V, vs, m_plus) / (a * E) + V / E + np.log(E) - 1
+    FZ = np.where(E >= V, FZ, np.nan)
+    fig, ax = plt.subplots(figsize=(4.0, 3.0))
+    cs = ax.contour(V, E, FZ, levels=np.nanquantile(FZ, [0.01, 0.03, 0.08, 0.15, 0.3, 0.5]), colors=MainBlue,
+                    linewidths=0.8)
+    ax.clabel(cs, manual=[(2.1, 3.0), (2.5, 4.4)], fontsize=7, fmt='%.3f', inline_spacing=7)
+    i = np.nanargmin(FZ)
+    ax.plot(V.flat[i], E.flat[i], 'o', color=Forest, ms=5, label='Minimum of expected FZ0')
+    ax.plot(q_true, es_true, 'x', color=IDAred, ms=8, label=f'True (VaR, ES) = ({q_true:.2f}, {es_true:.2f})')
+    ax.set_xlabel('Reported VaR v')
+    ax.set_ylabel('Reported ES e')
+    legend_outside_bottom(ax, ncol=1, y=-0.2)
+    plt.tight_layout()
+    save_fig('ch8_elicitability_fz0')
+    return dict(q=q_true, es=es_true, v_min=float(vs[np.argmin(pin)]), fz_v=float(V.flat[i]), fz_e=float(E.flat[i]))
+
+
+def flow_charts():
+    return dict(sign=fig_sign_convention(), elicit_parts=fig_elicitability_parts(),
+                assets=fig_four_assets(), conf_path=fig_conformal_path())
 
 
 def fig_conformal_regimes(tab):
@@ -1830,6 +1905,12 @@ elif __name__ == '__main__' and '--returns' in sys.argv:
     with open(os.path.join(HERE, 'ch8_results.json'), 'w') as f:
         json.dump(to_py(R), f, indent=1, default=str)
     print('returns charts done')
+elif __name__ == '__main__' and '--flow' in sys.argv:
+    R = json.load(open(os.path.join(HERE, 'ch8_results.json')))
+    R['flow_charts'] = flow_charts()
+    with open(os.path.join(HERE, 'ch8_results.json'), 'w') as f:
+        json.dump(to_py(R), f, indent=1, default=str)
+    print('flow charts done')
 elif __name__ == '__main__' and '--extras' in sys.argv:
     # only the inference blocks, added to the existing results
     R = json.load(open(os.path.join(HERE, 'ch8_results.json')))
@@ -1843,6 +1924,7 @@ elif __name__ == '__main__':
     R['sp500_var'] = fig_sp500_var()
     R['covid'] = fig_covid_zoom()
     R['returns_charts'] = returns_charts()
+    R['flow_charts'] = flow_charts()
     tab = breach_table()
     tab975 = breach_table('VaR2.5', 0.025)
     R['var99'] = tab
