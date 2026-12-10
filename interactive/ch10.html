@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261016e">
-<link rel="stylesheet" href="interactive.css?v=20261106c">
+<link rel="stylesheet" href="interactive.css?v=20261210a">
 <script>window.MFM_LANG = 'en';</script>
-<link rel="preload" as="script" href="ch10.js?v=20261106c">
+<link rel="preload" as="script" href="ch10.js?v=20261210a">
 <script>
 (function (early, page, rest) {
   'use strict';
@@ -34,7 +34,7 @@
   early.forEach(src => add(src, 0, r => { ok = ok && r; left--; go(); }, false));
   if (!parsed) document.addEventListener('DOMContentLoaded', () => { parsed = true; go(); });
   go();
-})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch10_data.js?v=20261106c", "ch10_text_en.js?v=20261106c", "common.js?v=20261109m"], "ch10.js?v=20261106c", []);
+})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch10_data.js?v=20261210a", "ch10_text_en.js?v=20261210a", "common.js?v=20261109m"], "ch10.js?v=20261210a", []);
 </script>
 </head>
 <body>
@@ -78,8 +78,8 @@
 <section class="blk" id="roll">
   <h3>The Bid-Ask Bounce (Simulated)</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=13" target="_blank" rel="noopener"><img src="slides/ch10_roll_bounce_en.jpg" alt="Slide 12: The Bid-Ask Bounce (Simulated)" loading="lazy"></a>
-      <figcaption>Slide 12</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=14" target="_blank" rel="noopener"><img src="slides/ch10_roll_bounce_en.jpg" alt="Slide 13: The Bid-Ask Bounce (Simulated)" loading="lazy"></a>
+      <figcaption>Slide 13</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ro-c">Half-spread c: <b id="ro-c-v"></b></label><input type="range" id="ro-c" min="0" max="0.15" step="0.005" value="0.05"></div><div class="ctl"><label for="ro-s">Volatility of the efficient price σ: <b id="ro-s-v"></b></label><input type="range" id="ro-s" min="0.005" max="0.05" step="0.005" value="0.02"></div><div class="ctl"><label for="ro-n">Number of trades n</label><select id="ro-n"><option value="78">78</option><option value="250">250</option><option value="1000">1,000</option><option value="5000" selected>5,000</option></select></div><button class="btn play" id="ro-play" type="button"></button></div><div class="charts "><div class="chart" id="ro-path"></div><div class="chart" id="ro-acf"></div></div><ul class="out" id="ro-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Keep σ = 0.02 and double the half-spread c from 0.05 to 0.10. What is the theoretical first-order autocorrelation of trade-price changes?</div>
@@ -88,8 +88,8 @@
 <section class="blk" id="spread-frequency">
   <h3>Spread Estimators at Two Frequencies: SPY</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=18" target="_blank" rel="noopener"><img src="slides/ch10_spread_frequency_en.jpg" alt="Slide 17: Spread Estimators at Two Frequencies: SPY" loading="lazy"></a>
-      <figcaption>Slide 17</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=19" target="_blank" rel="noopener"><img src="slides/ch10_spread_frequency_en.jpg" alt="Slide 18: Spread Estimators at Two Frequencies: SPY" loading="lazy"></a>
+      <figcaption>Slide 18</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="sf-y">Period: <b id="sf-y-v"></b></label><input type="range" id="sf-y" min="0" max="7" step="1" value="0"></div><button class="btn play" id="sf-play" type="button"></button></div><div class="charts "><div class="chart" id="sf-chart"></div></div><ul class="out" id="sf-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> EDGE on 5-minute bars has a mean of 0.46 bp and a 95% bootstrap interval of [0.41, 0.51] bp. One tick is 0.21 bp. Does this establish that the true effective spread exceeds 0.21 bp?</div>
@@ -98,8 +98,8 @@
 <section class="blk" id="spread-cross">
   <h3>Spread Estimates Across 25 Assets</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=20" target="_blank" rel="noopener"><img src="slides/ch10_spread_estimators_en.jpg" alt="Slide 19: Spread Estimates Across 25 Assets" loading="lazy"></a>
-      <figcaption>Slide 19</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=21" target="_blank" rel="noopener"><img src="slides/ch10_spread_estimators_en.jpg" alt="Slide 20: Spread Estimates Across 25 Assets" loading="lazy"></a>
+      <figcaption>Slide 20</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="sc-e">Estimator: <b id="sc-e-v"></b></label><input type="range" id="sc-e" min="0" max="3" step="1" value="0"></div><div class="ctl"><label for="sc-s">Order of the assets</label><select id="sc-s"><option value="group" selected>By market, as on the slide</option><option value="vol">By volatility</option></select></div><button class="btn play" id="sc-play" type="button"></button></div><div class="charts "><div class="chart" id="sc-bars"></div><div class="chart" id="sc-scat"></div></div><ul class="out" id="sc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> The median Corwin–Schultz estimates are 53 bp in the US and 54 bp on the BVB. What can we infer about the effective spreads of the two groups?</div>
@@ -108,8 +108,8 @@
 <section class="blk" id="amihud">
   <h3>Amihud Illiquidity Across 25 Assets</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=24" target="_blank" rel="noopener"><img src="slides/ch10_amihud_en.jpg" alt="Slide 23: Amihud Illiquidity Across 25 Assets" loading="lazy"></a>
-      <figcaption>Slide 23</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=25" target="_blank" rel="noopener"><img src="slides/ch10_amihud_en.jpg" alt="Slide 24: Amihud Illiquidity Across 25 Assets" loading="lazy"></a>
+      <figcaption>Slide 24</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="am-s">Window starts in: <b id="am-s-v"></b></label><input type="range" id="am-s" min="0" max="23" step="1" value="0"></div><button class="btn play" id="am-play" type="button"></button></div><div class="charts "><div class="chart" id="am-chart"></div></div><ul class="out" id="am-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> How many times larger is the Amihud ratio of Banca Transilvania, the most liquid BVB stock, than that of SPY?</div>
@@ -118,8 +118,8 @@
 <section class="blk" id="amihud-time">
   <h3>Illiquidity over Time: Three Markets</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=26" target="_blank" rel="noopener"><img src="slides/ch10_amihud_time_en.jpg" alt="Slide 25: Illiquidity over Time: Three Markets" loading="lazy"></a>
-      <figcaption>Slide 25</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=27" target="_blank" rel="noopener"><img src="slides/ch10_amihud_time_en.jpg" alt="Slide 26: Illiquidity over Time: Three Markets" loading="lazy"></a>
+      <figcaption>Slide 26</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="at-t">Up to month: <b id="at-t-v"></b></label><input type="range" id="at-t" min="0" max="115" step="1" value="115"></div><button class="btn play" id="at-play" type="button"></button></div><div class="charts "><div class="chart" id="at-chart"></div></div><ul class="out" id="at-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Does the decline of the BVB Amihud ratio identify the effect of the move to FTSE Russell emerging-market status in September 2020?</div>
@@ -148,8 +148,8 @@
 <section class="blk" id="kyle">
   <h3>Kyle's Lambda and the Insider's Profit</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=36" target="_blank" rel="noopener"><img src="slides/ch10_kyle_en.jpg" alt="Slide 35: Kyle's Lambda and the Insider's Profit" loading="lazy"></a>
-      <figcaption>Slide 35</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=38" target="_blank" rel="noopener"><img src="slides/ch10_kyle_en.jpg" alt="Slide 37: Kyle's Lambda and the Insider's Profit" loading="lazy"></a>
+      <figcaption>Slide 37</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ky-v">σ<sub>v</sub>, standard deviation of the value: <b id="ky-v-v"></b></label><input type="range" id="ky-v" min="0.5" max="5" step="0.5" value="2"></div><div class="ctl"><label for="ky-u">σ<sub>u</sub>, noise-trader orders: <b id="ky-u-v"></b></label><input type="range" id="ky-u" min="2" max="40" step="1" value="10"></div><button class="btn play" id="ky-play" type="button"></button></div><div class="charts three"><div class="chart" id="ky-lam"></div><div class="chart" id="ky-prof"></div><div class="chart" id="ky-imp"></div></div><ul class="out" id="ky-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> In the Kyle model, σ<sub>v</sub> halves and σ<sub>u</sub> doubles. What happens to the expected profit of the insider?</div>
@@ -158,8 +158,8 @@
 <section class="blk" id="almgren-chriss">
   <h3>Optimal Trajectories and the Efficient Frontier</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=44" target="_blank" rel="noopener"><img src="slides/ch10_almgren_chriss_en.jpg" alt="Slide 43: Optimal Trajectories and the Efficient Frontier" loading="lazy"></a>
-      <figcaption>Slide 43</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=46" target="_blank" rel="noopener"><img src="slides/ch10_almgren_chriss_en.jpg" alt="Slide 45: Optimal Trajectories and the Efficient Frontier" loading="lazy"></a>
+      <figcaption>Slide 45</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ac-l">Risk aversion λ: <b id="ac-l-v"></b></label><input type="range" id="ac-l" min="0" max="15" step="1" value="8"></div><button class="btn play" id="ac-play" type="button"></button></div><div class="charts "><div class="chart" id="ac-traj"></div><div class="chart" id="ac-front"></div></div><ul class="out" id="ac-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> If σ doubles, how must λ change to keep the same optimal Almgren–Chriss trajectory, holding the other parameters fixed?</div>
@@ -168,8 +168,8 @@
 <section class="blk" id="flash-crash">
   <h3>The Flash Crash of 6 May 2010</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=49" target="_blank" rel="noopener"><img src="slides/ch10_flash_crash_en.jpg" alt="Slide 48: The Flash Crash of 6 May 2010" loading="lazy"></a>
-      <figcaption>Slide 48</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=51" target="_blank" rel="noopener"><img src="slides/ch10_flash_crash_en.jpg" alt="Slide 50: The Flash Crash of 6 May 2010" loading="lazy"></a>
+      <figcaption>Slide 50</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="fc-t">Up to the day: <b id="fc-t-v"></b></label><input type="range" id="fc-t" min="0" max="40" step="1" value="40"></div><button class="btn play" id="fc-play" type="button"></button></div><div class="charts "><div class="chart" id="fc-chart"></div></div><ul class="out" id="fc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> On 6 May 2010, the SPY low is USD 105.00 and the close USD 112.942. How far is the close above the low, as a percentage of the low?</div>
@@ -188,8 +188,8 @@
 <section class="blk" id="intraday-momentum">
   <h3>Case Study: SPY Intraday Momentum, 2020–2026</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=60" target="_blank" rel="noopener"><img src="slides/ch10_intraday_momentum_en.jpg" alt="Slide 59: Case Study: SPY Intraday Momentum, 2020–2026" loading="lazy"></a>
-      <figcaption>Slide 59</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=66" target="_blank" rel="noopener"><img src="slides/ch10_intraday_momentum_en.jpg" alt="Slide 65: Case Study: SPY Intraday Momentum, 2020–2026" loading="lazy"></a>
+      <figcaption>Slide 65</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="im-m">Length of the last interval (minutes): <b id="im-m-v"></b></label><input type="range" id="im-m" min="10" max="60" step="10" value="30"></div><button class="btn play" id="im-play" type="button"></button></div><div class="charts "><div class="chart" id="im-scat"></div><div class="chart" id="im-year"></div></div><ul class="out" id="im-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> We explore six lengths of the last interval. The smallest two-sided p-value is 0.043, for the last 10 minutes. What does the Holm procedure decide at the 5% level?</div>
@@ -198,8 +198,8 @@
 <section class="blk" id="mini-case">
   <h3>Mini-Case: Do Spread Estimators Measure Costs or Volatility?</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=65" target="_blank" rel="noopener"><img src="slides/ch10_sem_cross_en.jpg" alt="Slide 64: Mini-Case: Do Spread Estimators Measure Costs or Volatility?" loading="lazy"></a>
-      <figcaption>Slide 64</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter10_market_microstructure.pdf#page=69" target="_blank" rel="noopener"><img src="slides/ch10_sem_cross_en.jpg" alt="Slide 68: Mini-Case: Do Spread Estimators Measure Costs or Volatility?" loading="lazy"></a>
+      <figcaption>Slide 68</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="mc-x">Assets included: <b id="mc-x-v"></b></label><input type="range" id="mc-x" min="0" max="3" step="1" value="0"></div><button class="btn play" id="mc-play" type="button"></button></div><div class="charts three"><div class="chart" id="mc-1"></div><div class="chart" id="mc-2"></div><div class="chart" id="mc-3"></div></div><ul class="out" id="mc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Across the 25 assets, the Spearman correlation between Corwin–Schultz and Amihud is −0.12, with p = 0.58. Which conclusion is justified?</div>
