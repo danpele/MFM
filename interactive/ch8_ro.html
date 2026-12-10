@@ -136,13 +136,13 @@
   <details><summary>Răspuns</summary><p>Da, dacă fereastra actualizată de 250 de zile conține încă cel puțin 10 depășiri. Fereastra avansează cu o zi: intră observația nouă și iese cea mai veche, deci o zi calmă scade numărul excepțiilor doar dacă ziua ieșită avea o depășire. Pe S&amp;P 500, Normal petrece 22,3% din zile în zona roșie, HS 14,7%, GARCH-t 2,0% și FHS 0,8%; maximele Normal (37) și HS (27) cad în fereastra încheiată la 01.12.2008.</p></details>
 </section><h2 class="sec" id="s-es">Backtesting pentru Expected Shortfall</h2>
 <section class="blk" id="mf-residuals">
-  <h3>Reziduurile de depășire pe S&P 500</h3>
+  <h3>Reziduurile depășirilor pe S&P 500</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol8_backtesting_risc.pdf#page=35" target="_blank" rel="noopener"><img src="slides/ch8_mf_residuals_ro.jpg" alt="Slide-ul 34: Reziduurile de depășire pe S&P 500" loading="lazy"></a>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol8_backtesting_risc.pdf#page=35" target="_blank" rel="noopener"><img src="slides/ch8_mf_residuals_ro.jpg" alt="Slide-ul 34: Reziduurile depășirilor pe S&P 500" loading="lazy"></a>
       <figcaption>Slide-ul 34</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="mf-a">Piața</label><select id="mf-a"><option value="sp500" selected>S&amp;P 500</option><option value="bet">BET</option><option value="btc">Bitcoin</option><option value="eurron">EUR/RON</option></select></div><div class="ctl"><label for="mf-y">Evaluare pînă la sfîrșitul anului: <b id="mf-y-v"></b></label><input type="range" id="mf-y" min="2008" max="2026" step="1" value="2026"></div><button class="btn play" id="mf-play" type="button"></button></div><div class="charts "><div class="chart" id="mf-chart"></div></div><ul class="out" id="mf-out"></ul></div>
   </div>
-  <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Mediile reziduurilor de depășire sînt 0,100 pentru GARCH-t și 0,104 pentru FHS. Ce mai trebuie luat în calcul pentru a explica deciziile McNeil–Frey diferite?</div>
+  <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Reziduurile depășirilor au media 0,100 pentru GARCH-t și 0,104 pentru FHS. Ce mai trebuie luat în calcul pentru a explica deciziile McNeil–Frey diferite?</div>
   <details><summary>Răspuns</summary><p>Erorile standard ale mediilor și distribuțiile bootstrap ale statisticilor. GARCH-t are N = 198 și abaterea standard s ≈ 0,814, iar FHS N = 128 și s ≈ 0,878; erorile standard ale mediilor sînt aproximativ 0,058 și 0,078. Rezultă t = 1,73 și 1,34, iar p-value-urile bootstrap sînt 0,025 și 0,072. Numărul observațiilor contribuie la diferență, dar nu o determină singur.</p></details>
 </section>
 <section class="blk" id="z2-rolling">
