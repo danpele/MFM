@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261016e">
-<link rel="stylesheet" href="interactive.css?v=20261106c">
+<link rel="stylesheet" href="interactive.css?v=20261210a">
 <script>window.MFM_LANG = 'en';</script>
-<link rel="preload" as="script" href="ch11.js?v=20261106c">
+<link rel="preload" as="script" href="ch11.js?v=20261210a">
 <script>
 (function (early, page, rest) {
   'use strict';
@@ -34,7 +34,7 @@
   early.forEach(src => add(src, 0, r => { ok = ok && r; left--; go(); }, false));
   if (!parsed) document.addEventListener('DOMContentLoaded', () => { parsed = true; go(); });
   go();
-})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch11_data.js?v=20261106c", "ch11_text_en.js?v=20261106c", "common.js?v=20261109m"], "ch11.js?v=20261106c", []);
+})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch11_data.js?v=20261210a", "ch11_text_en.js?v=20261210a", "common.js?v=20261109m"], "ch11.js?v=20261210a", []);
 </script>
 </head>
 <body>
@@ -58,8 +58,8 @@
 <section class="blk" id="donsker">
   <h3>From Random Walk to Brownian Motion: Donsker's Theorem</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=6" target="_blank" rel="noopener"><img src="slides/ch11_donsker_en.jpg" alt="Slide 5: From Random Walk to Brownian Motion: Donsker's Theorem" loading="lazy"></a>
-      <figcaption>Slide 5</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=7" target="_blank" rel="noopener"><img src="slides/ch11_donsker_en.jpg" alt="Slide 6: From Random Walk to Brownian Motion: Donsker's Theorem" loading="lazy"></a>
+      <figcaption>Slide 6</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="dk-a">Level a: <b id="dk-a-v"></b></label><input type="range" id="dk-a" min="0.25" max="2.5" step="0.05" value="1"></div><button class="btn play" id="dk-play" type="button"></button></div><div class="charts "><div class="chart" id="dk-paths"></div><div class="chart" id="dk-p"></div></div><ul class="out" id="dk-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> For standard Brownian motion on [0, 1], raise the threshold from a = 1 to a = 2. What is the probability that the path maximum exceeds the new threshold?</div>
@@ -78,8 +78,8 @@
 <section class="blk" id="drift-precision">
   <h3>How Precisely Can We Estimate the Drift?</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=21" target="_blank" rel="noopener"><img src="slides/ch11_drift_precision_en.jpg" alt="Slide 20: How Precisely Can We Estimate the Drift?" loading="lazy"></a>
-      <figcaption>Slide 20</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=25" target="_blank" rel="noopener"><img src="slides/ch11_drift_precision_en.jpg" alt="Slide 24: How Precisely Can We Estimate the Drift?" loading="lazy"></a>
+      <figcaption>Slide 24</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="dp-w">Rolling window (years): <b id="dp-w-v"></b></label><input type="range" id="dp-w" min="1" max="20" step="1" value="10"></div><button class="btn play" id="dp-play" type="button"></button></div><div class="charts "><div class="chart" id="dp-ci"></div><div class="chart" id="dp-roll"></div></div><ul class="out" id="dp-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Compare two GBM models with constant parameters: the first has σ = 20% and 10 years of data; the second has σ = 40% and 40 years of data. How does the half-width of the 95% interval for the log drift change from the first to the second?</div>
@@ -88,8 +88,8 @@
 <section class="blk" id="gbm-vs-data">
   <h3>Does GBM Fit the S&P 500?</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=23" target="_blank" rel="noopener"><img src="slides/ch11_gbm_vs_data_en.jpg" alt="Slide 22: Does GBM Fit the S&P 500?" loading="lazy"></a>
-      <figcaption>Slide 22</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=27" target="_blank" rel="noopener"><img src="slides/ch11_gbm_vs_data_en.jpg" alt="Slide 26: Does GBM Fit the S&P 500?" loading="lazy"></a>
+      <figcaption>Slide 26</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="gd-k">Threshold k (standard deviations): <b id="gd-k-v"></b></label><input type="range" id="gd-k" min="2" max="6" step="0.25" value="4"></div><div class="ctl"><label for="gd-s">Series for the ACF</label><select id="gd-s"><option value="abs" selected>|r|</option><option value="sq">r²</option><option value="raw">r</option></select></div><button class="btn play" id="gd-play" type="button"></button></div><div class="charts "><div class="chart" id="gd-qq"></div><div class="chart" id="gd-acf"></div></div><ul class="out" id="gd-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> How many days beyond ±4 standard deviations should appear in 9,245 days if returns had the Normal distribution?</div>
@@ -98,8 +98,8 @@
 <section class="blk" id="vasicek">
   <h3>Vasicek on the 3-Month Treasury Bill Rate</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=28" target="_blank" rel="noopener"><img src="slides/ch11_vasicek_en.jpg" alt="Slide 27: Vasicek on the 3-Month Treasury Bill Rate" loading="lazy"></a>
-      <figcaption>Slide 27</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=33" target="_blank" rel="noopener"><img src="slides/ch11_vasicek_en.jpg" alt="Slide 32: Vasicek on the 3-Month Treasury Bill Rate" loading="lazy"></a>
+      <figcaption>Slide 32</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="va-a">Sample start: <b id="va-a-v"></b></label><input type="range" id="va-a" min="1954" max="2021" step="1" value="1954"></div><div class="ctl"><label for="va-b">Sample end: <b id="va-b-v"></b></label><input type="range" id="va-b" min="1959" max="2026" step="1" value="2026"></div><button class="btn play" id="va-play" type="button"></button></div><div class="charts "><div class="chart" id="va-rate"></div><div class="chart" id="va-k"></div></div><ul class="out" id="va-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Does a positive κ̂ over 1954–2026 show that the short rate is mean-reverting?</div>
@@ -108,8 +108,8 @@
 <section class="blk" id="merton-density">
   <h3>Merton Fit to the Return Distribution</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=45" target="_blank" rel="noopener"><img src="slides/ch11_merton_density_en.jpg" alt="Slide 44: Merton Fit to the Return Distribution" loading="lazy"></a>
-      <figcaption>Slide 44</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=50" target="_blank" rel="noopener"><img src="slides/ch11_merton_density_en.jpg" alt="Slide 49: Merton Fit to the Return Distribution" loading="lazy"></a>
+      <figcaption>Slide 49</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="mj-l">Jump intensity λ: <b id="mj-l-v"></b></label><input type="range" id="mj-l" min="0" max="1.15" step="0.05" value="1"></div><button class="btn play" id="mj-play" type="button"></button></div><div class="charts "><div class="chart" id="mj-sp"></div><div class="chart" id="mj-btc"></div></div><ul class="out" id="mj-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> In the Merton model, λ = 102 jumps per year. With 252 trading days per year, what is the probability of at least one jump in a day?</div>
@@ -118,8 +118,8 @@
 <section class="blk" id="models-vs-data">
   <h3>Which Model Reproduces the S&P 500?</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=54" target="_blank" rel="noopener"><img src="slides/ch11_models_vs_data_en.jpg" alt="Slide 53: Which Model Reproduces the S&P 500?" loading="lazy"></a>
-      <figcaption>Slide 53</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=61" target="_blank" rel="noopener"><img src="slides/ch11_models_vs_data_en.jpg" alt="Slide 60: Which Model Reproduces the S&P 500?" loading="lazy"></a>
+      <figcaption>Slide 60</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="mv-k">Simulations included: <b id="mv-k-v"></b></label><input type="range" id="mv-k" min="1" max="100" step="1" value="100"></div><div class="ctl"><label for="mv-m">Individual simulations</label><select id="mv-m"><option value="none" selected>Hidden</option><option value="GBM">GBM</option><option value="Merton">Merton</option><option value="Heston">Heston</option></select></div><button class="btn play" id="mv-play" type="button"></button></div><div class="charts three"><div class="chart" id="mv-acf"></div><div class="chart" id="mv-ku"></div><div class="chart" id="mv-hi"></div></div><ul class="out" id="mv-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Randomly permute the returns within each Heston simulation, keeping every value. What typically happens to the lag-1 ACF of |r|?</div>
@@ -128,18 +128,18 @@
 <section class="blk" id="rough-volatility">
   <h3>Case Study: Replication on SPY, Δ = 1 Day</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=61" target="_blank" rel="noopener"><img src="slides/ch11_case_rough_spy_en.jpg" alt="Slide 60: Case Study: Replication on SPY, Δ = 1 Day" loading="lazy"></a>
-      <figcaption>Slide 60</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=68" target="_blank" rel="noopener"><img src="slides/ch11_case_rough_spy_en.jpg" alt="Slide 67: Case Study: Replication on SPY, Δ = 1 Day" loading="lazy"></a>
+      <figcaption>Slide 67</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ro-m">Lags for OLS, k = 1..m: <b id="ro-m-v"></b></label><input type="range" id="ro-m" min="2" max="30" step="1" value="6"></div><div class="ctl"><label for="ro-H">Lags for the ACF fit, h = 1..H: <b id="ro-H-v"></b></label><input type="range" id="ro-H" min="4" max="60" step="1" value="12"></div><button class="btn play" id="ro-play" type="button"></button></div><div class="charts "><div class="chart" id="ro-vg"></div><div class="chart" id="ro-acf"></div></div><ul class="out" id="ro-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Extend the fit of the plotted exponential curve from the first 12 lags to the first 60. What trade-off appears in its agreement with the empirical ACF?</div>
   <details><summary>Answer</summary><p>The fit improves at lag 100 but worsens at lag 1. For the plotted curve, A·exp(−κh), the lag-100 value rises from about 0.0014 to 0.073, moving closer to the empirical value of 0.13; at lag 1 it falls from about 0.661 to 0.484, moving away from the empirical value of about 0.73. Fitting more lags does not guarantee improvement at every lag: a single exponential cannot follow both the fast decay at the first lags and the slow tail. The normalized OU benchmark, exp(−κh), is distinct: with the slope fitted over 12 lags (half-life 11 days) it gives 0.002 at lag 100, and with the slope fitted over 60 lags (36 days) it gives 0.149. The Cauchy class gives β̂ = 0.26 and β̂* = 0.24, both below 1, consistent with long memory; the variogram gives α̂ = −0.32 (OLS) and −0.35 (NLLS), a path rougher than Brownian motion.</p></details>
 </section>
 <section class="blk" id="drift-burst">
-  <h3>Second Case Study (2/6): Drift Bursts in SPY, 5-Minute Bars</h3>
+  <h3>Second Case Study (4/7): Drift Bursts in SPY, 5-Minute Bars</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=64" target="_blank" rel="noopener"><img src="slides/ch11_case_drift_burst_en.jpg" alt="Slide 63: Second Case Study (2/6): Drift Bursts in SPY, 5-Minute Bars" loading="lazy"></a>
-      <figcaption>Slide 63</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter11_continuous_time.pdf#page=73" target="_blank" rel="noopener"><img src="slides/ch11_case_drift_burst_en.jpg" alt="Slide 72: Second Case Study (4/7): Drift Bursts in SPY, 5-Minute Bars" loading="lazy"></a>
+      <figcaption>Slide 72</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="db-h">Drift bandwidth h (minutes): <b id="db-h-v"></b></label><input type="range" id="db-h" min="5" max="60" step="5" value="15"></div><div class="ctl"><label for="db-d">Day on the left</label><select id="db-d"><option value="2023-12-20" selected>2023-12-20</option><option value="2021-06-14">2021-06-14</option><option value="2024-04-04">2024-04-04</option><option value="2024-05-31">2024-05-31</option><option value="2025-05-21">2025-05-21</option><option value="2021-11-22">2021-11-22</option><option value="2024-09-30">2024-09-30</option><option value="2025-10-15">2025-10-15</option><option value="2025-10-14">2025-10-14</option><option value="2023-06-12">2023-06-12</option></select></div><button class="btn play" id="db-play" type="button"></button></div><div class="charts three"><div class="chart" id="db-day"></div><div class="chart" id="db-cnt"></div><div class="chart" id="db-rev"></div></div><ul class="out" id="db-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Of the 109 days with max |T_t| > 2.91, how many are drift bursts?</div>
