@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261016e">
-<link rel="stylesheet" href="interactive.css?v=20261106c">
+<link rel="stylesheet" href="interactive.css?v=20261210a">
 <script>window.MFM_LANG = 'ro';</script>
-<link rel="preload" as="script" href="ch16.js?v=20261106c">
+<link rel="preload" as="script" href="ch16.js?v=20261210a">
 <script>
 (function (early, page, rest) {
   'use strict';
@@ -34,7 +34,7 @@
   early.forEach(src => add(src, 0, r => { ok = ok && r; left--; go(); }, false));
   if (!parsed) document.addEventListener('DOMContentLoaded', () => { parsed = true; go(); });
   go();
-})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch16_data.js?v=20261106c", "ch16_text_ro.js?v=20261106c", "common.js?v=20261109m"], "ch16.js?v=20261106c", []);
+})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch16_data.js?v=20261210a", "ch16_text_ro.js?v=20261210a", "common.js?v=20261109m"], "ch16.js?v=20261210a", []);
 </script>
 </head>
 <body>
@@ -68,8 +68,8 @@
 <section class="blk" id="rolling-vol">
   <h3>Volatilitatea în timp</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=12" target="_blank" rel="noopener"><img src="slides/ch16_rolling_vol_ro.jpg" alt="Slide-ul 11: Volatilitatea în timp" loading="lazy"></a>
-      <figcaption>Slide-ul 11</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=13" target="_blank" rel="noopener"><img src="slides/ch16_rolling_vol_ro.jpg" alt="Slide-ul 12: Volatilitatea în timp" loading="lazy"></a>
+      <figcaption>Slide-ul 12</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="rv-w">Fereastra (zile calendaristice): <b id="rv-w-v"></b></label><input type="range" id="rv-w" min="30" max="730" step="5" value="365"></div><button class="btn play" id="rv-play" type="button"></button></div><div class="charts "><div class="chart" id="rv-chart"></div></div><ul class="out" id="rv-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pe 18 septembrie 2026, cu fereastra de 365 de zile, raportul volatilităților anualizate Bitcoin/S&P 500 este aproximativ 3,5. Care este raportul varianțelor anualizate?</div>
@@ -78,8 +78,8 @@
 <section class="blk" id="weekday">
   <h3>O piață de 7 zile, cu volatilitate redusă în weekend</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=13" target="_blank" rel="noopener"><img src="slides/ch16_weekday_ro.jpg" alt="Slide-ul 12: O piață de 7 zile, cu volatilitate redusă în weekend" loading="lazy"></a>
-      <figcaption>Slide-ul 12</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=14" target="_blank" rel="noopener"><img src="slides/ch16_weekday_ro.jpg" alt="Slide-ul 13: O piață de 7 zile, cu volatilitate redusă în weekend" loading="lazy"></a>
+      <figcaption>Slide-ul 13</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="wd-s">Data de separare: <b id="wd-s-v"></b></label><input type="range" id="wd-s" min="0" max="86" step="1" value="60"></div><button class="btn play" id="wd-play" type="button"></button></div><div class="charts "><div class="chart" id="wd-chart"></div></div><ul class="out" id="wd-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> După 11 ianuarie 2024, raportul dintre varianța randamentelor Bitcoin în weekend și cea din zilele lucrătoare este 0,39. Care este raportul abaterilor standard?</div>
@@ -88,8 +88,8 @@
 <section class="blk" id="rolling-corr">
   <h3>Corelația dintre Bitcoin și acțiuni</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=14" target="_blank" rel="noopener"><img src="slides/ch16_rolling_corr_ro.jpg" alt="Slide-ul 13: Corelația dintre Bitcoin și acțiuni" loading="lazy"></a>
-      <figcaption>Slide-ul 13</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=15" target="_blank" rel="noopener"><img src="slides/ch16_rolling_corr_ro.jpg" alt="Slide-ul 14: Corelația dintre Bitcoin și acțiuni" loading="lazy"></a>
+      <figcaption>Slide-ul 14</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="rc-w">Fereastra (zile comune): <b id="rc-w-v"></b></label><input type="range" id="rc-w" min="20" max="500" step="10" value="250"></div><button class="btn play" id="rc-play" type="button"></button></div><div class="charts "><div class="chart" id="rc-chart"></div></div><ul class="out" id="rc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Corelația Bitcoin–S&P 500 este 0,02 în 2017–2019, 0,39 în 2020–2023 și 0,38 după lansarea ETF-urilor spot. Ce concluzie susține această comparație?</div>
@@ -98,8 +98,8 @@
 <section class="blk" id="crix">
   <h3>Indicii cripto din 2018</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=24" target="_blank" rel="noopener"><img src="slides/ch16_crix_index_ro.jpg" alt="Slide-ul 23: Indicii cripto din 2018" loading="lazy"></a>
-      <figcaption>Slide-ul 23</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=26" target="_blank" rel="noopener"><img src="slides/ch16_crix_index_ro.jpg" alt="Slide-ul 25: Indicii cripto din 2018" loading="lazy"></a>
+      <figcaption>Slide-ul 25</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="cx-s">Începutul perioadei: <b id="cx-s-v"></b></label><input type="range" id="cx-s" min="0" max="92" step="1" value="0"></div><button class="btn play" id="cx-play" type="button"></button></div><div class="charts "><div class="chart" id="cx-chart"></div></div><ul class="out" id="cx-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> CAGR-ul indicelui cu ponderi egale este 30,0%, față de 21,4% pentru ponderarea după valoarea de piață. Este suficient pentru a recomanda ponderile egale pentru o perioadă nouă?</div>
@@ -108,8 +108,8 @@
 <section class="blk" id="peg">
   <h3>Abaterile de la 1 USD</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=29" target="_blank" rel="noopener"><img src="slides/ch16_peg_deviation_ro.jpg" alt="Slide-ul 28: Abaterile de la 1 USD" loading="lazy"></a>
-      <figcaption>Slide-ul 28</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=31" target="_blank" rel="noopener"><img src="slides/ch16_peg_deviation_ro.jpg" alt="Slide-ul 30: Abaterile de la 1 USD" loading="lazy"></a>
+      <figcaption>Slide-ul 30</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="pg-c">Pragul pentru |abatere|: <b id="pg-c-v"></b></label><input type="range" id="pg-c" min="10" max="200" step="5" value="50"></div><button class="btn play" id="pg-play" type="button"></button></div><div class="charts "><div class="chart" id="pg-chart"></div></div><ul class="out" id="pg-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Dacă ridicăm pragul pentru abaterea absolută a închiderii de la 50 la 100 pb, ce se întîmplă cu numărul zilelor cu depășiri?</div>
@@ -118,18 +118,18 @@
 <section class="blk" id="svb">
   <h3>Martie 2023: falimentul unei bănci afectează USD Coin</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=35" target="_blank" rel="noopener"><img src="slides/ch16_depeg_2023_ro.jpg" alt="Slide-ul 34: Martie 2023: falimentul unei bănci afectează USD Coin" loading="lazy"></a>
-      <figcaption>Slide-ul 34</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=33" target="_blank" rel="noopener"><img src="slides/ch16_depeg_2023_ro.jpg" alt="Slide-ul 32: Martie 2023: falimentul unei bănci afectează USD Coin" loading="lazy"></a>
+      <figcaption>Slide-ul 32</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="dp-t">Ziua: <b id="dp-t-v"></b></label><input type="range" id="dp-t" min="0" max="15" step="1" value="6"></div><button class="btn play" id="dp-play" type="button"></button></div><div class="charts "><div class="chart" id="dp-chart"></div></div><ul class="out" id="dp-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Sîmbătă, 11 martie 2023, USD Coin închide la 0,9715 USD, iar decontarea răscumpărărilor în USD nu este disponibilă. Cumpărarea USD Coin pentru răscumpărare ulterioară este automat un arbitraj fără risc?</div>
   <details><summary>Răspuns</summary><p>Nu. Prețul sub 1 USD nu garantează încasarea unui dolar. Incertitudinea privind rezervele aflate la Silicon Valley Bank, închisă vineri, 10 martie, și lipsa decontării în weekend limitau mecanismul de răscumpărare care ține prețul în bandă. Minimul zilnic, 0,8774 USD, este distinct de închiderea de 0,9715 USD. Dai, acoperit cu cripto-active, a coborît la 0,8970 USD, iar Tether a rămas deasupra parității.</p></details>
 </section><h2 class="sec" id="s-defi">DeFi și formatorii automați de piață</h2>
 <section class="blk" id="tvl">
-  <h3>Valoarea totală blocată în DeFi</h3>
+  <h3>Valoarea totală blocată în DeFi și prețul Ether</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=37" target="_blank" rel="noopener"><img src="slides/ch16_defi_tvl_ro.jpg" alt="Slide-ul 36: Valoarea totală blocată în DeFi" loading="lazy"></a>
-      <figcaption>Slide-ul 36</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=96" target="_blank" rel="noopener"><img src="slides/ch16_defi_tvl_ro.jpg" alt="Slide-ul 95: Valoarea totală blocată în DeFi și prețul Ether" loading="lazy"></a>
+      <figcaption>Slide-ul 95</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="tv-s">Prima lună din regresie: <b id="tv-s-v"></b></label><input type="range" id="tv-s" min="0" max="56" step="1" value="0"></div><button class="btn play" id="tv-play" type="button"></button></div><div class="charts "><div class="chart" id="tv-chart"></div><div class="chart" id="tv-sc"></div></div><ul class="out" id="tv-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Regresia schimbărilor log lunare ale TVL pe cele ale prețului Ether are β = 0,79 și R² = 0,62. Între două luni în care schimbarea log a prețului Ether diferă cu 0,10, cu cît diferă valorile ajustate ale schimbării log a TVL?</div>
@@ -138,8 +138,8 @@
 <section class="blk" id="lp">
   <h3>Un furnizor de lichiditate într-un pool Ether</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=43" target="_blank" rel="noopener"><img src="slides/ch16_lp_vs_hodl_ro.jpg" alt="Slide-ul 42: Un furnizor de lichiditate într-un pool Ether" loading="lazy"></a>
-      <figcaption>Slide-ul 42</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=45" target="_blank" rel="noopener"><img src="slides/ch16_lp_vs_hodl_ro.jpg" alt="Slide-ul 44: Un furnizor de lichiditate într-un pool Ether" loading="lazy"></a>
+      <figcaption>Slide-ul 44</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="lp-t">Data: <b id="lp-t-v"></b></label><input type="range" id="lp-t" min="0" max="992" step="1" value="992"></div><div class="ctl"><label for="lp-f">Comisioane încasate de pool (% pe an): <b id="lp-f-v"></b></label><input type="range" id="lp-f" min="0" max="12" step="0.5" value="0"></div><button class="btn play" id="lp-play" type="button"></button></div><div class="charts "><div class="chart" id="lp-chart"></div><div class="chart" id="lp-il"></div></div><ul class="out" id="lp-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> În modelul fără comisioane, Ether revine exact la prețul inițial după mai multe variații de preț. Ce se întîmplă cu pierderea impermanentă (IL) și cu LVR acumulată?</div>
@@ -148,8 +148,8 @@
 <section class="blk" id="etf-tracking">
   <h3>IBIT replică Bitcoin</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=47" target="_blank" rel="noopener"><img src="slides/ch16_etf_tracking_ro.jpg" alt="Slide-ul 46: IBIT replică Bitcoin" loading="lazy"></a>
-      <figcaption>Slide-ul 46</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=49" target="_blank" rel="noopener"><img src="slides/ch16_etf_tracking_ro.jpg" alt="Slide-ul 48: IBIT replică Bitcoin" loading="lazy"></a>
+      <figcaption>Slide-ul 48</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="et-p">ETF-ul</label><select id="et-p"><option value="IBIT" selected>IBIT / Bitcoin</option><option value="ETHA">ETHA / Ether</option></select></div><div class="ctl"><label for="et-t">Pînă la data: <b id="et-t-v"></b></label><input type="range" id="et-t" min="0" max="672" step="1" value="672"></div><button class="btn play" id="et-play" type="button"></button></div><div class="charts "><div class="chart" id="et-chart"></div></div><ul class="out" id="et-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Cît pierde IBIT pe an față de Bitcoin?</div>
@@ -158,8 +158,8 @@
 <section class="blk" id="etf-timing">
   <h3>Randamentele zilnice, cele săptămînale și beta Dimson</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=50" target="_blank" rel="noopener"><img src="slides/ch16_etf_timing_ro.jpg" alt="Slide-ul 49: Randamentele zilnice, cele săptămînale și beta Dimson" loading="lazy"></a>
-      <figcaption>Slide-ul 49</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=51" target="_blank" rel="noopener"><img src="slides/ch16_etf_timing_ro.jpg" alt="Slide-ul 50: Randamentele zilnice, cele săptămînale și beta Dimson" loading="lazy"></a>
+      <figcaption>Slide-ul 50</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="tm-p">ETF-ul</label><select id="tm-p"><option value="IBIT" selected>IBIT / Bitcoin</option><option value="ETHA">ETHA / Ether</option></select></div><div class="ctl"><label for="tm-h">Orizontul randamentelor din stînga: <b id="tm-h-v"></b></label><input type="range" id="tm-h" min="1" max="10" step="1" value="1"></div><button class="btn play" id="tm-play" type="button"></button></div><div class="charts "><div class="chart" id="tm-d"></div><div class="chart" id="tm-w"></div></div><ul class="out" id="tm-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pentru IBIT, ce se întîmplă cu R² din panoul stîng cînd ▶ duce orizontul randamentelor de la o zi la 10 zile de tranzacționare?</div>
@@ -168,18 +168,18 @@
 <section class="blk" id="alt-assets">
   <h3>Cripto-activele printre celelalte clase de active</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=58" target="_blank" rel="noopener"><img src="slides/ch16_alt_assets_ro.jpg" alt="Slide-ul 57: Cripto-activele printre celelalte clase de active" loading="lazy"></a>
-      <figcaption>Slide-ul 57</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=61" target="_blank" rel="noopener"><img src="slides/ch16_alt_assets_ro.jpg" alt="Slide-ul 60: Cripto-activele printre celelalte clase de active" loading="lazy"></a>
+      <figcaption>Slide-ul 60</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="aa-k">Variabila omisă din PCA: <b id="aa-k-v"></b></label><input type="range" id="aa-k" min="0" max="8" step="1" value="0"></div><button class="btn play" id="aa-play" type="button"></button></div><div class="charts "><div class="chart" id="aa-chart"></div></div><ul class="out" id="aa-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Cu toate cele opt caracteristici, deplasarea distanței cripto–acțiuni între W1 (2019 – iunie 2021) și W2 (ianuarie 2024 – septembrie 2026) este −0,39, cu CI bootstrap 95% [−1,04; 0,59]. Ce concluzie permite acest interval?</div>
   <details><summary>Răspuns</summary><p>Estimarea indică apropiere, dar intervalul nu exclude absența deplasării. Semnul estimării nu stabilește semnificația, iar includerea lui zero nu dovedește egalitatea. Distanța se măsoară în spațiul celor opt caracteristici standardizate, nu doar în proiecția PC1–PC2: față de acțiuni scade de la 3,03 la 2,63, față de mărfuri de la 2,26 la 1,86, iar dispersia cripto-activelor în jurul centrului lor de la 2,13 la 1,43. Intervalul este orientativ, pentru că unele caracteristici cer momente finite discutabile aici, și nu se transferă automat la variantele cu o caracteristică omisă, pentru care bootstrap-ul nu este recalculat.</p></details>
 </section><h2 class="sec" id="s-case">Studiu de caz: factorii de risc comuni ai criptomonedelor</h2>
 <section class="blk" id="ltw">
-  <h3>Studiu de caz: Tabelul 1 refăcut pe datele cursului</h3>
+  <h3>Studiu de caz: statisticile descriptive din Tabelul 1, pe datele cursului</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=63" target="_blank" rel="noopener"><img src="slides/ch16_ltw_table1_ro.jpg" alt="Slide-ul 62: Studiu de caz: Tabelul 1 refăcut pe datele cursului" loading="lazy"></a>
-      <figcaption>Slide-ul 62</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=66" target="_blank" rel="noopener"><img src="slides/ch16_ltw_table1_ro.jpg" alt="Slide-ul 65: Studiu de caz: statisticile descriptive din Tabelul 1, pe datele cursului" loading="lazy"></a>
+      <figcaption>Slide-ul 65</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="lt-e">Sfîrșitul eșantionului in-sample: <b id="lt-e-v"></b></label><input type="range" id="lt-e" min="0" max="95" step="1" value="30"></div><button class="btn play" id="lt-play" type="button"></button></div><div class="charts "><div class="chart" id="lt-chart"></div></div><ul class="out" id="lt-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Dacă mutăm sfîrșitul eșantionului in-sample din iulie 2020 în decembrie 2025, mai reprezintă barele portocalii o reproducere a Tabelului 1 din Liu, Tsyvinski și Wu (2022) pe aceleași săptămîni?</div>
@@ -188,8 +188,8 @@
 <section class="blk" id="hashrate">
   <h3>Studiu de caz: prețul și hashrate-ul Bitcoin, 2010–2026</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=66" target="_blank" rel="noopener"><img src="slides/ch16_pagnotta_hashrate_ro.jpg" alt="Slide-ul 65: Studiu de caz: prețul și hashrate-ul Bitcoin, 2010–2026" loading="lazy"></a>
-      <figcaption>Slide-ul 65</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=69" target="_blank" rel="noopener"><img src="slides/ch16_pagnotta_hashrate_ro.jpg" alt="Slide-ul 68: Studiu de caz: prețul și hashrate-ul Bitcoin, 2010–2026" loading="lazy"></a>
+      <figcaption>Slide-ul 68</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="hr-e">Sfîrșitul primei ferestre: <b id="hr-e-v"></b></label><input type="range" id="hr-e" min="0" max="132" step="1" value="73"></div><div class="ctl"><label for="hr-k">Ziua de după halving: <b id="hr-k-v"></b></label><input type="range" id="hr-k" min="0" max="90" step="1" value="30"></div><button class="btn play" id="hr-play" type="button"></button></div><div class="charts "><div class="chart" id="hr-lv"></div><div class="chart" id="hr-ev"></div></div><ul class="out" id="hr-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> În ziua 30 după cele patru halving-uri, hashrate-ul variază între aproximativ −10% și +4%, mult mai puțin decît reperul static de −50% din Lema 1 a lui Pagnotta (2022). Infirmă această comparație Lema 1?</div>
@@ -198,8 +198,8 @@
 <section class="blk" id="zscan">
   <h3>Mini studiu de caz: efectul ETF-urilor asupra corelației</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=72" target="_blank" rel="noopener"><img src="slides/ch16_ai_zscan_ro.jpg" alt="Slide-ul 71: Mini studiu de caz: efectul ETF-urilor asupra corelației" loading="lazy"></a>
-      <figcaption>Slide-ul 71</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol16_active_digitale_defi.pdf#page=75" target="_blank" rel="noopener"><img src="slides/ch16_ai_zscan_ro.jpg" alt="Slide-ul 74: Mini studiu de caz: efectul ETF-urilor asupra corelației" loading="lazy"></a>
+      <figcaption>Slide-ul 74</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="az-w">Fereastra h de fiecare parte: <b id="az-w-v"></b></label><input type="range" id="az-w" min="100" max="800" step="50" value="500"></div><button class="btn play" id="az-play" type="button"></button></div><div class="charts "><div class="chart" id="az-chart"></div></div><ul class="out" id="az-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Cu ferestre de 500 de zile comune, cel mai mare |z| al schimbării corelației Bitcoin–S&P 500 este 7,26. Este depășirea pragului 1,96 suficientă pentru a declara o ruptură la nivelul global de 5%?</div>
