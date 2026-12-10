@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261016e">
-<link rel="stylesheet" href="interactive.css?v=20261106c">
+<link rel="stylesheet" href="interactive.css?v=20261210a">
 <script>window.MFM_LANG = 'en';</script>
-<link rel="preload" as="script" href="ch14.js?v=20261106c">
+<link rel="preload" as="script" href="ch14.js?v=20261210a">
 <script>
 (function (early, page, rest) {
   'use strict';
@@ -34,7 +34,7 @@
   early.forEach(src => add(src, 0, r => { ok = ok && r; left--; go(); }, false));
   if (!parsed) document.addEventListener('DOMContentLoaded', () => { parsed = true; go(); });
   go();
-})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch14_data.js?v=20261106c", "ch14_text_en.js?v=20261106c", "common.js?v=20261109m"], "ch14.js?v=20261106c", []);
+})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch14_data.js?v=20261210a", "ch14_text_en.js?v=20261210a", "common.js?v=20261109m"], "ch14.js?v=20261210a", []);
 </script>
 </head>
 <body>
@@ -68,8 +68,8 @@
 <section class="blk" id="patching">
   <h3>Patching a 512-Day Context</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=17" target="_blank" rel="noopener"><img src="slides/ch14_patching_en.jpg" alt="Slide 16: Patching a 512-Day Context" loading="lazy"></a>
-      <figcaption>Slide 16</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=20" target="_blank" rel="noopener"><img src="slides/ch14_patching_en.jpg" alt="Slide 19: Patching a 512-Day Context" loading="lazy"></a>
+      <figcaption>Slide 19</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="pa-p">Patch length (top panel): <b id="pa-p-v"></b></label><input type="range" id="pa-p" min="0" max="5" step="1" value="3"></div><div class="ctl"><label for="pa-n">Context length (days): <b id="pa-n-v"></b></label><input type="range" id="pa-n" min="128" max="512" step="32" value="512"></div><button class="btn play" id="pa-play" type="button"></button></div><div class="charts "><div class="chart" id="pa-chart"></div></div><ul class="out" id="pa-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> In the illustration, 512 days form 16-day patches. How many entries are in one attention head’s matrix, assuming full attention only among context tokens?</div>
@@ -78,8 +78,8 @@
 <section class="blk" id="return-r2">
   <h3>Out-of-Sample R² for Returns</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=29" target="_blank" rel="noopener"><img src="slides/ch14_return_r2_en.jpg" alt="Slide 28: Out-of-Sample R² for Returns" loading="lazy"></a>
-      <figcaption>Slide 28</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=32" target="_blank" rel="noopener"><img src="slides/ch14_return_r2_en.jpg" alt="Slide 31: Out-of-Sample R² for Returns" loading="lazy"></a>
+      <figcaption>Slide 31</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="r2-w">Evaluation starts in: <b id="r2-w-v"></b></label><input type="range" id="r2-w" min="0" max="10" step="1" value="0"></div><button class="btn play" id="r2-play" type="button"></button></div><div class="charts "><div class="chart" id="r2-chart"></div></div><ul class="out" id="r2-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Over the full S&P 500 test period, does the two-sided DM test at 5% establish that AR(1) or the LSTM outperforms the zero forecast?</div>
@@ -88,8 +88,8 @@
 <section class="blk" id="rv-forecasts">
   <h3>Forecasts Through the April 2025 Shock</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=37" target="_blank" rel="noopener"><img src="slides/ch14_rv_forecasts_en.jpg" alt="Slide 36: Forecasts Through the April 2025 Shock" loading="lazy"></a>
-      <figcaption>Slide 36</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=42" target="_blank" rel="noopener"><img src="slides/ch14_rv_forecasts_en.jpg" alt="Slide 41: Forecasts Through the April 2025 Shock" loading="lazy"></a>
+      <figcaption>Slide 41</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="rv-t">6-month window: <b id="rv-t-v"></b></label><input type="range" id="rv-t" min="0" max="40" step="1" value="28"></div><button class="btn play" id="rv-play" type="button"></button></div><div class="charts "><div class="chart" id="rv-chart"></div></div><ul class="out" id="rv-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Which initially displayed model anticipated the magnitude of the SPY realised-volatility peak on 7 April 2025?</div>
@@ -98,8 +98,8 @@
 <section class="blk" id="qlike">
   <h3>QLIKE Losses of Eight Volatility Models</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=38" target="_blank" rel="noopener"><img src="slides/ch14_qlike_en.jpg" alt="Slide 37: QLIKE Losses of Eight Volatility Models" loading="lazy"></a>
-      <figcaption>Slide 37</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=43" target="_blank" rel="noopener"><img src="slides/ch14_qlike_en.jpg" alt="Slide 42: QLIKE Losses of Eight Volatility Models" loading="lazy"></a>
+      <figcaption>Slide 42</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ql-l">Loss function</label><select id="ql-l"><option value="qlike" selected>QLIKE</option><option value="mse">MSE</option></select></div><div class="ctl"><label for="ql-s">Left panel starts on: <b id="ql-s-v"></b></label><input type="range" id="ql-s" min="0" max="860" step="1" value="0"></div><button class="btn play" id="ql-play" type="button"></button></div><div class="charts "><div class="chart" id="ql-full"></div><div class="chart" id="ql-post"></div></div><ul class="out" id="ql-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Over the 979 SPY test days, what does the two-sided DM test at 5% establish about Chronos-2 versus log-HAR under QLIKE?</div>
@@ -108,8 +108,8 @@
 <section class="blk" id="breach-rates">
   <h3>VaR 1% Breach Rates</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=45" target="_blank" rel="noopener"><img src="slides/ch14_breach_rates_en.jpg" alt="Slide 44: VaR 1% Breach Rates" loading="lazy"></a>
-      <figcaption>Slide 44</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=49" target="_blank" rel="noopener"><img src="slides/ch14_breach_rates_en.jpg" alt="Slide 48: VaR 1% Breach Rates" loading="lazy"></a>
+      <figcaption>Slide 48</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="br-w">Evaluation starts in: <b id="br-w-v"></b></label><input type="range" id="br-w" min="0" max="10" step="1" value="0"></div><button class="btn play" id="br-play" type="button"></button></div><div class="charts "><div class="chart" id="br-chart"></div></div><ul class="out" id="br-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Raw Chronos-2 quantiles give 45 breaches of VaR 1% over 2,693 S&P 500 days. Does the Kupiec test at a nominal 5% level reject a 1% breach probability?</div>
@@ -118,8 +118,8 @@
 <section class="blk" id="covid-var">
   <h3>The COVID-19 Crash: VaR 1% of Three Models</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=46" target="_blank" rel="noopener"><img src="slides/ch14_var_path_en.jpg" alt="Slide 45: The COVID-19 Crash: VaR 1% of Three Models" loading="lazy"></a>
-      <figcaption>Slide 45</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=48" target="_blank" rel="noopener"><img src="slides/ch14_var_path_en.jpg" alt="Slide 47: The COVID-19 Crash: VaR 1% of Three Models" loading="lazy"></a>
+      <figcaption>Slide 47</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="vp-t">5-month window: <b id="vp-t-v"></b></label><input type="range" id="vp-t" min="0" max="120" step="1" value="49"></div><button class="btn play" id="vp-play" type="button"></button></div><div class="charts "><div class="chart" id="vp-chart"></div></div><ul class="out" id="vp-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> In February–June 2020, FHS and the hybrid FHS with Chronos-2 volatility each have two breaches. Is that count sufficient to compare their forecast quality?</div>
@@ -128,8 +128,8 @@
 <section class="blk" id="pit">
   <h3>The Probability Integral Transform (PIT) and Calibration</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=48" target="_blank" rel="noopener"><img src="slides/ch14_pit_en.jpg" alt="Slide 47: The Probability Integral Transform (PIT) and Calibration" loading="lazy"></a>
-      <figcaption>Slide 47</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=53" target="_blank" rel="noopener"><img src="slides/ch14_pit_en.jpg" alt="Slide 52: The Probability Integral Transform (PIT) and Calibration" loading="lazy"></a>
+      <figcaption>Slide 52</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="pi-w">Evaluation starts in: <b id="pi-w-v"></b></label><input type="range" id="pi-w" min="0" max="10" step="1" value="0"></div><button class="btn play" id="pi-play" type="button"></button></div><div class="charts three"><div class="chart" id="pi-sp500"></div><div class="chart" id="pi-btc"></div><div class="chart" id="pi-bet"></div></div><ul class="out" id="pi-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> On the S&P 500, how often does the realised return fall below the Chronos-2 1% quantile?</div>
@@ -138,8 +138,8 @@
 <section class="blk" id="mcs">
   <h3>Comparing (VaR 2.5%, ES 2.5%) Forecasts: the MCS</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=50" target="_blank" rel="noopener"><img src="slides/ch14_mcs_en.jpg" alt="Slide 49: Comparing (VaR 2.5%, ES 2.5%) Forecasts: the MCS" loading="lazy"></a>
-      <figcaption>Slide 49</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=52" target="_blank" rel="noopener"><img src="slides/ch14_mcs_en.jpg" alt="Slide 51: Comparing (VaR 2.5%, ES 2.5%) Forecasts: the MCS" loading="lazy"></a>
+      <figcaption>Slide 51</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="mc-w">Evaluation starts in: <b id="mc-w-v"></b></label><input type="range" id="mc-w" min="0" max="10" step="1" value="0"></div><div class="ctl"><label for="mc-a">MCS level</label><select id="mc-a"><option value="0.75">75%</option><option value="0.9" selected>90%</option><option value="0.95">95%</option></select></div><button class="btn play" id="mc-play" type="button"></button></div><div class="charts "><div class="chart" id="mc-chart"></div></div><ul class="out" id="mc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Over the three markets’ full test windows, which models does the 90% MCS eliminate, using FZ0 for VaR and ES at 2.5%?</div>
@@ -148,8 +148,8 @@
 <section class="blk" id="conformal">
   <h3>Adaptive Conformal VaR 1% on the S&P 500</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=53" target="_blank" rel="noopener"><img src="slides/ch14_conformal_en.jpg" alt="Slide 52: Adaptive Conformal VaR 1% on the S&P 500" loading="lazy"></a>
-      <figcaption>Slide 52</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=57" target="_blank" rel="noopener"><img src="slides/ch14_conformal_en.jpg" alt="Slide 56: Adaptive Conformal VaR 1% on the S&P 500" loading="lazy"></a>
+      <figcaption>Slide 56</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="cf-a">Market</label><select id="cf-a"><option value="sp500" selected>S&P 500</option><option value="btc">Bitcoin</option><option value="bet">BET</option></select></div><div class="ctl"><label for="cf-g">Step γ: <b id="cf-g-v"></b></label><input type="range" id="cf-g" min="0" max="5" step="1" value="2"></div><div class="ctl"><label for="cf-n">Calibration days</label><select id="cf-n"><option value="125">125</option><option value="250" selected>250</option><option value="500">500</option></select></div><button class="btn play" id="cf-play" type="button"></button></div><div class="charts "><div class="chart" id="cf-chart"></div></div><ul class="out" id="cf-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> For the S&P 500, with γ = 0.001 and 250 calibration days, how does the average conformal VaR 1% compare with that of FHS over the same days?</div>
@@ -158,8 +158,8 @@
 <section class="blk" id="complexity">
   <h3>Case Study: Complexity on Course Data</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=59" target="_blank" rel="noopener"><img src="slides/ch14_kmz_complexity_en.jpg" alt="Slide 58: Case Study: Complexity on Course Data" loading="lazy"></a>
-      <figcaption>Slide 58</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=63" target="_blank" rel="noopener"><img src="slides/ch14_kmz_complexity_en.jpg" alt="Slide 62: Case Study: Complexity on Course Data" loading="lazy"></a>
+      <figcaption>Slide 62</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="kz-z">Ridge penalty z: <b id="kz-z-v"></b></label><input type="range" id="kz-z" min="-3" max="3" step="1" value="3"></div><div class="ctl"><label for="kz-c">Complexity c (cursor): <b id="kz-c-v"></b></label><input type="range" id="kz-c" min="0" max="23" step="1" value="23"></div><div class="ctl"><label for="kz-v">Left panel</label><select id="kz-v"><option value="r2" selected>R²</option><option value="bn">‖β̂‖²</option></select></div><button class="btn play" id="kz-play" type="button"></button></div><div class="charts "><div class="chart" id="kz-r2"></div><div class="chart" id="kz-sr"></div></div><ul class="out" id="kz-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> With the penalty fixed at z = 10³, how does the Sharpe ratio of the RFF timing strategy evolve over the tested grid from c = 1 to c = 1,000?</div>
@@ -168,18 +168,18 @@
 <section class="blk" id="m6">
   <h3>Case Study: M6 on Course Data</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=63" target="_blank" rel="noopener"><img src="slides/ch14_m6_rps_en.jpg" alt="Slide 62: Case Study: M6 on Course Data" loading="lazy"></a>
-      <figcaption>Slide 62</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=67" target="_blank" rel="noopener"><img src="slides/ch14_m6_rps_en.jpg" alt="Slide 66: Case Study: M6 on Course Data" loading="lazy"></a>
+      <figcaption>Slide 66</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="m6-w">Confidence w in the forecast (0 = equal probabilities, 1 = the model): <b id="m6-w-v"></b></label><input type="range" id="m6-w" min="0" max="20" step="1" value="10"></div><button class="btn play" id="m6-play" type="button"></button></div><div class="charts "><div class="chart" id="m6-bar"></div><div class="chart" id="m6-cum"></div></div><ul class="out" id="m6-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> With w = 1, which of the three models has the lowest mean RPS over the 93 periods of 2019–2026, on the 19 M6 assets of the course data?</div>
   <details><summary>Answer</summary><p>The volatility-only model. RPS reductions relative to equal probabilities are 2.33% for it (DM −6.35, p < 0.001), 0.81% for the historical mean (p = 0.358) and 1.72% for the network (p = 0.016). Volatile assets get larger probabilities for the extreme quintiles. The ranking does not follow from using means or from model complexity, and it changes with w: at w = 0.5 the historical mean gains 1.91%, slightly above the volatility model (1.88%); at w = 2 the volatility model gains only 0.28%.</p></details>
 </section><h2 class="sec" id="s-ai">AI for Scientific Discovery</h2>
 <section class="blk" id="pre-post">
-  <h3>Mini-Case: a Test Without Power</h3>
+  <h3>Mini-Case: a Test with Low Power</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=68" target="_blank" rel="noopener"><img src="slides/ch14_ai_prepost_en.jpg" alt="Slide 67: Mini-Case: a Test Without Power" loading="lazy"></a>
-      <figcaption>Slide 67</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter14_deep_learning_foundation_models.pdf#page=73" target="_blank" rel="noopener"><img src="slides/ch14_ai_prepost_en.jpg" alt="Slide 72: Mini-Case: a Test with Low Power" loading="lazy"></a>
+      <figcaption>Slide 72</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ai-m">Model</label><select id="ai-m"><option value="Chronos-2" selected>Chronos-2</option><option value="Chronos-Bolt">Chronos-Bolt</option><option value="TimesFM-2.5">TimesFM-2.5</option></select></div><div class="ctl"><label for="ai-b">Break date: <b id="ai-b-v"></b></label><input type="range" id="ai-b" min="120" max="919" step="1" value="761"></div><button class="btn play" id="ai-play" type="button"></button></div><div class="charts "><div class="chart" id="ai-chart"></div></div><ul class="out" id="ai-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> For Chronos-2 on SPY, what does the performance comparison before and after 3 November 2025 establish about memorisation?</div>

@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261016e">
-<link rel="stylesheet" href="interactive.css?v=20261106c">
+<link rel="stylesheet" href="interactive.css?v=20261210a">
 <script>window.MFM_LANG = 'ro';</script>
-<link rel="preload" as="script" href="ch14.js?v=20261106c">
+<link rel="preload" as="script" href="ch14.js?v=20261210a">
 <script>
 (function (early, page, rest) {
   'use strict';
@@ -34,7 +34,7 @@
   early.forEach(src => add(src, 0, r => { ok = ok && r; left--; go(); }, false));
   if (!parsed) document.addEventListener('DOMContentLoaded', () => { parsed = true; go(); });
   go();
-})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch14_data.js?v=20261106c", "ch14_text_ro.js?v=20261106c", "common.js?v=20261109m"], "ch14.js?v=20261106c", []);
+})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch14_data.js?v=20261210a", "ch14_text_ro.js?v=20261210a", "common.js?v=20261109m"], "ch14.js?v=20261210a", []);
 </script>
 </head>
 <body>
@@ -68,18 +68,18 @@
 <section class="blk" id="patching">
   <h3>Împărțirea unui context de 512 zile în patch-uri</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=17" target="_blank" rel="noopener"><img src="slides/ch14_patching_ro.jpg" alt="Slide-ul 16: Împărțirea unui context de 512 zile în patch-uri" loading="lazy"></a>
-      <figcaption>Slide-ul 16</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=21" target="_blank" rel="noopener"><img src="slides/ch14_patching_ro.jpg" alt="Slide-ul 20: Împărțirea unui context de 512 zile în patch-uri" loading="lazy"></a>
+      <figcaption>Slide-ul 20</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="pa-p">Lungimea patch-ului (panoul de sus): <b id="pa-p-v"></b></label><input type="range" id="pa-p" min="0" max="5" step="1" value="3"></div><div class="ctl"><label for="pa-n">Lungimea contextului (zile): <b id="pa-n-v"></b></label><input type="range" id="pa-n" min="128" max="512" step="32" value="512"></div><button class="btn play" id="pa-play" type="button"></button></div><div class="charts "><div class="chart" id="pa-chart"></div></div><ul class="out" id="pa-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> În schema ilustrată, 512 zile formează patch-uri de 16 zile. Cîte intrări are matricea de atenție a unui singur head, cu atenție completă numai între tokenii de context?</div>
   <details><summary>Răspuns</summary><p>Sînt 512/16 = 32 de tokeni și 32² = 1 024 de perechi ordonate, față de 512² = 262 144 dacă fiecare zi ar fi un token: de 16² = 256 de ori mai puține. TimesFM-2.5 folosește patch-uri de 32 de zile: 16 tokeni și 256 de intrări. Este calculul simplificat pentru un head, fără tokeni suplimentari; un strat multi-head are cîte o astfel de matrice pentru fiecare head.</p></details>
 </section><h2 class="sec" id="s-t1">Testul 1: prognoza randamentelor</h2>
 <section class="blk" id="return-r2">
-  <h3>R² out-of-sample pentru randamente</h3>
+  <h3>R² în afara eșantionului pentru randamente</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=29" target="_blank" rel="noopener"><img src="slides/ch14_return_r2_ro.jpg" alt="Slide-ul 28: R² out-of-sample pentru randamente" loading="lazy"></a>
-      <figcaption>Slide-ul 28</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=33" target="_blank" rel="noopener"><img src="slides/ch14_return_r2_ro.jpg" alt="Slide-ul 32: R² în afara eșantionului pentru randamente" loading="lazy"></a>
+      <figcaption>Slide-ul 32</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="r2-w">Evaluarea începe în: <b id="r2-w-v"></b></label><input type="range" id="r2-w" min="0" max="10" step="1" value="0"></div><button class="btn play" id="r2-play" type="button"></button></div><div class="charts "><div class="chart" id="r2-chart"></div></div><ul class="out" id="r2-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pe perioada completă de test pentru S&P 500, testul DM bilateral la 5% stabilește superioritatea AR(1) sau a LSTM față de prognoza zero?</div>
@@ -88,8 +88,8 @@
 <section class="blk" id="rv-forecasts">
   <h3>Prognozele în timpul șocului din aprilie 2025</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=37" target="_blank" rel="noopener"><img src="slides/ch14_rv_forecasts_ro.jpg" alt="Slide-ul 36: Prognozele în timpul șocului din aprilie 2025" loading="lazy"></a>
-      <figcaption>Slide-ul 36</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=43" target="_blank" rel="noopener"><img src="slides/ch14_rv_forecasts_ro.jpg" alt="Slide-ul 42: Prognozele în timpul șocului din aprilie 2025" loading="lazy"></a>
+      <figcaption>Slide-ul 42</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="rv-t">Fereastra de 6 luni: <b id="rv-t-v"></b></label><input type="range" id="rv-t" min="0" max="40" step="1" value="28"></div><button class="btn play" id="rv-play" type="button"></button></div><div class="charts "><div class="chart" id="rv-chart"></div></div><ul class="out" id="rv-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Care dintre modelele afișate implicit a anticipat amplitudinea vîrfului de volatilitate realizată a SPY din 7 aprilie 2025?</div>
@@ -98,8 +98,8 @@
 <section class="blk" id="qlike">
   <h3>Pierderile QLIKE ale celor opt modele de volatilitate</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=38" target="_blank" rel="noopener"><img src="slides/ch14_qlike_ro.jpg" alt="Slide-ul 37: Pierderile QLIKE ale celor opt modele de volatilitate" loading="lazy"></a>
-      <figcaption>Slide-ul 37</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=44" target="_blank" rel="noopener"><img src="slides/ch14_qlike_ro.jpg" alt="Slide-ul 43: Pierderile QLIKE ale celor opt modele de volatilitate" loading="lazy"></a>
+      <figcaption>Slide-ul 43</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ql-l">Funcția de pierdere</label><select id="ql-l"><option value="qlike" selected>QLIKE</option><option value="mse">MSE</option></select></div><div class="ctl"><label for="ql-s">Panoul din stînga începe la: <b id="ql-s-v"></b></label><input type="range" id="ql-s" min="0" max="860" step="1" value="0"></div><button class="btn play" id="ql-play" type="button"></button></div><div class="charts "><div class="chart" id="ql-full"></div><div class="chart" id="ql-post"></div></div><ul class="out" id="ql-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pe cele 979 de zile de test SPY, ce concluzie permite testul DM bilateral la 5% despre Chronos-2 față de log-HAR, sub QLIKE?</div>
@@ -108,8 +108,8 @@
 <section class="blk" id="breach-rates">
   <h3>Ratele de depășire ale VaR 1%</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=45" target="_blank" rel="noopener"><img src="slides/ch14_breach_rates_ro.jpg" alt="Slide-ul 44: Ratele de depășire ale VaR 1%" loading="lazy"></a>
-      <figcaption>Slide-ul 44</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=50" target="_blank" rel="noopener"><img src="slides/ch14_breach_rates_ro.jpg" alt="Slide-ul 49: Ratele de depășire ale VaR 1%" loading="lazy"></a>
+      <figcaption>Slide-ul 49</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="br-w">Evaluarea începe în: <b id="br-w-v"></b></label><input type="range" id="br-w" min="0" max="10" step="1" value="0"></div><button class="btn play" id="br-play" type="button"></button></div><div class="charts "><div class="chart" id="br-chart"></div></div><ul class="out" id="br-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Cuantilele directe Chronos-2 dau 45 de depășiri ale VaR 1% în 2 693 de zile pe S&P 500. Respinge testul Kupiec, cu nivel nominal 5%, ipoteza unei rate de 1%?</div>
@@ -118,8 +118,8 @@
 <section class="blk" id="covid-var">
   <h3>Crahul COVID-19: VaR 1% pentru trei modele</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=46" target="_blank" rel="noopener"><img src="slides/ch14_var_path_ro.jpg" alt="Slide-ul 45: Crahul COVID-19: VaR 1% pentru trei modele" loading="lazy"></a>
-      <figcaption>Slide-ul 45</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=49" target="_blank" rel="noopener"><img src="slides/ch14_var_path_ro.jpg" alt="Slide-ul 48: Crahul COVID-19: VaR 1% pentru trei modele" loading="lazy"></a>
+      <figcaption>Slide-ul 48</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="vp-t">Fereastra de 5 luni: <b id="vp-t-v"></b></label><input type="range" id="vp-t" min="0" max="120" step="1" value="49"></div><button class="btn play" id="vp-play" type="button"></button></div><div class="charts "><div class="chart" id="vp-chart"></div></div><ul class="out" id="vp-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> În februarie–iunie 2020, FHS și hibridul FHS cu volatilitatea Chronos-2 au fiecare două depășiri. Este suficient acest număr pentru a le compara calitatea prognozelor?</div>
@@ -128,8 +128,8 @@
 <section class="blk" id="pit">
   <h3>Transformarea integrală de probabilitate (PIT) și calibrarea</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=48" target="_blank" rel="noopener"><img src="slides/ch14_pit_ro.jpg" alt="Slide-ul 47: Transformarea integrală de probabilitate (PIT) și calibrarea" loading="lazy"></a>
-      <figcaption>Slide-ul 47</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=54" target="_blank" rel="noopener"><img src="slides/ch14_pit_ro.jpg" alt="Slide-ul 53: Transformarea integrală de probabilitate (PIT) și calibrarea" loading="lazy"></a>
+      <figcaption>Slide-ul 53</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="pi-w">Evaluarea începe în: <b id="pi-w-v"></b></label><input type="range" id="pi-w" min="0" max="10" step="1" value="0"></div><button class="btn play" id="pi-play" type="button"></button></div><div class="charts three"><div class="chart" id="pi-sp500"></div><div class="chart" id="pi-btc"></div><div class="chart" id="pi-bet"></div></div><ul class="out" id="pi-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pe S&P 500, cît de des cade randamentul realizat sub cuantila de 1% a Chronos-2?</div>
@@ -138,8 +138,8 @@
 <section class="blk" id="mcs">
   <h3>Compararea prognozelor (VaR 2,5%, ES 2,5%): MCS</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=50" target="_blank" rel="noopener"><img src="slides/ch14_mcs_ro.jpg" alt="Slide-ul 49: Compararea prognozelor (VaR 2,5%, ES 2,5%): MCS" loading="lazy"></a>
-      <figcaption>Slide-ul 49</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=53" target="_blank" rel="noopener"><img src="slides/ch14_mcs_ro.jpg" alt="Slide-ul 52: Compararea prognozelor (VaR 2,5%, ES 2,5%): MCS" loading="lazy"></a>
+      <figcaption>Slide-ul 52</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="mc-w">Evaluarea începe în: <b id="mc-w-v"></b></label><input type="range" id="mc-w" min="0" max="10" step="1" value="0"></div><div class="ctl"><label for="mc-a">Nivelul MCS</label><select id="mc-a"><option value="0.75">75%</option><option value="0.9" selected>90%</option><option value="0.95">95%</option></select></div><button class="btn play" id="mc-play" type="button"></button></div><div class="charts "><div class="chart" id="mc-chart"></div></div><ul class="out" id="mc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pe ferestrele complete de test ale celor trei piețe, ce modele elimină MCS de 90%, calculată cu FZ0 pentru VaR și ES la 2,5%?</div>
@@ -148,8 +148,8 @@
 <section class="blk" id="conformal">
   <h3>VaR 1% conformal adaptiv pe S&P 500</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=53" target="_blank" rel="noopener"><img src="slides/ch14_conformal_ro.jpg" alt="Slide-ul 52: VaR 1% conformal adaptiv pe S&P 500" loading="lazy"></a>
-      <figcaption>Slide-ul 52</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=58" target="_blank" rel="noopener"><img src="slides/ch14_conformal_ro.jpg" alt="Slide-ul 57: VaR 1% conformal adaptiv pe S&P 500" loading="lazy"></a>
+      <figcaption>Slide-ul 57</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="cf-a">Piața</label><select id="cf-a"><option value="sp500" selected>S&P 500</option><option value="btc">Bitcoin</option><option value="bet">BET</option></select></div><div class="ctl"><label for="cf-g">Pasul γ: <b id="cf-g-v"></b></label><input type="range" id="cf-g" min="0" max="5" step="1" value="2"></div><div class="ctl"><label for="cf-n">Zile de calibrare</label><select id="cf-n"><option value="125">125</option><option value="250" selected>250</option><option value="500">500</option></select></div><button class="btn play" id="cf-play" type="button"></button></div><div class="charts "><div class="chart" id="cf-chart"></div></div><ul class="out" id="cf-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pe S&P 500, cu γ = 0,001 și 250 de zile de calibrare, cum se compară VaR 1% mediu al corecției conformale cu al FHS, în aceleași zile?</div>
@@ -158,8 +158,8 @@
 <section class="blk" id="complexity">
   <h3>Studiu de caz: complexitatea pe datele cursului</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=59" target="_blank" rel="noopener"><img src="slides/ch14_kmz_complexity_ro.jpg" alt="Slide-ul 58: Studiu de caz: complexitatea pe datele cursului" loading="lazy"></a>
-      <figcaption>Slide-ul 58</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=64" target="_blank" rel="noopener"><img src="slides/ch14_kmz_complexity_ro.jpg" alt="Slide-ul 63: Studiu de caz: complexitatea pe datele cursului" loading="lazy"></a>
+      <figcaption>Slide-ul 63</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="kz-z">Penalizarea ridge z: <b id="kz-z-v"></b></label><input type="range" id="kz-z" min="-3" max="3" step="1" value="3"></div><div class="ctl"><label for="kz-c">Complexitatea c (cursorul): <b id="kz-c-v"></b></label><input type="range" id="kz-c" min="0" max="23" step="1" value="23"></div><div class="ctl"><label for="kz-v">Panoul din stînga</label><select id="kz-v"><option value="r2" selected>R²</option><option value="bn">‖β̂‖²</option></select></div><button class="btn play" id="kz-play" type="button"></button></div><div class="charts "><div class="chart" id="kz-r2"></div><div class="chart" id="kz-sr"></div></div><ul class="out" id="kz-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Cu penalizarea fixată la z = 10³, cum evoluează raportul Sharpe al strategiei RFF de market timing pe grila testată, între c = 1 și c = 1 000?</div>
@@ -168,18 +168,18 @@
 <section class="blk" id="m6">
   <h3>Studiu de caz: M6 pe datele cursului</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=63" target="_blank" rel="noopener"><img src="slides/ch14_m6_rps_ro.jpg" alt="Slide-ul 62: Studiu de caz: M6 pe datele cursului" loading="lazy"></a>
-      <figcaption>Slide-ul 62</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=68" target="_blank" rel="noopener"><img src="slides/ch14_m6_rps_ro.jpg" alt="Slide-ul 67: Studiu de caz: M6 pe datele cursului" loading="lazy"></a>
+      <figcaption>Slide-ul 67</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="m6-w">Încrederea w în prognoză (0 = probabilități egale, 1 = modelul): <b id="m6-w-v"></b></label><input type="range" id="m6-w" min="0" max="20" step="1" value="10"></div><button class="btn play" id="m6-play" type="button"></button></div><div class="charts "><div class="chart" id="m6-bar"></div><div class="chart" id="m6-cum"></div></div><ul class="out" id="m6-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Cu w = 1, care dintre cele trei modele are cea mai mică pierdere RPS medie pe cele 93 de perioade din 2019–2026, pe cele 19 active M6 din datele cursului?</div>
   <details><summary>Răspuns</summary><p>Modelul care folosește doar volatilitatea. Reducerea RPS față de probabilitățile egale este 2,33% pentru el (DM −6,35, p < 0,001), 0,81% pentru media istorică (p = 0,358) și 1,72% pentru rețea (p = 0,016). Activele volatile primesc probabilități mai mari pentru chintilele extreme. Clasamentul nu rezultă din folosirea mediei sau din complexitatea modelului și se schimbă cu w: la w = 0,5, media istorică are 1,91%, ușor peste modelul volatilității (1,88%); la w = 2, modelul volatilității mai cîștigă doar 0,28%.</p></details>
 </section><h2 class="sec" id="s-ai">AI pentru descoperire științifică</h2>
 <section class="blk" id="pre-post">
-  <h3>Mini-studiu de caz: un test fără putere</h3>
+  <h3>Mini-studiu de caz: un test cu putere mică</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=68" target="_blank" rel="noopener"><img src="slides/ch14_ai_prepost_ro.jpg" alt="Slide-ul 67: Mini-studiu de caz: un test fără putere" loading="lazy"></a>
-      <figcaption>Slide-ul 67</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol14_deep_learning_modele_fundationale.pdf#page=74" target="_blank" rel="noopener"><img src="slides/ch14_ai_prepost_ro.jpg" alt="Slide-ul 73: Mini-studiu de caz: un test cu putere mică" loading="lazy"></a>
+      <figcaption>Slide-ul 73</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ai-m">Modelul</label><select id="ai-m"><option value="Chronos-2" selected>Chronos-2</option><option value="Chronos-Bolt">Chronos-Bolt</option><option value="TimesFM-2.5">TimesFM-2.5</option></select></div><div class="ctl"><label for="ai-b">Data rupturii: <b id="ai-b-v"></b></label><input type="range" id="ai-b" min="120" max="919" step="1" value="761"></div><button class="btn play" id="ai-play" type="button"></button></div><div class="charts "><div class="chart" id="ai-chart"></div></div><ul class="out" id="ai-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pentru Chronos-2 pe SPY, ce permite să concluzionăm comparația performanței înainte și după 3 noiembrie 2025 despre memorare?</div>
