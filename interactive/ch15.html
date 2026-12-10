@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261016e">
-<link rel="stylesheet" href="interactive.css?v=20261106c">
+<link rel="stylesheet" href="interactive.css?v=20261210a">
 <script>window.MFM_LANG = 'en';</script>
-<link rel="preload" as="script" href="ch15.js?v=20261106c">
+<link rel="preload" as="script" href="ch15.js?v=20261210a">
 <script>
 (function (early, page, rest) {
   'use strict';
@@ -34,7 +34,7 @@
   early.forEach(src => add(src, 0, r => { ok = ok && r; left--; go(); }, false));
   if (!parsed) document.addEventListener('DOMContentLoaded', () => { parsed = true; go(); });
   go();
-})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch15_data.js?v=20261106c", "ch15_text_en.js?v=20261106c", "common.js?v=20261109m"], "ch15.js?v=20261106c", []);
+})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch15_data.js?v=20261210a", "ch15_text_en.js?v=20261210a", "common.js?v=20261109m"], "ch15.js?v=20261210a", []);
 </script>
 </head>
 <body>
@@ -58,8 +58,8 @@
 <section class="blk" id="dict-words">
   <h3>Negative for a Psychologist, Neutral for an Accountant</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=10" target="_blank" rel="noopener"><img src="slides/ch15_dict_words_en.jpg" alt="Slide 9: Negative for a Psychologist, Neutral for an Accountant" loading="lazy"></a>
-      <figcaption>Slide 9</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=11" target="_blank" rel="noopener"><img src="slides/ch15_dict_words_en.jpg" alt="Slide 10: Negative for a Psychologist, Neutral for an Accountant" loading="lazy"></a>
+      <figcaption>Slide 10</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="dw-l">Word list</label><select id="dw-l"><option value="gi" selected>Negative in GI, not in LM</option><option value="lm">Negative in LM, not in GI</option></select></div><div class="ctl"><label for="dw-k">Words shown: <b id="dw-k-v"></b></label><input type="range" id="dw-k" min="5" max="30" step="1" value="14"></div><button class="btn play" id="dw-play" type="button"></button></div><div class="charts "><div class="chart" id="dw-chart"></div></div><ul class="out" id="dw-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> "Service", "capital" and "board" are negative words in the Harvard IV-4 dictionary. In Financial PhraseBank, what proportion of the sentences containing each of these words is labelled negative?</div>
@@ -68,8 +68,8 @@
 <section class="blk" id="accuracy">
   <h3>Accuracy of Eleven Classifiers on Two Data Sets</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=15" target="_blank" rel="noopener"><img src="slides/ch15_accuracy_en.jpg" alt="Slide 14: Accuracy of Eleven Classifiers on Two Data Sets" loading="lazy"></a>
-      <figcaption>Slide 14</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=26" target="_blank" rel="noopener"><img src="slides/ch15_accuracy_en.jpg" alt="Slide 25: Accuracy of Eleven Classifiers on Two Data Sets" loading="lazy"></a>
+      <figcaption>Slide 25</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ac-m">Metric</label><select id="ac-m"><option value="acc" selected>Accuracy</option><option value="f1">Macro-F1</option></select></div><div class="ctl"><label for="ac-a">PhraseBank: annotator agreement: <b id="ac-a-v"></b></label><input type="range" id="ac-a" min="0" max="3" step="1" value="0"></div><button class="btn play" id="ac-play" type="button"></button></div><div class="charts "><div class="chart" id="ac-pb"></div><div class="chart" id="ac-tw"></div></div><ul class="out" id="ac-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> On the Twitter headlines, which of the 11 methods has the highest accuracy?</div>
@@ -78,8 +78,8 @@
 <section class="blk" id="llm-size">
   <h3>Model Size and Zero-Shot Accuracy</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=23" target="_blank" rel="noopener"><img src="slides/ch15_llm_size_en.jpg" alt="Slide 22: Model Size and Zero-Shot Accuracy" loading="lazy"></a>
-      <figcaption>Slide 22</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=22" target="_blank" rel="noopener"><img src="slides/ch15_llm_size_en.jpg" alt="Slide 21: Model Size and Zero-Shot Accuracy" loading="lazy"></a>
+      <figcaption>Slide 21</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ls-m">Metric</label><select id="ls-m"><option value="f1" selected>Macro-F1</option><option value="acc">Accuracy</option></select></div><div class="ctl"><label for="ls-p">Prompt on Twitter: <b id="ls-p-v"></b></label><input type="range" id="ls-p" min="1" max="3" step="1" value="1"></div><button class="btn play" id="ls-play" type="button"></button></div><div class="charts "><div class="chart" id="ls-chart"></div></div><ul class="out" id="ls-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Start at prompt P1 and run ▶ through P3. Among the Qwen2.5 models 1.5B, 7B and 14B, which will have the highest Twitter macro-F1 at P3?</div>
@@ -88,8 +88,8 @@
 <section class="blk" id="embeddings">
   <h3>Can Generic Text Vectors Measure Sentiment?</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=24" target="_blank" rel="noopener"><img src="slides/ch15_embeddings_en.jpg" alt="Slide 23: Can Generic Text Vectors Measure Sentiment?" loading="lazy"></a>
-      <figcaption>Slide 23</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=23" target="_blank" rel="noopener"><img src="slides/ch15_embeddings_en.jpg" alt="Slide 22: Can Generic Text Vectors Measure Sentiment?" loading="lazy"></a>
+      <figcaption>Slide 22</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="em-t">Projection direction in the PC1–PC2 plane: <b id="em-t-v"></b></label><input type="range" id="em-t" min="0" max="180" step="5" value="0"></div><button class="btn play" id="em-play" type="button"></button></div><div class="charts "><div class="chart" id="em-sc"></div><div class="chart" id="em-h"></div></div><ul class="out" id="em-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> The best direction in the plane of the first two principal components of the MiniLM vectors separates positive from negative headlines with AUC ≈ 0.636. What does this imply about the sentiment information in the embeddings?</div>
@@ -98,18 +98,18 @@
 <section class="blk" id="learning-curve">
   <h3>How Many Labels Do You Need?</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=25" target="_blank" rel="noopener"><img src="slides/ch15_learning_curve_en.jpg" alt="Slide 24: How Many Labels Do You Need?" loading="lazy"></a>
-      <figcaption>Slide 24</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=24" target="_blank" rel="noopener"><img src="slides/ch15_learning_curve_en.jpg" alt="Slide 23: How Many Labels Do You Need?" loading="lazy"></a>
+      <figcaption>Slide 23</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="lc-k">Training labels: <b id="lc-k-v"></b></label><input type="range" id="lc-k" min="0" max="7" step="1" value="0"></div><button class="btn play" id="lc-play" type="button"></button></div><div class="charts "><div class="chart" id="lc-chart"></div></div><ul class="out" id="lc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> What is the first tested number of Twitter labels at which MiniLM + LR's mean accuracy across training resamples exceeds FinBERT?</div>
   <details><summary>Answer</summary><p>400. The mean is 71.9% at 200 labels and 73.3% at 400; FinBERT has 72.5%. Some training runs already beat the benchmark at 200, and at 800 all ten do. The threshold of 400 concerns the mean, not every sample. TF-IDF starts lower (66.9% at 100 labels) but reaches about 83% with all 9,543 labels, against 78.6% for embeddings.</p></details>
 </section><h2 class="sec" id="s-look">Look-Ahead Bias and Memorisation</h2>
 <section class="blk" id="memory">
-  <h3>Memory Measured: Months Yes, Days No</h3>
+  <h3>Qwen Separates Historical Up and Down Months of the S&P 500</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=29" target="_blank" rel="noopener"><img src="slides/ch15_memory_auc_en.jpg" alt="Slide 28: Memory Measured: Months Yes, Days No" loading="lazy"></a>
-      <figcaption>Slide 28</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=30" target="_blank" rel="noopener"><img src="slides/ch15_memory_auc_en.jpg" alt="Slide 29: Qwen Separates Historical Up and Down Months of the S&P 500" loading="lazy"></a>
+      <figcaption>Slide 29</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ma-s">Series</label><select id="ma-s"><option value="monthly" selected>S&P 500, months</option><option value="daily">Apple, days</option></select></div><div class="ctl"><label for="ma-m">Model</label><select id="ma-m"><option value="1.5B">Qwen2.5-1.5B</option><option value="7B">Qwen2.5-7B</option><option value="14B" selected>Qwen2.5-14B</option></select></div><div class="ctl"><label for="ma-c">Threshold: "rise" if P(rise) >: <b id="ma-c-v"></b></label><input type="range" id="ma-c" min="0" max="1" step="0.02" value="0.5"></div><button class="btn play" id="ma-play" type="button"></button></div><div class="charts "><div class="chart" id="ma-auc"></div><div class="chart" id="ma-roc"></div></div><ul class="out" id="ma-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> For Qwen2.5-14B, the AUC on the S&P 500 months before the weights were released is 0.69, with a 95% CI of [0.62; 0.75]. What conclusion does this result support?</div>
@@ -118,8 +118,8 @@
 <section class="blk" id="news-hours">
   <h3>News Timestamps: Dates without a Time of Day</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=33" target="_blank" rel="noopener"><img src="slides/ch15_news_hours_en.jpg" alt="Slide 32: News Timestamps: Dates without a Time of Day" loading="lazy"></a>
-      <figcaption>Slide 32</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=34" target="_blank" rel="noopener"><img src="slides/ch15_news_hours_en.jpg" alt="Slide 33: News Timestamps: Dates without a Time of Day" loading="lazy"></a>
+      <figcaption>Slide 33</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="nh-o">Clock: offset from UTC (hours): <b id="nh-o-v"></b></label><input type="range" id="nh-o" min="-12" max="12" step="1" value="0"></div><button class="btn play" id="nh-play" type="button"></button></div><div class="charts "><div class="chart" id="nh-chart"></div></div><ul class="out" id="nh-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> If we move the clock from UTC to UTC−5, do we learn whether the FNSPID headlines appeared before or after the close?</div>
@@ -128,8 +128,8 @@
 <section class="blk" id="reaction">
   <h3>Reaction versus Prediction: Headlines Describe Prices</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=37" target="_blank" rel="noopener"><img src="slides/ch15_contemp_next_en.jpg" alt="Slide 36: Reaction versus Prediction: Headlines Describe Prices" loading="lazy"></a>
-      <figcaption>Slide 36</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=38" target="_blank" rel="noopener"><img src="slides/ch15_contemp_next_en.jpg" alt="Slide 37: Reaction versus Prediction: Headlines Describe Prices" loading="lazy"></a>
+      <figcaption>Slide 37</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="cn-n">Minimum number of headlines per stock-day: <b id="cn-n-v"></b></label><input type="range" id="cn-n" min="1" max="20" step="1" value="1"></div><div class="ctl"><label for="cn-h">Horizons</label><select id="cn-h"><option value="3" selected>d, d+1, d+2</option><option value="6">d … d+5</option></select></div><button class="btn play" id="cn-play" type="button"></button></div><div class="charts "><div class="chart" id="cn-chart"></div></div><ul class="out" id="cn-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> With the initial filter of at least one headline per stock-day, what conclusion do the slope estimates for the excess return of day d+2 support?</div>
@@ -138,8 +138,8 @@
 <section class="blk" id="strategy">
   <h3>Cumulative Strategy Returns: No Net Profit</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=45" target="_blank" rel="noopener"><img src="slides/ch15_strategy_en.jpg" alt="Slide 44: Cumulative Strategy Returns: No Net Profit" loading="lazy"></a>
-      <figcaption>Slide 44</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=46" target="_blank" rel="noopener"><img src="slides/ch15_strategy_en.jpg" alt="Slide 45: Cumulative Strategy Returns: No Net Profit" loading="lazy"></a>
+      <figcaption>Slide 45</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="sg-l">Return day: <b id="sg-l-v"></b></label><input type="range" id="sg-l" min="1" max="5" step="1" value="2"></div><div class="ctl"><label for="sg-c">Cost per one-way trade: <b id="sg-c-v"></b></label><input type="range" id="sg-c" min="0" max="10" step="0.5" value="5"></div><div class="ctl"><label for="sg-t">Up to: <b id="sg-t-v"></b></label><input type="range" id="sg-t" min="0" max="3567" step="1" value="3567"></div><button class="btn play" id="sg-play" type="button"></button></div><div class="charts "><div class="chart" id="sg-chart"></div></div><ul class="out" id="sg-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> For the Qwen2.5-7B strategy on d+2, the gross mean is 5.64 bp a day and about 95% of the days are active. With a one-way cost c = 5 bp per trade, what is the net mean?</div>
@@ -148,8 +148,8 @@
 <section class="blk" id="ppi">
   <h3>PPI on Twitter Headlines: the Bias Correction Is the Main Gain</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=51" target="_blank" rel="noopener"><img src="slides/ch15_ppi_en.jpg" alt="Slide 50: PPI on Twitter Headlines: the Bias Correction Is the Main Gain" loading="lazy"></a>
-      <figcaption>Slide 50</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=58" target="_blank" rel="noopener"><img src="slides/ch15_ppi_en.jpg" alt="Slide 57: PPI on Twitter Headlines: the Bias Correction Is the Main Gain" loading="lazy"></a>
+      <figcaption>Slide 57</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="pp-n">Human-labelled headlines, n: <b id="pp-n-v"></b></label><input type="range" id="pp-n" min="0" max="6" step="1" value="1"></div><button class="btn play" id="pp-play" type="button"></button></div><div class="charts "><div class="chart" id="pp-w"></div><div class="chart" id="pp-c"></div></div><div class="charts "><div class="chart" id="pp-h"></div></div><ul class="out" id="pp-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Keep FinBERT fixed and add unlabelled headlines from the same population. Does this remove the difference between the mean FinBERT score (−0.014) and the mean human tone (0.054)?</div>
@@ -158,8 +158,8 @@
 <section class="blk" id="llt-models">
   <h3>Which Models Read the News Right, and Which Earn the Drift</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=55" target="_blank" rel="noopener"><img src="slides/ch15_llt_models_en.jpg" alt="Slide 54: Which Models Read the News Right, and Which Earn the Drift" loading="lazy"></a>
-      <figcaption>Slide 54</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=50" target="_blank" rel="noopener"><img src="slides/ch15_llt_models_en.jpg" alt="Slide 49: Which Models Read the News Right, and Which Earn the Drift" loading="lazy"></a>
+      <figcaption>Slide 49</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="lt-h">Threshold on the hit rate of the initial reaction: <b id="lt-h-v"></b></label><input type="range" id="lt-h" min="50" max="95" step="1" value="50"></div><button class="btn play" id="lt-play" type="button"></button></div><div class="charts "><div class="chart" id="lt-hit"></div><div class="chart" id="lt-sr"></div></div><ul class="out" id="lt-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> FinBERT has a 90% hit rate for the initial reaction and a drift Sharpe ratio of −0.33. Which distinction explains these results?</div>
@@ -168,8 +168,8 @@
 <section class="blk" id="colour-words">
   <h3>Word Lists Learned from Returns, on the FNSPID Headlines</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=59" target="_blank" rel="noopener"><img src="slides/ch15_colour_words_en.jpg" alt="Slide 58: Word Lists Learned from Returns, on the FNSPID Headlines" loading="lazy"></a>
-      <figcaption>Slide 58</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter15_llm_sentiment.pdf#page=61" target="_blank" rel="noopener"><img src="slides/ch15_colour_words_en.jpg" alt="Slide 60: Word Lists Learned from Returns, on the FNSPID Headlines" loading="lazy"></a>
+      <figcaption>Slide 60</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="cw-c">Cut-off on |D+| (net share of subsamples): <b id="cw-c-v"></b></label><input type="range" id="cw-c" min="50" max="95" step="5" value="80"></div><button class="btn play" id="cw-play" type="button"></button></div><div class="charts "><div class="chart" id="cw-r2"></div><div class="chart" id="cw-b"></div></div><ul class="out" id="cw-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> At |D+| ≥ 80%, the ML words that are not in LM give R² = 0.77% on the 2020–2023 texts, against 0.20% for all LM words. What does this comparison support?</div>
