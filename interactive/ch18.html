@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261016e">
-<link rel="stylesheet" href="interactive.css?v=20261106c">
+<link rel="stylesheet" href="interactive.css?v=20261210a">
 <script>window.MFM_LANG = 'en';</script>
-<link rel="preload" as="script" href="ch18.js?v=20261106c">
+<link rel="preload" as="script" href="ch18.js?v=20261210a">
 <script>
 (function (early, page, rest) {
   'use strict';
@@ -34,7 +34,7 @@
   early.forEach(src => add(src, 0, r => { ok = ok && r; left--; go(); }, false));
   if (!parsed) document.addEventListener('DOMContentLoaded', () => { parsed = true; go(); });
   go();
-})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch18_data.js?v=20261106c", "ch18_text_en.js?v=20261106c", "common.js?v=20261109m"], "ch18.js?v=20261106c", []);
+})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch18_data.js?v=20261210a", "ch18_text_en.js?v=20261210a", "common.js?v=20261109m"], "ch18.js?v=20261210a", []);
 </script>
 </head>
 <body>
@@ -68,8 +68,8 @@
 <section class="blk" id="mes">
   <h3>MES 5% of Thirteen Banks</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=12" target="_blank" rel="noopener"><img src="slides/ch18_mes_en.jpg" alt="Slide 11: MES 5% of Thirteen Banks" loading="lazy"></a>
-      <figcaption>Slide 11</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=13" target="_blank" rel="noopener"><img src="slides/ch18_mes_en.jpg" alt="Slide 12: MES 5% of Thirteen Banks" loading="lazy"></a>
+      <figcaption>Slide 12</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="me-a">Tail level α (%): <b id="me-a-v"></b></label><input type="range" id="me-a" min="1" max="20" step="1" value="5"></div><button class="btn play" id="me-play" type="button"></button></div><div class="charts "><div class="chart" id="me-chart"></div></div><ul class="out" id="me-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> If ▶ increases α from 5% to 10%, must MES fall for every bank?</div>
@@ -78,8 +78,8 @@
 <section class="blk" id="srisk">
   <h3>SRISK as a Function of Leverage</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=17" target="_blank" rel="noopener"><img src="slides/ch18_srisk_en.jpg" alt="Slide 16: SRISK as a Function of Leverage" loading="lazy"></a>
-      <figcaption>Slide 16</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=20" target="_blank" rel="noopener"><img src="slides/ch18_srisk_en.jpg" alt="Slide 19: SRISK as a Function of Leverage" loading="lazy"></a>
+      <figcaption>Slide 19</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="sr-k">Prudential ratio k: <b id="sr-k-v"></b></label><input type="range" id="sr-k" min="3" max="12" step="0.5" value="8"></div><div class="ctl"><label for="sr-l">Assumed leverage Λ: <b id="sr-l-v"></b></label><input type="range" id="sr-l" min="2" max="20" step="0.5" value="10"></div><button class="btn play" id="sr-play" type="button"></button></div><div class="charts "><div class="chart" id="sr-chart"></div><div class="chart" id="sr-bar"></div></div><ul class="out" id="sr-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> With k = 8%, from what leverage does ING need new capital in a 40% market crash? And with k = 5.5%?</div>
@@ -88,8 +88,8 @@
 <section class="blk" id="covar-qr">
   <h3>Quantile Regression: JPMorgan and the Other US Banks</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=22" target="_blank" rel="noopener"><img src="slides/ch18_covar_qr_en.jpg" alt="Slide 21: Quantile Regression: JPMorgan and the Other US Banks" loading="lazy"></a>
-      <figcaption>Slide 21</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=26" target="_blank" rel="noopener"><img src="slides/ch18_covar_qr_en.jpg" alt="Slide 25: Quantile Regression: JPMorgan and the Other US Banks" loading="lazy"></a>
+      <figcaption>Slide 25</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="qr-a">Tail level α (%): <b id="qr-a-v"></b></label><input type="range" id="qr-a" min="1" max="10" step="1" value="1"></div><div class="ctl"><label for="qr-t">Days shown, up to: <b id="qr-t-v"></b></label><input type="range" id="qr-t" min="2" max="4000" step="1" value="4000"></div><button class="btn play" id="qr-play" type="button"></button></div><div class="charts "><div class="chart" id="qr-chart"></div></div><ul class="out" id="qr-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> With α fixed at 1%, what happens to the 1% quantile regression line when ▶ increases the number of displayed days?</div>
@@ -98,8 +98,8 @@
 <section class="blk" id="dcovar">
   <h3>ΔCoVaR 1% of Eleven Banks</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=24" target="_blank" rel="noopener"><img src="slides/ch18_dcovar_en.jpg" alt="Slide 23: ΔCoVaR 1% of Eleven Banks" loading="lazy"></a>
-      <figcaption>Slide 23</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=30" target="_blank" rel="noopener"><img src="slides/ch18_dcovar_en.jpg" alt="Slide 29: ΔCoVaR 1% of Eleven Banks" loading="lazy"></a>
+      <figcaption>Slide 29</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="dc-a">Tail level α (%): <b id="dc-a-v"></b></label><input type="range" id="dc-a" min="1" max="10" step="1" value="1"></div><button class="btn play" id="dc-play" type="button"></button></div><div class="charts "><div class="chart" id="dc-chart"></div></div><ul class="out" id="dc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Is Wells Fargo, with the largest ΔCoVaR 1%, significantly more systemic than Citigroup, with the smallest?</div>
@@ -118,8 +118,8 @@
 <section class="blk" id="exposure">
   <h3>Contribution versus Exposure</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=30" target="_blank" rel="noopener"><img src="slides/ch18_exposure_en.jpg" alt="Slide 29: Contribution versus Exposure" loading="lazy"></a>
-      <figcaption>Slide 29</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=34" target="_blank" rel="noopener"><img src="slides/ch18_exposure_en.jpg" alt="Slide 33: Contribution versus Exposure" loading="lazy"></a>
+      <figcaption>Slide 33</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ex-a">Tail level α (%): <b id="ex-a-v"></b></label><input type="range" id="ex-a" min="1" max="10" step="1" value="1"></div><button class="btn play" id="ex-play" type="button"></button></div><div class="charts "><div class="chart" id="ex-chart"></div></div><ul class="out" id="ex-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> At α = 1%, can we obtain the exposure of ING by inverting the coefficient of the quantile regression used for its contribution?</div>
@@ -128,8 +128,8 @@
 <section class="blk" id="spill-table">
   <h3>The Connectedness Table of Thirteen Banks</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=38" target="_blank" rel="noopener"><img src="slides/ch18_spill_table_en.jpg" alt="Slide 37: The Connectedness Table of Thirteen Banks" loading="lazy"></a>
-      <figcaption>Slide 37</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=43" target="_blank" rel="noopener"><img src="slides/ch18_spill_table_en.jpg" alt="Slide 42: The Connectedness Table of Thirteen Banks" loading="lazy"></a>
+      <figcaption>Slide 42</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="st-h">Horizon H (days): <b id="st-h-v"></b></label><input type="range" id="st-h" min="1" max="30" step="1" value="10"></div><button class="btn play" id="st-play" type="button"></button></div><div class="charts "><div class="chart" id="st-chart"></div></div><ul class="out" id="st-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> At H = 10, a US bank receives on average 84.0% of the forecast error variance of its volatility from US shocks, and the average own-shock share is 26.3%. How much comes, on average, from the other US banks?</div>
@@ -138,8 +138,8 @@
 <section class="blk" id="spill-network">
   <h3>The Net Spillover Network</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=40" target="_blank" rel="noopener"><img src="slides/ch18_spill_network_en.jpg" alt="Slide 39: The Net Spillover Network" loading="lazy"></a>
-      <figcaption>Slide 39</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=45" target="_blank" rel="noopener"><img src="slides/ch18_spill_network_en.jpg" alt="Slide 44: The Net Spillover Network" loading="lazy"></a>
+      <figcaption>Slide 44</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="sn-q">Arrows drawn: the largest: <b id="sn-q-v"></b></label><input type="range" id="sn-q" min="0.5" max="0.95" step="0.05" value="0.75"></div><div class="ctl"><label for="sn-h">Horizon H (days): <b id="sn-h-v"></b></label><input type="range" id="sn-h" min="1" max="30" step="1" value="10"></div><button class="btn play" id="sn-play" type="button"></button></div><div class="charts "><div class="chart" id="sn-chart"></div></div><ul class="out" id="sn-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> With H fixed at 10, what happens to the net positions of the banks if we keep only the largest 5% of the positive pairwise net spillovers, instead of 25%?</div>
@@ -148,8 +148,8 @@
 <section class="blk" id="spill-rolling">
   <h3>Connectedness over Time</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=42" target="_blank" rel="noopener"><img src="slides/ch18_spill_rolling_en.jpg" alt="Slide 41: Connectedness over Time" loading="lazy"></a>
-      <figcaption>Slide 41</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=47" target="_blank" rel="noopener"><img src="slides/ch18_spill_rolling_en.jpg" alt="Slide 46: Connectedness over Time" loading="lazy"></a>
+      <figcaption>Slide 46</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="sp-w">Window</label><select id="sp-w"><option value="100">100 days</option><option value="250" selected>250 days</option><option value="500">500 days</option></select></div><div class="ctl"><label for="sp-h">Horizon H</label><select id="sp-h"><option value="5">5 days</option><option value="10" selected>10 days</option><option value="20">20 days</option></select></div><div class="ctl"><label for="sp-t">Up to: <b id="sp-t-v"></b></label><input type="range" id="sp-t" min="0" max="9999" step="1" value="9999"></div><button class="btn play" id="sp-play" type="button"></button></div><div class="charts "><div class="chart" id="sp-tot"></div><div class="chart" id="sp-net"></div></div><ul class="out" id="sp-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> We keep H = 10 and shorten the rolling window from 250 to 100 trading days. How does the mechanical memory of the COVID-19 episode in the total connectedness index change?</div>
@@ -158,8 +158,8 @@
 <section class="blk" id="frm">
   <h3>The Financial Risk Meter of Thirteen Banks</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=47" target="_blank" rel="noopener"><img src="slides/ch18_frm_rolling_en.jpg" alt="Slide 46: The Financial Risk Meter of Thirteen Banks" loading="lazy"></a>
-      <figcaption>Slide 46</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=52" target="_blank" rel="noopener"><img src="slides/ch18_frm_rolling_en.jpg" alt="Slide 51: The Financial Risk Meter of Thirteen Banks" loading="lazy"></a>
+      <figcaption>Slide 51</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="fr-a">Period analysed: from: <b id="fr-a-v"></b></label><input type="range" id="fr-a" min="0" max="389" step="1" value="0"></div><div class="ctl"><label for="fr-b">to: <b id="fr-b-v"></b></label><input type="range" id="fr-b" min="0" max="389" step="1" value="389"></div><button class="btn play" id="fr-play" type="button"></button></div><div class="charts "><div class="chart" id="fr-frm"></div><div class="chart" id="fr-dens"></div></div><ul class="out" id="fr-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> The contemporaneous correlation with the VIX is 0.65 for the share of active predictors at a fixed λ, against 0.34 for the average GACV penalty (FRM). Is this sufficient to validate an early-warning indicator?</div>
@@ -168,8 +168,8 @@
 <section class="blk" id="stress">
   <h3>Seven Historical Stress Scenarios</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=51" target="_blank" rel="noopener"><img src="slides/ch18_stress_hist_en.jpg" alt="Slide 50: Seven Historical Stress Scenarios" loading="lazy"></a>
-      <figcaption>Slide 50</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=61" target="_blank" rel="noopener"><img src="slides/ch18_stress_hist_en.jpg" alt="Slide 60: Seven Historical Stress Scenarios" loading="lazy"></a>
+      <figcaption>Slide 60</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ss-l">Window length (trading days): <b id="ss-l-v"></b></label><input type="range" id="ss-l" min="3" max="18" step="1" value="10"></div><button class="btn play" id="ss-play" type="button"></button></div><div class="charts "><div class="chart" id="ss-chart"></div></div><ul class="out" id="ss-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> If ▶ increases the stress-window length from 10 to 18 days, must the maximum loss of the bank portfolio rise in every episode?</div>
@@ -178,8 +178,8 @@
 <section class="blk" id="quantile">
   <h3>Spillovers across Quantiles</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=59" target="_blank" rel="noopener"><img src="slides/ch18_case_quantile_index_en.jpg" alt="Slide 58: Spillovers across Quantiles" loading="lazy"></a>
-      <figcaption>Slide 58</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=57" target="_blank" rel="noopener"><img src="slides/ch18_case_quantile_index_en.jpg" alt="Slide 56: Spillovers across Quantiles" loading="lazy"></a>
+      <figcaption>Slide 56</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="qc-p">Quantiles compared</label><select id="qc-p"><option value="0.01">τ = 0.01 and 0.99</option><option value="0.05" selected>τ = 0.05 and 0.95</option><option value="0.1">τ = 0.10 and 0.90</option></select></div><button class="btn play" id="qc-play" type="button"></button></div><div class="charts "><div class="chart" id="qc-chart"></div></div><ul class="out" id="qc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Over the full sample, RTD = 2.19 percentage points. Is this sufficient to state that the two tails have equal connectedness?</div>
@@ -188,8 +188,8 @@
 <section class="blk" id="rate-risk">
   <h3>Treasuries and Bank Equity, 2022–2023</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=62" target="_blank" rel="noopener"><img src="slides/ch18_case_rate_risk_en.jpg" alt="Slide 61: Treasuries and Bank Equity, 2022–2023" loading="lazy"></a>
-      <figcaption>Slide 61</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter18_systemic_risk_networks.pdf#page=68" target="_blank" rel="noopener"><img src="slides/ch18_case_rate_risk_en.jpg" alt="Slide 67: Treasuries and Bank Equity, 2022–2023" loading="lazy"></a>
+      <figcaption>Slide 67</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="rr-w">Rolling window (days): <b id="rr-w-v"></b></label><input type="range" id="rr-w" min="63" max="504" step="21" value="252"></div><button class="btn play" id="rr-play" type="button"></button></div><div class="charts "><div class="chart" id="rr-mtm"></div><div class="chart" id="rr-beta"></div></div><ul class="out" id="rr-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> On 10 March 2023, the rate beta of the six US banks, estimated over 252 days, is +1.08% per +100 bp, with the 95% interval [−0.40%, 2.56%]. What does the two-sided test at 5% support?</div>

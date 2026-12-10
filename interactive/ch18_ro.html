@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261016e">
-<link rel="stylesheet" href="interactive.css?v=20261106c">
+<link rel="stylesheet" href="interactive.css?v=20261210a">
 <script>window.MFM_LANG = 'ro';</script>
-<link rel="preload" as="script" href="ch18.js?v=20261106c">
+<link rel="preload" as="script" href="ch18.js?v=20261210a">
 <script>
 (function (early, page, rest) {
   'use strict';
@@ -34,7 +34,7 @@
   early.forEach(src => add(src, 0, r => { ok = ok && r; left--; go(); }, false));
   if (!parsed) document.addEventListener('DOMContentLoaded', () => { parsed = true; go(); });
   go();
-})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch18_data.js?v=20261106c", "ch18_text_ro.js?v=20261106c", "common.js?v=20261109m"], "ch18.js?v=20261106c", []);
+})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch18_data.js?v=20261210a", "ch18_text_ro.js?v=20261210a", "common.js?v=20261109m"], "ch18.js?v=20261210a", []);
 </script>
 </head>
 <body>
@@ -68,18 +68,18 @@
 <section class="blk" id="mes">
   <h3>MES 5% pentru treisprezece bănci</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=12" target="_blank" rel="noopener"><img src="slides/ch18_mes_ro.jpg" alt="Slide-ul 11: MES 5% pentru treisprezece bănci" loading="lazy"></a>
-      <figcaption>Slide-ul 11</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=13" target="_blank" rel="noopener"><img src="slides/ch18_mes_ro.jpg" alt="Slide-ul 12: MES 5% pentru treisprezece bănci" loading="lazy"></a>
+      <figcaption>Slide-ul 12</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="me-a">Nivelul cozii α (%): <b id="me-a-v"></b></label><input type="range" id="me-a" min="1" max="20" step="1" value="5"></div><button class="btn play" id="me-play" type="button"></button></div><div class="charts "><div class="chart" id="me-chart"></div></div><ul class="out" id="me-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Dacă ▶ mărește α de la 5% la 10%, trebuie să scadă MES pentru fiecare bancă?</div>
   <details><summary>Răspuns</summary><p>Nu există această garanție. Zilele adăugate sînt selectate după randamentul pieței, nu după randamentul băncii, deci MES al unei bănci nu este obligatoriu descrescător în α. În acest eșantion scade pentru toate băncile: pentru JPMorgan, de la 3,21% la 2,34%; este un rezultat empiric, nu o proprietate generală. La α = 5%, S&P 500 pierde în medie 2,72% în acele zile, iar băncile americane între 3,21% (JPMorgan) și 4,03% (Morgan Stanley); în Europa, HSBC pierde 2,53%, față de 3,16% pentru Euro Stoxx 50.</p></details>
 </section>
 <section class="blk" id="srisk">
-  <h3>SRISK în funcție de leverage</h3>
+  <h3>SRISK în funcție de gradul de îndatorare</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=17" target="_blank" rel="noopener"><img src="slides/ch18_srisk_ro.jpg" alt="Slide-ul 16: SRISK în funcție de leverage" loading="lazy"></a>
-      <figcaption>Slide-ul 16</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=20" target="_blank" rel="noopener"><img src="slides/ch18_srisk_ro.jpg" alt="Slide-ul 19: SRISK în funcție de gradul de îndatorare" loading="lazy"></a>
+      <figcaption>Slide-ul 19</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="sr-k">Raportul prudențial k: <b id="sr-k-v"></b></label><input type="range" id="sr-k" min="3" max="12" step="0.5" value="8"></div><div class="ctl"><label for="sr-l">Leverage-ul presupus Λ: <b id="sr-l-v"></b></label><input type="range" id="sr-l" min="2" max="20" step="0.5" value="10"></div><button class="btn play" id="sr-play" type="button"></button></div><div class="charts "><div class="chart" id="sr-chart"></div><div class="chart" id="sr-bar"></div></div><ul class="out" id="sr-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Cu k = 8%, de la ce leverage are nevoie ING de capital nou într-un crah al pieței de 40%? Dar cu k = 5,5%?</div>
@@ -88,8 +88,8 @@
 <section class="blk" id="covar-qr">
   <h3>Regresia cuantilă: JPMorgan și celelalte bănci americane</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=22" target="_blank" rel="noopener"><img src="slides/ch18_covar_qr_ro.jpg" alt="Slide-ul 21: Regresia cuantilă: JPMorgan și celelalte bănci americane" loading="lazy"></a>
-      <figcaption>Slide-ul 21</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=26" target="_blank" rel="noopener"><img src="slides/ch18_covar_qr_ro.jpg" alt="Slide-ul 25: Regresia cuantilă: JPMorgan și celelalte bănci americane" loading="lazy"></a>
+      <figcaption>Slide-ul 25</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="qr-a">Nivelul cozii α (%): <b id="qr-a-v"></b></label><input type="range" id="qr-a" min="1" max="10" step="1" value="1"></div><div class="ctl"><label for="qr-t">Zile afișate, pînă la: <b id="qr-t-v"></b></label><input type="range" id="qr-t" min="2" max="4000" step="1" value="4000"></div><button class="btn play" id="qr-play" type="button"></button></div><div class="charts "><div class="chart" id="qr-chart"></div></div><ul class="out" id="qr-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Cu α = 1% fix, ce se întîmplă cu dreapta cuantilă de 1% cînd ▶ mărește numărul zilelor afișate?</div>
@@ -98,8 +98,8 @@
 <section class="blk" id="dcovar">
   <h3>ΔCoVaR 1% pentru unsprezece bănci</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=24" target="_blank" rel="noopener"><img src="slides/ch18_dcovar_ro.jpg" alt="Slide-ul 23: ΔCoVaR 1% pentru unsprezece bănci" loading="lazy"></a>
-      <figcaption>Slide-ul 23</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=30" target="_blank" rel="noopener"><img src="slides/ch18_dcovar_ro.jpg" alt="Slide-ul 29: ΔCoVaR 1% pentru unsprezece bănci" loading="lazy"></a>
+      <figcaption>Slide-ul 29</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="dc-a">Nivelul cozii α (%): <b id="dc-a-v"></b></label><input type="range" id="dc-a" min="1" max="10" step="1" value="1"></div><button class="btn play" id="dc-play" type="button"></button></div><div class="charts "><div class="chart" id="dc-chart"></div></div><ul class="out" id="dc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Este Wells Fargo, cu cel mai mare ΔCoVaR 1%, semnificativ mai sistemică decît Citigroup, cu cel mai mic?</div>
@@ -118,8 +118,8 @@
 <section class="blk" id="exposure">
   <h3>Contribuție față de expunere</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=30" target="_blank" rel="noopener"><img src="slides/ch18_exposure_ro.jpg" alt="Slide-ul 29: Contribuție față de expunere" loading="lazy"></a>
-      <figcaption>Slide-ul 29</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=34" target="_blank" rel="noopener"><img src="slides/ch18_exposure_ro.jpg" alt="Slide-ul 33: Contribuție față de expunere" loading="lazy"></a>
+      <figcaption>Slide-ul 33</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ex-a">Nivelul cozii α (%): <b id="ex-a-v"></b></label><input type="range" id="ex-a" min="1" max="10" step="1" value="1"></div><button class="btn play" id="ex-play" type="button"></button></div><div class="charts "><div class="chart" id="ex-chart"></div></div><ul class="out" id="ex-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> La α = 1%, putem obține expunerea ING inversînd coeficientul regresiei cuantile folosite pentru contribuția ei?</div>
@@ -128,8 +128,8 @@
 <section class="blk" id="spill-table">
   <h3>Tabelul conectivității pentru treisprezece bănci</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=38" target="_blank" rel="noopener"><img src="slides/ch18_spill_table_ro.jpg" alt="Slide-ul 37: Tabelul conectivității pentru treisprezece bănci" loading="lazy"></a>
-      <figcaption>Slide-ul 37</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=43" target="_blank" rel="noopener"><img src="slides/ch18_spill_table_ro.jpg" alt="Slide-ul 42: Tabelul conectivității pentru treisprezece bănci" loading="lazy"></a>
+      <figcaption>Slide-ul 42</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="st-h">Orizontul H (zile): <b id="st-h-v"></b></label><input type="range" id="st-h" min="1" max="30" step="1" value="10"></div><button class="btn play" id="st-play" type="button"></button></div><div class="charts "><div class="chart" id="st-chart"></div></div><ul class="out" id="st-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> La H = 10, o bancă americană primește în medie 84,0% din dispersia erorii de prognoză a volatilității de la șocurile americane, iar cota medie a șocurilor proprii este 26,3%. Cît revine, în medie, celorlalte bănci americane?</div>
@@ -138,8 +138,8 @@
 <section class="blk" id="spill-network">
   <h3>Rețeaua de spillover net</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=40" target="_blank" rel="noopener"><img src="slides/ch18_spill_network_ro.jpg" alt="Slide-ul 39: Rețeaua de spillover net" loading="lazy"></a>
-      <figcaption>Slide-ul 39</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=45" target="_blank" rel="noopener"><img src="slides/ch18_spill_network_ro.jpg" alt="Slide-ul 44: Rețeaua de spillover net" loading="lazy"></a>
+      <figcaption>Slide-ul 44</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="sn-q">Săgeți desenate: cele mai mari: <b id="sn-q-v"></b></label><input type="range" id="sn-q" min="0.5" max="0.95" step="0.05" value="0.75"></div><div class="ctl"><label for="sn-h">Orizontul H (zile): <b id="sn-h-v"></b></label><input type="range" id="sn-h" min="1" max="30" step="1" value="10"></div><button class="btn play" id="sn-play" type="button"></button></div><div class="charts "><div class="chart" id="sn-chart"></div></div><ul class="out" id="sn-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Cu H = 10 fix, ce se întîmplă cu pozițiile nete ale băncilor dacă păstrăm doar cele mai mari 5% dintre spillover-urile nete pozitive pe perechi, în loc de 25%?</div>
@@ -148,8 +148,8 @@
 <section class="blk" id="spill-rolling">
   <h3>Conectivitatea în timp</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=42" target="_blank" rel="noopener"><img src="slides/ch18_spill_rolling_ro.jpg" alt="Slide-ul 41: Conectivitatea în timp" loading="lazy"></a>
-      <figcaption>Slide-ul 41</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=47" target="_blank" rel="noopener"><img src="slides/ch18_spill_rolling_ro.jpg" alt="Slide-ul 46: Conectivitatea în timp" loading="lazy"></a>
+      <figcaption>Slide-ul 46</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="sp-w">Fereastra</label><select id="sp-w"><option value="100">100 de zile</option><option value="250" selected>250 de zile</option><option value="500">500 de zile</option></select></div><div class="ctl"><label for="sp-h">Orizontul H</label><select id="sp-h"><option value="5">5 zile</option><option value="10" selected>10 zile</option><option value="20">20 de zile</option></select></div><div class="ctl"><label for="sp-t">Pînă la: <b id="sp-t-v"></b></label><input type="range" id="sp-t" min="0" max="9999" step="1" value="9999"></div><button class="btn play" id="sp-play" type="button"></button></div><div class="charts "><div class="chart" id="sp-tot"></div><div class="chart" id="sp-net"></div></div><ul class="out" id="sp-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Păstrăm H = 10 și scurtăm fereastra rolling de la 250 la 100 de zile de tranzacționare. Cum se schimbă memoria mecanică a episodului COVID-19 în indicele de conectivitate totală?</div>
@@ -158,8 +158,8 @@
 <section class="blk" id="frm">
   <h3>Financial Risk Meter pentru treisprezece bănci</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=47" target="_blank" rel="noopener"><img src="slides/ch18_frm_rolling_ro.jpg" alt="Slide-ul 46: Financial Risk Meter pentru treisprezece bănci" loading="lazy"></a>
-      <figcaption>Slide-ul 46</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=52" target="_blank" rel="noopener"><img src="slides/ch18_frm_rolling_ro.jpg" alt="Slide-ul 51: Financial Risk Meter pentru treisprezece bănci" loading="lazy"></a>
+      <figcaption>Slide-ul 51</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="fr-a">Perioada analizată: de la: <b id="fr-a-v"></b></label><input type="range" id="fr-a" min="0" max="389" step="1" value="0"></div><div class="ctl"><label for="fr-b">pînă la: <b id="fr-b-v"></b></label><input type="range" id="fr-b" min="0" max="389" step="1" value="389"></div><button class="btn play" id="fr-play" type="button"></button></div><div class="charts "><div class="chart" id="fr-frm"></div><div class="chart" id="fr-dens"></div></div><ul class="out" id="fr-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Corelația contemporană cu VIX este 0,65 pentru proporția predictorilor activi la λ fix, față de 0,34 pentru penalizarea GACV medie (FRM). Este suficient pentru a valida un indicator de avertizare timpurie?</div>
@@ -168,8 +168,8 @@
 <section class="blk" id="stress">
   <h3>Șapte scenarii istorice de stres</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=51" target="_blank" rel="noopener"><img src="slides/ch18_stress_hist_ro.jpg" alt="Slide-ul 50: Șapte scenarii istorice de stres" loading="lazy"></a>
-      <figcaption>Slide-ul 50</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=61" target="_blank" rel="noopener"><img src="slides/ch18_stress_hist_ro.jpg" alt="Slide-ul 60: Șapte scenarii istorice de stres" loading="lazy"></a>
+      <figcaption>Slide-ul 60</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ss-l">Lungimea ferestrei (zile de tranzacționare): <b id="ss-l-v"></b></label><input type="range" id="ss-l" min="3" max="18" step="1" value="10"></div><button class="btn play" id="ss-play" type="button"></button></div><div class="charts "><div class="chart" id="ss-chart"></div></div><ul class="out" id="ss-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Dacă ▶ mărește lungimea ferestrei de stres de la 10 la 18 zile, trebuie să crească în fiecare episod pierderea maximă a portofoliului bancar?</div>
@@ -178,8 +178,8 @@
 <section class="blk" id="quantile">
   <h3>Spillover-ul pe cuantile</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=59" target="_blank" rel="noopener"><img src="slides/ch18_case_quantile_index_ro.jpg" alt="Slide-ul 58: Spillover-ul pe cuantile" loading="lazy"></a>
-      <figcaption>Slide-ul 58</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=57" target="_blank" rel="noopener"><img src="slides/ch18_case_quantile_index_ro.jpg" alt="Slide-ul 56: Spillover-ul pe cuantile" loading="lazy"></a>
+      <figcaption>Slide-ul 56</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="qc-p">Cuantilele comparate</label><select id="qc-p"><option value="0.01">τ = 0,01 și 0,99</option><option value="0.05" selected>τ = 0,05 și 0,95</option><option value="0.1">τ = 0,10 și 0,90</option></select></div><button class="btn play" id="qc-play" type="button"></button></div><div class="charts "><div class="chart" id="qc-chart"></div></div><ul class="out" id="qc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pe întregul eșantion, RTD = 2,19 puncte procentuale. Este suficient pentru a afirma că cele două cozi au conectivitate egală?</div>
@@ -188,8 +188,8 @@
 <section class="blk" id="rate-risk">
   <h3>Titlurile de stat și acțiunile bancare, 2022–2023</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=62" target="_blank" rel="noopener"><img src="slides/ch18_case_rate_risk_ro.jpg" alt="Slide-ul 61: Titlurile de stat și acțiunile bancare, 2022–2023" loading="lazy"></a>
-      <figcaption>Slide-ul 61</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol18_risc_sistemic_retele.pdf#page=68" target="_blank" rel="noopener"><img src="slides/ch18_case_rate_risk_ro.jpg" alt="Slide-ul 67: Titlurile de stat și acțiunile bancare, 2022–2023" loading="lazy"></a>
+      <figcaption>Slide-ul 67</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="rr-w">Fereastra rolling (zile): <b id="rr-w-v"></b></label><input type="range" id="rr-w" min="63" max="504" step="21" value="252"></div><button class="btn play" id="rr-play" type="button"></button></div><div class="charts "><div class="chart" id="rr-mtm"></div><div class="chart" id="rr-beta"></div></div><ul class="out" id="rr-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> La 10 martie 2023, beta pe dobîndă al celor șase bănci americane, estimat pe 252 de zile, este +1,08% la +100 bp, cu intervalul de 95% [−0,40%; 2,56%]. Ce susține testul bilateral la 5%?</div>
