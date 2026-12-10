@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261016e">
-<link rel="stylesheet" href="interactive.css?v=20261106c">
+<link rel="stylesheet" href="interactive.css?v=20261210a">
 <script>window.MFM_LANG = 'en';</script>
-<link rel="preload" as="script" href="ch13.js?v=20261106c">
+<link rel="preload" as="script" href="ch13.js?v=20261210a">
 <script>
 (function (early, page, rest) {
   'use strict';
@@ -34,7 +34,7 @@
   early.forEach(src => add(src, 0, r => { ok = ok && r; left--; go(); }, false));
   if (!parsed) document.addEventListener('DOMContentLoaded', () => { parsed = true; go(); });
   go();
-})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch13_data.js?v=20261106c", "ch13_text_en.js?v=20261106c", "common.js?v=20261109m"], "ch13.js?v=20261106c", []);
+})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch13_data.js?v=20261210a", "ch13_text_en.js?v=20261210a", "common.js?v=20261109m"], "ch13.js?v=20261210a", []);
 </script>
 </head>
 <body>
@@ -53,7 +53,7 @@
 </ul></nav>
 <main class="imain">
 <p class="lead">The slide of the lecture is on the left, the same figure on the right, computed in the browser from the same data. The ▶ button moves the parameter step by step.</p>
-<p class="toc"><a href="#s-pred">What Can Machine Learning Predict in Finance?</a> · <a href="#s-tool">Machine Learning Methods</a> · <a href="#s-feat">Features: Fractional Differencing and Its Limitations</a> · <a href="#s-lab">Labels: Definition of the Target Variable</a> · <a href="#s-val">Validation without Information Leakage</a> · <a href="#s-case">Case Study: Predicting the S&P 500</a> · <a href="#s-sel">Selection and Backtest Overfitting</a> · <a href="#s-inf">Machine Learning for Inference</a> · <a href="#s-front">Current Research: Structural and Flexible Models</a></p>
+<p class="toc"><a href="#s-pred">What Can Machine Learning Predict in Finance?</a> · <a href="#s-feat">Features: Fractional Differencing and Its Limitations</a> · <a href="#s-lab">Labels: Definition of the Target Variable</a> · <a href="#s-val">Validation without Information Leakage</a> · <a href="#s-case">Case Study: Predicting the S&P 500</a> · <a href="#s-sel">Selection and Backtest Overfitting</a> · <a href="#s-inf">Machine Learning for Inference</a> · <a href="#s-front">Further Topics: Flexible Models in Asset Pricing</a></p>
 <h2 class="sec" id="s-pred">What Can Machine Learning Predict in Finance?</h2>
 <section class="blk" id="predictability">
   <h3>What Is Predictable? Direction vs. Risk</h3>
@@ -64,16 +64,6 @@
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> For the S&P 500 over 2000–2026, daily-return autocorrelations are small at most lags. What do the autocorrelations of absolute returns |r_t| look like?</div>
   <details><summary>Answer</summary><p>For |r_t|, autocorrelation is 0.29 at lag 1 and 0.16 at lag 40; all 40 lie outside the ±0.024 band. For returns, the first-order autocorrelation is −0.10, and 13 of 40 lie outside the band. Low linear autocorrelation does not imply independence, and taking absolute values does not simply square the ACF. The result indicates persistence in return magnitudes. The ±0.024 band is a pointwise i.i.d. reference, not a simultaneous band robust to heteroskedasticity.</p></details>
-</section><h2 class="sec" id="s-tool">Machine Learning Methods</h2>
-<section class="blk" id="lasso-path">
-  <h3>LASSO Regularisation Path</h3>
-  <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=14" target="_blank" rel="noopener"><img src="slides/ch13_lasso_path_en.jpg" alt="Slide 13: LASSO Regularisation Path" loading="lazy"></a>
-      <figcaption>Slide 13</figcaption></figure>
-    <div class="live"><div class="ctls"><div class="ctl"><label for="la-pen">Penalty</label><select id="la-pen"><option value="l1" selected>LASSO (L1)</option><option value="l2">Ridge (L2)</option></select></div><div class="ctl"><label for="la-k">Penalty, from strong to weak: <b id="la-k-v"></b></label><input type="range" id="la-k" min="0" max="39" step="1" value="39"></div><button class="btn play" id="la-play" type="button"></button></div><div class="charts "><div class="chart" id="la-path"></div><div class="chart" id="la-bar"></div></div><ul class="out" id="la-out"></ul></div>
-  </div>
-  <div class="ask"><span class="ask-tag">Question for the room</span> On the LASSO path fitted to the full sample, which feature first becomes non-zero as the penalty decreases?</div>
-  <details><summary>Answer</summary><p>The first feature is ffd_price. vol_20 has the largest absolute coefficient at a weak penalty, which does not determine entry order. First-order return autocorrelation does not determine it either. The truncated FFD filter retains a component proportional to the log-price level. Early entry does not establish predictive skill: mean purged-CV AUC, with the scaler estimated in each fold, ranges from 0.476 to 0.486 across penalties with at least one non-zero coefficient.</p></details>
 </section><h2 class="sec" id="s-feat">Features: Fractional Differencing and Its Limitations</h2>
 <section class="blk" id="ffd-adf">
   <h3>The ADF Statistic Along d: S&P 500</h3>
@@ -84,12 +74,22 @@
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> At d = 0.25, ADF with one lag rejects the unit root. Is this rejection sufficient to treat the FFD series as stationary?</div>
   <details><summary>Answer</summary><p>ADF with one lag rejects: −2.96 < −2.86. With 34 AIC-selected lags, the statistic is −0.72 and does not reject. Neither decision is a proof. The structural argument is that, for an I(1) log price, a finite filter whose weights sum to 0.178 retains the I(1) component. The 0.98 correlation with the log price is a warning sign, not a stationarity test.</p></details>
+</section>
+<section class="blk" id="lasso-path">
+  <h3>LASSO Regularisation Path</h3>
+  <div class="pair">
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=26" target="_blank" rel="noopener"><img src="slides/ch13_lasso_path_en.jpg" alt="Slide 25: LASSO Regularisation Path" loading="lazy"></a>
+      <figcaption>Slide 25</figcaption></figure>
+    <div class="live"><div class="ctls"><div class="ctl"><label for="la-pen">Penalty</label><select id="la-pen"><option value="l1" selected>LASSO (L1)</option><option value="l2">Ridge (L2)</option></select></div><div class="ctl"><label for="la-k">Penalty, from strong to weak: <b id="la-k-v"></b></label><input type="range" id="la-k" min="0" max="39" step="1" value="39"></div><button class="btn play" id="la-play" type="button"></button></div><div class="charts "><div class="chart" id="la-path"></div><div class="chart" id="la-bar"></div></div><ul class="out" id="la-out"></ul></div>
+  </div>
+  <div class="ask"><span class="ask-tag">Question for the room</span> On the LASSO path fitted to the full sample, which feature first becomes non-zero as the penalty decreases?</div>
+  <details><summary>Answer</summary><p>The first feature is ffd_price. vol_20 has the largest absolute coefficient at a weak penalty, which does not determine entry order. First-order return autocorrelation does not determine it either. The truncated FFD filter retains a component proportional to the log-price level. Early entry does not establish predictive skill: mean purged-CV AUC, with the scaler estimated in each fold, ranges from 0.476 to 0.486 across penalties with at least one non-zero coefficient.</p></details>
 </section><h2 class="sec" id="s-lab">Labels: Definition of the Target Variable</h2>
 <section class="blk" id="triple-barrier">
   <h3>Triple Barrier: S&P 500 in 2022</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=25" target="_blank" rel="noopener"><img src="slides/ch13_triple_barrier_en.jpg" alt="Slide 24: Triple Barrier: S&P 500 in 2022" loading="lazy"></a>
-      <figcaption>Slide 24</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=30" target="_blank" rel="noopener"><img src="slides/ch13_triple_barrier_en.jpg" alt="Slide 29: Triple Barrier: S&P 500 in 2022" loading="lazy"></a>
+      <figcaption>Slide 29</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="tb-w">Barrier width π (in σ√h): <b id="tb-w-v"></b></label><input type="range" id="tb-w" min="0.25" max="3" step="0.25" value="1"></div><div class="ctl"><label for="tb-h">Horizon h (trading days): <b id="tb-h-v"></b></label><input type="range" id="tb-h" min="5" max="40" step="1" value="15"></div><button class="btn play" id="tb-play" type="button"></button></div><div class="charts "><div class="chart" id="tb-chart"></div></div><ul class="out" id="tb-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> An event first hits the profit barrier on day 5. On day 15, the price is below its entry level. Which label does the page’s implementation assign?</div>
@@ -98,8 +98,8 @@
 <section class="blk" id="purged-cv">
   <h3>Purged K-Fold with Embargo</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=31" target="_blank" rel="noopener"><img src="slides/ch13_purged_cv_scheme_en.jpg" alt="Slide 30: Purged K-Fold with Embargo" loading="lazy"></a>
-      <figcaption>Slide 30</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=37" target="_blank" rel="noopener"><img src="slides/ch13_purged_cv_scheme_en.jpg" alt="Slide 36: Purged K-Fold with Embargo" loading="lazy"></a>
+      <figcaption>Slide 36</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="pc-k">Number of folds K: <b id="pc-k-v"></b></label><input type="range" id="pc-k" min="3" max="10" step="1" value="5"></div><div class="ctl"><label for="pc-h">Label length h (observations): <b id="pc-h-v"></b></label><input type="range" id="pc-h" min="0" max="15" step="1" value="4"></div><div class="ctl"><label for="pc-e">Embargo e (observations): <b id="pc-e-v"></b></label><input type="range" id="pc-e" min="0" max="10" step="1" value="3"></div><button class="btn play" id="pc-play" type="button"></button></div><div class="charts "><div class="chart" id="pc-chart"></div></div><ul class="out" id="pc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> In the scheme with 100 observations and 5 folds, keep the embargo at e = 3. If label length increases from h = 4 to h = 6, how many training observations are excluded around the middle fold?</div>
@@ -108,8 +108,8 @@
 <section class="blk" id="leakage">
   <h3>Leakage Experiment with an Unpredictable Target</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=32" target="_blank" rel="noopener"><img src="slides/ch13_leakage_experiment_en.jpg" alt="Slide 31: Leakage Experiment with an Unpredictable Target" loading="lazy"></a>
-      <figcaption>Slide 31</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=38" target="_blank" rel="noopener"><img src="slides/ch13_leakage_experiment_en.jpg" alt="Slide 37: Leakage Experiment with an Unpredictable Target" loading="lazy"></a>
+      <figcaption>Slide 37</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="lk-h">Length h of the labels and of the rolling means (days): <b id="lk-h-v"></b></label><input type="range" id="lk-h" min="0" max="6" step="1" value="4"></div><button class="btn play" id="lk-play" type="button"></button></div><div class="charts "><div class="chart" id="lk-bar"></div><div class="chart" id="lk-line"></div></div><ul class="out" id="lk-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> In the simulation with independent, symmetric increments and noise features, shuffled K-fold gives 69.4%, versus 49.6% with purging and embargo. What explains the difference?</div>
@@ -118,8 +118,8 @@
 <section class="blk" id="model-comparison">
   <h3>Model Comparison: Fold Means</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=39" target="_blank" rel="noopener"><img src="slides/ch13_model_comparison_en.jpg" alt="Slide 38: Model Comparison: Fold Means" loading="lazy"></a>
-      <figcaption>Slide 38</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=45" target="_blank" rel="noopener"><img src="slides/ch13_model_comparison_en.jpg" alt="Slide 44: Model Comparison: Fold Means" loading="lazy"></a>
+      <figcaption>Slide 44</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="mc-c">Probability threshold for "up": <b id="mc-c-v"></b></label><input type="range" id="mc-c" min="0.4" max="0.65" step="0.005" value="0.5"></div><button class="btn play" id="mc-play" type="button"></button></div><div class="charts "><div class="chart" id="mc-acc"></div><div class="chart" id="mc-auc"></div></div><div class="charts "><div class="chart" id="mc-thr"></div></div><ul class="out" id="mc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> At threshold 0.5, the logit has 57.7% accuracy. Does this result establish an accuracy advantage over the always-"up" rule?</div>
@@ -128,8 +128,8 @@
 <section class="blk" id="walk-forward">
   <h3>Walk-Forward Backtest: Results</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=43" target="_blank" rel="noopener"><img src="slides/ch13_walk_forward_backtest_en.jpg" alt="Slide 42: Walk-Forward Backtest: Results" loading="lazy"></a>
-      <figcaption>Slide 42</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=49" target="_blank" rel="noopener"><img src="slides/ch13_walk_forward_backtest_en.jpg" alt="Slide 48: Walk-Forward Backtest: Results" loading="lazy"></a>
+      <figcaption>Slide 48</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="wf-c">Threshold on the predicted probability for a long position: <b id="wf-c-v"></b></label><input type="range" id="wf-c" min="0.45" max="0.6" step="0.005" value="0.5"></div><div class="ctl"><label for="wf-b">Cost per change of position: <b id="wf-b-v"></b></label><input type="range" id="wf-b" min="0" max="20" step="1" value="5"></div><button class="btn play" id="wf-play" type="button"></button></div><div class="charts "><div class="chart" id="wf-chart"></div></div><ul class="out" id="wf-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> The GBM long/cash strategy has 76% average exposure. Can we treat it as buy-and-hold with constant 76% exposure when comparing Sharpe ratios?</div>
@@ -138,8 +138,8 @@
 <section class="blk" id="anomalies">
   <h3>Anomalies and the Market: Out-of-Sample Gain over the Historical Mean</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=46" target="_blank" rel="noopener"><img src="slides/ch13_dlrz_oos_en.jpg" alt="Slide 45: Anomalies and the Market: Out-of-Sample Gain over the Historical Mean" loading="lazy"></a>
-      <figcaption>Slide 45</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=53" target="_blank" rel="noopener"><img src="slides/ch13_dlrz_oos_en.jpg" alt="Slide 52: Anomalies and the Market: Out-of-Sample Gain over the Historical Mean" loading="lazy"></a>
+      <figcaption>Slide 52</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="an-y">End of the evaluation period (December): <b id="an-y-v"></b></label><input type="range" id="an-y" min="1990" max="2026" step="1" value="2026"></div><div class="ctl"><label for="an-s">Anomalies in the combination</label><select id="an-s"><option value="all" selected>all 15</option><option value="ff">7 factors</option><option value="dec">8 decile spreads</option></select></div><button class="btn play" id="an-play" type="button"></button></div><div class="charts "><div class="chart" id="an-gain"></div></div><div class="charts "><div class="chart" id="an-uni"></div></div><ul class="out" id="an-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> OLS on all 15 anomalies has an R²OOS of −7.41% over 1985–2026. Why does the mean of the 15 univariate forecasts do better, with 0.41%?</div>
@@ -148,8 +148,8 @@
 <section class="blk" id="max-sharpe">
   <h3>The Best of N Zero-Skill Strategies</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=50" target="_blank" rel="noopener"><img src="slides/ch13_expected_max_sharpe_en.jpg" alt="Slide 49: The Best of N Zero-Skill Strategies" loading="lazy"></a>
-      <figcaption>Slide 49</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=56" target="_blank" rel="noopener"><img src="slides/ch13_expected_max_sharpe_en.jpg" alt="Slide 55: The Best of N Zero-Skill Strategies" loading="lazy"></a>
+      <figcaption>Slide 55</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="em-k">Number of strategies N: <b id="em-k-v"></b></label><input type="range" id="em-k" min="0" max="9" step="1" value="9"></div><button class="btn play" id="em-play" type="button"></button></div><div class="charts "><div class="chart" id="em-curve"></div><div class="chart" id="em-hist"></div></div><ul class="out" id="em-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> For 1,000 independent zero-skill strategies, each evaluated on 5 years of i.i.d. daily returns, what is the approximate expected maximum annualised Sharpe ratio?</div>
@@ -158,8 +158,8 @@
 <section class="blk" id="is-oos">
   <h3>In-Sample (IS) vs. Out-of-Sample (OOS): Bitcoin Grid Search</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=52" target="_blank" rel="noopener"><img src="slides/ch13_is_vs_oos_en.jpg" alt="Slide 51: In-Sample (IS) vs. Out-of-Sample (OOS): Bitcoin Grid Search" loading="lazy"></a>
-      <figcaption>Slide 51</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=58" target="_blank" rel="noopener"><img src="slides/ch13_is_vs_oos_en.jpg" alt="Slide 57: In-Sample (IS) vs. Out-of-Sample (OOS): Bitcoin Grid Search" loading="lazy"></a>
+      <figcaption>Slide 57</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="io-y">Start of the out-of-sample period (1 January): <b id="io-y-v"></b></label><input type="range" id="io-y" min="2018" max="2024" step="1" value="2021"></div><div class="ctl"><label for="io-q">Best q% in-sample: <b id="io-q-v"></b></label><input type="range" id="io-q" min="1" max="50" step="1" value="10"></div><button class="btn play" id="io-play" type="button"></button></div><div class="charts "><div class="chart" id="io-chart"></div></div><ul class="out" id="io-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Using only May 2015–December 2020, we select the rule with the highest in-sample SR, 2.02. What SR does this rule achieve in 2021–2026?</div>
@@ -168,18 +168,18 @@
 <section class="blk" id="vix">
   <h3>Worked Example: Does the VIX Predict S&P 500 Returns?</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=60" target="_blank" rel="noopener"><img src="slides/ch13_vix_inference_en.jpg" alt="Slide 59: Worked Example: Does the VIX Predict S&P 500 Returns?" loading="lazy"></a>
-      <figcaption>Slide 59</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=67" target="_blank" rel="noopener"><img src="slides/ch13_vix_inference_en.jpg" alt="Slide 66: Worked Example: Does the VIX Predict S&P 500 Returns?" loading="lazy"></a>
+      <figcaption>Slide 66</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="vx-l">Newey–West (HAC) lags: <b id="vx-l-v"></b></label><input type="range" id="vx-l" min="0" max="9" step="1" value="4"></div><button class="btn play" id="vx-play" type="button"></button></div><div class="charts "><div class="chart" id="vx-chart"></div></div><ul class="out" id="vx-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> OLS on log VIX alone gives 7.5 bp, with interval [−10.3, 25.2]. Why is the double-selection interval almost twice as wide?</div>
   <details><summary>Answer</summary><p>With 4 HAC lags, the double-selection interval, [−22.1, 40.8] bp, is about 1.8 times wider. The 15 controls selected for log VIX reduce its remaining variation after adjustment, which can increase the standard error. The methods use the same sample, and both intervals use HAC correction. Coefficient magnitude does not proportionally determine interval width. The [−22.1, 40.8] bp interval does not distinguish the predictive coefficient from zero at the 5% level.</p></details>
-</section><h2 class="sec" id="s-front">Current Research: Structural and Flexible Models</h2>
+</section><h2 class="sec" id="s-front">Further Topics: Flexible Models in Asset Pricing</h2>
 <section class="blk" id="deep-sdf">
   <h3>Deep Learning in Asset Pricing: Out-of-Sample Sharpe Ratios</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=64" target="_blank" rel="noopener"><img src="slides/ch13_cpz_sharpe_en.jpg" alt="Slide 63: Deep Learning in Asset Pricing: Out-of-Sample Sharpe Ratios" loading="lazy"></a>
-      <figcaption>Slide 63</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter13_machine_learning.pdf#page=107" target="_blank" rel="noopener"><img src="slides/ch13_cpz_sharpe_en.jpg" alt="Slide 106: Deep Learning in Asset Pricing: Out-of-Sample Sharpe Ratios" loading="lazy"></a>
+      <figcaption>Slide 106</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="cp-y">Estimation period of the weights: <b id="cp-y-v"></b></label><input type="range" id="cp-y" min="1976" max="1991" step="1" value="1986"></div><div class="ctl"><label for="cp-t">Test period</label><select id="cp-t"><option value="paper" selected>1992–2016</option><option value="after">2017–2026</option><option value="all">1992–2026</option></select></div><button class="btn play" id="cp-play" type="button"></button></div><div class="charts "><div class="chart" id="cp-sr"></div><div class="chart" id="cp-w"></div></div><ul class="out" id="cp-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> With FF5 weights estimated on 1967–1986 and then held fixed, what is the monthly Sharpe ratio over the 1992–2016 test period?</div>
