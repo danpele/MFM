@@ -2,6 +2,7 @@
 const CH8_DE = s => { const n = parseFloat(String(s).replace(/[^0-9,.]/g, '').replace(',', '.')), r = n % 100; return s + (Number.isInteger(n) && n >= 20 && (r === 0 || r >= 20) ? ' de' : ''); };
 window.CH8_TEXT = {
  whole: 'toată perioada', none: 'niciunul', withheld: 'reținut', zone: { green: 'verde', yellow: 'galbenă', red: 'roșie' },
+ side: r => r ? 'Pe randamente: linia este −VaR (cuantila prognozată a randamentului), iar o depășire este o zi cu r<sub>t</sub> &lt; −VaR<sub>t</sub>. Sînt aceleași zile ca L<sub>t</sub> &gt; VaR<sub>t</sub> pe pierderi.' : 'Pe pierderi, L<sub>t</sub> = −r<sub>t</sub>: linia este VaR, iar o depășire este o zi cu L<sub>t</sub> &gt; VaR<sub>t</sub>. Testele capitolului folosesc această formă.',
  fa0: (y, a) => `Evaluare pînă la 31.12.${y}, VaR ${a}% GARCH-EVT; rata de depășire se calculează pe zilele cu prognoză.`,
  fa: (s, x, n, q) => `${s}: ${CH8_DE(x)} depășiri în ${CH8_DE(n)} zile, rata ${q}.`,
  sv: (p, n, e, a, b) => `${p}: ${CH8_DE(n)} zile; 1% din zile înseamnă ${e} depășiri așteptate. Depășiri: HS ${a}, GARCH-t ${b}.`,

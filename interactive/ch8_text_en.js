@@ -1,6 +1,7 @@
 // Readouts of the Chapter 8 interactive page, written by latex/build_interactive_ch8.py.
 window.CH8_TEXT = {
  whole: 'whole period', none: 'none', withheld: 'withheld', zone: { green: 'green', yellow: 'yellow', red: 'red' },
+ side: r => r ? 'On returns: the line is −VaR (the forecast quantile of the return), and a breach is a day with r<sub>t</sub> &lt; −VaR<sub>t</sub>. These are the same days as L<sub>t</sub> &gt; VaR<sub>t</sub> on losses.' : 'On losses, L<sub>t</sub> = −r<sub>t</sub>: the line is VaR, and a breach is a day with L<sub>t</sub> &gt; VaR<sub>t</sub>. The tests of the chapter use this form.',
  fa0: (y, a) => `Evaluation up to 31.12.${y}, GARCH-EVT VaR ${a}%; the breach rate is computed on the days with a forecast.`,
  fa: (s, x, n, q) => `${s}: ${x} breaches in ${n} days, rate ${q}.`,
  sv: (p, n, e, a, b) => `${p}: ${n} days; 1% of the days means ${e} expected breaches. Breaches: HS ${a}, GARCH-t ${b}.`,

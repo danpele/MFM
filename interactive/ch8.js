@@ -138,46 +138,47 @@ function pvHeat(id, title, models, cols, P, txt, lev, colorbar) {
 
 // ================================================================= four markets: losses, VaR and breaches
 function fourAssets() {
-  const lev = $('fa-l').value, y = +$('fa-y').value;
+  const lev = $('fa-l').value, y = +$('fa-y').value, sg = $('fa-s').value === 'ret' ? -1 : 1, M = sg < 0 ? '−' : '';
   $('fa-y-v').textContent = y;
   const tr = [], lay = layout({ margin: { l: 50, r: 10, t: 24, b: 40 }, legend: legendBelow(-0.08), annotations: [] }), res = [];
   ASSETS.forEach((n, i) => {
-    const ax = i === 0 ? '' : String(i + 1), dt = DATES[n], e = yearEnd(n, y), L = LOSS[n], V = D.evt[n][lev];
+    const ax = i === 0 ? '' : String(i + 1), dt = DATES[n], e = yearEnd(n, y), L = LOSS[n].map(v => sg * v), V = D.evt[n][lev].map(v => (v === null ? null : sg * v));
     const col = i % 2, row = i >> 1, x0 = col * 0.53, y1 = 1 - row * 0.55;
     const h = hitsOf(n, 'GARCH-EVT', lev).filter(t => t <= e);
-    tr.push({ x: dt.slice(0, e + 1), y: L.slice(0, e + 1), mode: 'lines', name: 'Daily loss', legendgroup: 'l', showlegend: i === 0, line: { color: K.orange, width: 0.5 }, opacity: 0.75, xaxis: 'x' + ax, yaxis: 'y' + ax, hovertemplate: '%{x}: %{y:.2f}%<extra></extra>' });
-    tr.push({ x: dt.slice(0, e + 1), y: V.slice(0, e + 1).map(v => (v === null ? null : v / 100)), mode: 'lines', name: `VaR ${lev.slice(3)}% (GARCH-EVT)`, legendgroup: 'v', showlegend: i === 0, line: { color: K.red, width: 0.8 }, connectgaps: false, xaxis: 'x' + ax, yaxis: 'y' + ax, hovertemplate: 'VaR %{x}: %{y:.2f}%<extra></extra>' });
-    tr.push({ x: h.map(t => dt[t]), y: h.map(t => L[t]), mode: 'markers', name: 'Breach (available forecasts)', legendgroup: 'b', showlegend: i === 0, marker: { color: K.blue, size: 4 }, xaxis: 'x' + ax, yaxis: 'y' + ax, hovertemplate: '%{x}: loss %{y:.2f}%<extra></extra>' });
+    tr.push({ x: dt.slice(0, e + 1), y: L.slice(0, e + 1), mode: 'lines', name: sg < 0 ? 'Daily log return' : 'Daily loss', legendgroup: 'l', showlegend: i === 0, line: { color: K.orange, width: 0.5 }, opacity: 0.75, xaxis: 'x' + ax, yaxis: 'y' + ax, hovertemplate: '%{x}: %{y:.2f}%<extra></extra>' });
+    tr.push({ x: dt.slice(0, e + 1), y: V.slice(0, e + 1).map(v => (v === null ? null : v / 100)), mode: 'lines', name: `${M}VaR ${lev.slice(3)}% (GARCH-EVT)`, legendgroup: 'v', showlegend: i === 0, line: { color: K.red, width: 0.8 }, connectgaps: false, xaxis: 'x' + ax, yaxis: 'y' + ax, hovertemplate: M + 'VaR %{x}: %{y:.2f}%<extra></extra>' });
+    tr.push({ x: h.map(t => dt[t]), y: h.map(t => L[t]), mode: 'markers', name: 'Breach (available forecasts)', legendgroup: 'b', showlegend: i === 0, marker: { color: K.blue, size: 4 }, xaxis: 'x' + ax, yaxis: 'y' + ax, hovertemplate: (sg < 0 ? '%{x}: return ' : '%{x}: loss ') + '%{y:.2f}%<extra></extra>' });
     lay['xaxis' + ax] = AX('', { type: 'date', anchor: 'y' + ax, domain: [x0, x0 + 0.47], range: [dt[0], dt[dt.length - 1]] });
-    const lo = Math.min(...L), hi = Math.max(...L, ...V.filter(v => v !== null).map(v => v / 100));
-    lay['yaxis' + ax] = AX('Loss (%)', { anchor: 'x' + ax, domain: [y1 - 0.4, y1], range: [lo * 1.08, hi * 1.06] });
+    const Vf = V.filter(v => v !== null).map(v => v / 100), lo = Math.min(...L, ...Vf), hi = Math.max(...L, ...Vf);
+    lay['yaxis' + ax] = AX(sg < 0 ? 'Return (%)' : 'Loss (%)', { anchor: 'x' + ax, domain: [y1 - 0.4, y1], range: [lo * 1.08, hi * 1.08] });
     lay.annotations.push({ text: LAB[n], x: x0 + 0.235, xref: 'paper', y: y1 + 0.005, yref: 'paper', yanchor: 'bottom', showarrow: false, font: { size: 12, color: K.navy } });
     if (D.first[n] > 0) lay.annotations.push({ text: `${D.first[n]} days without a forecast`, x: x0 + 0.01, xref: 'paper', xanchor: 'left', y: y1 - 0.01, yref: 'paper', yanchor: 'top', showarrow: false, font: { size: 10, color: K.navy }, bgcolor: 'rgba(255,255,255,0.85)' });
     const nd = Math.max(0, e - D.first[n] + 1);
     res.push(T.fa(LAB[n], h.length, ni(nd), nd ? pct(h.length / nd, 2) : '—'));
   });
   plot('fa-chart', tr, lay);
-  out('fa-out', [T.fa0(y, levR(LEVELS[lev])), ...res]);
+  out('fa-out', [T.side(sg < 0), T.fa0(y, levR(LEVELS[lev])), ...res]);
 }
 
 // ================================================================= S&P 500: two VaR forecasts
 function spVar() {
-  const y = +$('sv-y').value, n = 'sp500', dt = DATES[n], L = LOSS[n], whole = y < 2007;
+  const y = +$('sv-y').value, n = 'sp500', dt = DATES[n], sg = $('sv-s').value === 'ret' ? -1 : 1, M = sg < 0 ? '−' : '', L = LOSS[n].map(v => sg * v), whole = y < 2007;
+  const VH = D.sp_var.HS.map(v => sg * v / 100), VG = D.sp_var['GARCH-t'].map(v => sg * v / 100);
   const per = whole ? dt[0].slice(0, 4) + '–' + dt[dt.length - 1].slice(0, 4) : String(y);
   $('sv-y-v').textContent = per;
   const a = whole ? 0 : yearIdx(n, y), b = whole ? dt.length - 1 : yearEnd(n, y);
   const hs = hitsOf(n, 'HS', 'VaR1'), gt = hitsOf(n, 'GARCH-t', 'VaR1');
   const tr = [
-    { x: dt, y: L, mode: 'lines', name: 'Daily loss of the S&P 500', line: { color: K.orange, width: 0.6 }, opacity: 0.7, hovertemplate: '%{x}: %{y:.2f}%<extra></extra>' },
-    { x: dt, y: D.sp_var.HS.map(v => v / 100), mode: 'lines', name: 'VaR 1%, HS', line: { color: MC.HS, width: 1 }, hovertemplate: 'HS %{x}: %{y:.2f}%<extra></extra>' },
-    { x: dt, y: D.sp_var['GARCH-t'].map(v => v / 100), mode: 'lines', name: 'VaR 1%, GARCH-t', line: { color: MC['GARCH-t'], width: 1 }, hovertemplate: 'GARCH-t %{x}: %{y:.2f}%<extra></extra>' },
+    { x: dt, y: L, mode: 'lines', name: sg < 0 ? 'Daily log return of the S&P 500' : 'Daily loss of the S&P 500', line: { color: K.orange, width: 0.6 }, opacity: 0.7, hovertemplate: '%{x}: %{y:.2f}%<extra></extra>' },
+    { x: dt, y: VH, mode: 'lines', name: M + 'VaR 1%, HS', line: { color: MC.HS, width: 1 }, hovertemplate: 'HS %{x}: %{y:.2f}%<extra></extra>' },
+    { x: dt, y: VG, mode: 'lines', name: M + 'VaR 1%, GARCH-t', line: { color: MC['GARCH-t'], width: 1 }, hovertemplate: 'GARCH-t %{x}: %{y:.2f}%<extra></extra>' },
     { x: hs.map(t => dt[t]), y: hs.map(t => L[t]), mode: 'markers', name: 'Breach, HS', marker: { color: MC.HS, size: 4, symbol: 'circle' }, hovertemplate: 'HS breach %{x}: %{y:.2f}%<extra></extra>' },
-    { x: gt.map(t => dt[t]), y: gt.map(t => L[t] + 0.4), mode: 'markers', name: 'Breach, GARCH-t (+0.4 pp)', marker: { color: MC['GARCH-t'], size: 5, symbol: 'x-thin', line: { color: MC['GARCH-t'], width: 1.2 } }, hovertemplate: 'GARCH-t breach %{x}<extra></extra>' }
+    { x: gt.map(t => dt[t]), y: gt.map(t => L[t] + sg * 0.4), mode: 'markers', name: sg < 0 ? 'Breach, GARCH-t (−0.4 pp)' : 'Breach, GARCH-t (+0.4 pp)', marker: { color: MC['GARCH-t'], size: 5, symbol: 'x-thin', line: { color: MC['GARCH-t'], width: 1.2 } }, hovertemplate: 'GARCH-t breach %{x}<extra></extra>' }
   ];
-  let ymax = 0, ymin = 0; for (let t = a; t <= b; t++) { ymax = Math.max(ymax, L[t] + 0.4, D.sp_var.HS[t] / 100, D.sp_var['GARCH-t'][t] / 100); ymin = Math.min(ymin, L[t]); }
-  plot('sv-chart', tr, layout({ xaxis: AX('', { type: 'date', range: [dt[a], dt[b]] }), yaxis: AX('Loss (%)', { range: [ymin * 1.05 - 0.2, ymax * 1.05 + 0.2] }), legend: legendBelow(-0.12) }));
+  let ymax = 0, ymin = 0; for (let t = a; t <= b; t++) { ymax = Math.max(ymax, L[t] + sg * 0.4, L[t], VH[t], VG[t]); ymin = Math.min(ymin, L[t] + sg * 0.4, L[t], VH[t], VG[t]); }
+  plot('sv-chart', tr, layout({ xaxis: AX('', { type: 'date', range: [dt[a], dt[b]] }), yaxis: AX(sg < 0 ? 'Return (%)' : 'Loss (%)', { range: [ymin * 1.05 - 0.2, ymax * 1.05 + 0.2] }), legend: legendBelow(-0.12) }));
   const nd = b - a + 1, xh = countIn(hs, a, b), xg = countIn(gt, a, b);
-  out('sv-out', [T.sv(per, ni(nd), nf(0.01 * nd, 1), xh, xg),
+  out('sv-out', [T.side(sg < 0), T.sv(per, ni(nd), nf(0.01 * nd, 1), xh, xg),
     T.sv2(pv(chi2sf1(kupiecLR(xh, nd, 0.01))), pv(chi2sf1(kupiecLR(xg, nd, 0.01))))]);
 }
 
@@ -480,26 +481,28 @@ function conformalPath(a, gamma) {                                     // split 
   return { vs, va, al, dt: CONF_DATES.slice(w0), L: s.slice(w0).map((v, i) => v * sd[w0 + i]) };
 }
 function conformal() {
-  const g = +$('cp-g').value, lev = $('cp-a').value, a = LEVELS[lev];
+  const g = +$('cp-g').value, lev = $('cp-a').value, a = LEVELS[lev], sg = $('cp-s').value === 'ret' ? -1 : 1, M = sg < 0 ? '−' : '';
   $('cp-g-v').textContent = nf(g, 3);
-  const P = conformalPath(a, g), G = D.conf.garch[lev].map(v => v / 100), fin = v => (isFinite(v) ? v : null);
+  const P = conformalPath(a, g), G = D.conf.garch[lev].map(v => sg * v / 100), fin = v => (isFinite(v) ? sg * v : null);
+  const PL = P.L.map(v => sg * v);
   const tr = [
-    { x: P.dt, y: P.L, type: 'bar', name: 'Daily loss', marker: { color: K.orange }, opacity: 0.55, xaxis: 'x', yaxis: 'y', hovertemplate: '%{x}: %{y:.2f}%<extra></extra>' },
-    { x: P.dt, y: P.vs.map(fin), mode: 'lines', name: `Split conformal VaR ${levC(a)}%`, line: { color: K.blue, width: 1.4 }, xaxis: 'x', yaxis: 'y', hovertemplate: 'split %{x}: %{y:.2f}%<extra></extra>' },
-    { x: P.dt, y: P.va.map(fin), mode: 'lines', name: `ACI VaR ${levC(a)}% (gaps: infinite)`, line: { color: K.red, width: 1.4 }, connectgaps: false, xaxis: 'x', yaxis: 'y', hovertemplate: 'ACI %{x}: %{y:.2f}%<extra></extra>' },
-    { x: P.dt, y: G, mode: 'lines', name: `GARCH-t VaR ${levC(a)}%`, line: { color: K.green, width: 1.2, dash: 'dash' }, xaxis: 'x', yaxis: 'y', hovertemplate: 'GARCH-t %{x}: %{y:.2f}%<extra></extra>' },
+    { x: P.dt, y: PL, type: 'bar', name: sg < 0 ? 'Daily log return' : 'Daily loss', marker: { color: K.orange }, opacity: 0.55, xaxis: 'x', yaxis: 'y', hovertemplate: '%{x}: %{y:.2f}%<extra></extra>' },
+    { x: P.dt, y: P.vs.map(fin), mode: 'lines', name: `${M}Split conformal VaR ${levC(a)}%`, line: { color: K.blue, width: 1.4 }, xaxis: 'x', yaxis: 'y', hovertemplate: 'split %{x}: %{y:.2f}%<extra></extra>' },
+    { x: P.dt, y: P.va.map(fin), mode: 'lines', name: `${M}ACI VaR ${levC(a)}% (gaps: infinite)`, line: { color: K.red, width: 1.4 }, connectgaps: false, xaxis: 'x', yaxis: 'y', hovertemplate: 'ACI %{x}: %{y:.2f}%<extra></extra>' },
+    { x: P.dt, y: G, mode: 'lines', name: `${M}GARCH-t VaR ${levC(a)}%`, line: { color: K.green, width: 1.2, dash: 'dash' }, xaxis: 'x', yaxis: 'y', hovertemplate: 'GARCH-t %{x}: %{y:.2f}%<extra></extra>' },
     { x: P.dt, y: P.al.map(v => 100 * v), mode: 'lines', name: 'ACI level α_t', line: { color: K.red, width: 1.4 }, xaxis: 'x2', yaxis: 'y2', hovertemplate: 'α_t %{x}: %{y:.3f}%<extra></extra>' },
     { x: [null], y: [null], mode: 'lines', name: `Target α = ${levC(a)}%`, line: { color: K.navy, dash: 'dash', width: 1.2 }, xaxis: 'x2', yaxis: 'y2', hoverinfo: 'skip' }
   ];
-  const lim = Math.max(...P.L, ...P.vs.filter(isFinite), ...P.va.filter(isFinite), ...G) * 1.05;
+  const allv = [...PL, ...P.vs.filter(isFinite).map(v => sg * v), ...P.va.filter(isFinite).map(v => sg * v), ...G];
+  const ylo = Math.min(...allv) * 1.05, yhi = Math.max(...allv) * 1.05;
   plot('cp-chart', tr, layout({ margin: { l: 56, r: 12, t: 16, b: 40 }, bargap: 0,
     shapes: [{ type: 'line', xref: 'paper', yref: 'y2', x0: 0, x1: 1, y0: 100 * a, y1: 100 * a, line: { color: K.navy, width: 1.2, dash: 'dash' } }],
-    xaxis: AX('', { type: 'date', anchor: 'y', domain: [0, 1], showticklabels: false, matches: 'x2' }), yaxis: AX('Loss (%)', { domain: [0.36, 1], range: [Math.min(...P.L) * 1.05, lim] }),
+    xaxis: AX('', { type: 'date', anchor: 'y', domain: [0, 1], showticklabels: false, matches: 'x2' }), yaxis: AX(sg < 0 ? 'Return (%)' : 'Loss (%)', { domain: [0.36, 1], range: [ylo, yhi] }),
     xaxis2: AX('', { type: 'date', anchor: 'y2', domain: [0, 1] }), yaxis2: AX('α_t (%)', { domain: [0, 0.28], rangemode: 'tozero' }), legend: legendBelow(-0.12) }));
   const c0 = P.dt.indexOf('2020-02-20'), c1 = P.dt.indexOf('2020-04-30'), nC = c1 - c0 + 1; let hs = 0, ha = 0, inf = 0;
   for (let i = c0; i <= c1; i++) { if (P.L[i] > P.vs[i]) hs++; if (P.L[i] > P.va[i]) ha++; if (P.va[i] === Infinity) inf++; }
   const infAll = P.va.filter(v => v === Infinity).length;
-  out('cp-out', [T.cp(levR(a), nC, nf(nC * a, 1), hs, ha, inf), T.cp2(nf(g, 3), nf(100 * Math.min(...P.al), 2), infAll, ni(P.dt.length))]);
+  out('cp-out', [T.side(sg < 0), T.cp(levR(a), nC, nf(nC * a, 1), hs, ha, inf), T.cp2(nf(g, 3), nf(100 * Math.min(...P.al), 2), infAll, ni(P.dt.length))]);
 }
 
 // ================================================================= conformal coverage in calm and crisis periods
@@ -660,8 +663,8 @@ function init() {
   const on = (ids, f) => ids.forEach(id => $(id).addEventListener('input', f));
   const players = {}, P = (btn, id, vals, ms) => (players[btn] = new Player(btn, $(id), vals, ms));
   $('fa-chart').style.height = '560px'; $('cp-chart').style.height = '470px'; $('tl-chart').style.height = '300px'; $('br-chart').style.height = '400px';
-  on(['fa-l', 'fa-y'], fourAssets); P('fa-play', 'fa-y', range(2007, 2026, 1), 700);
-  on(['sv-y'], spVar); P('sv-play', 'sv-y', range(2007, 2026, 1), 900);
+  on(['fa-s', 'fa-l', 'fa-y'], fourAssets); P('fa-play', 'fa-y', range(2007, 2026, 1), 700);
+  on(['sv-s', 'sv-y'], spVar); P('sv-play', 'sv-y', range(2007, 2026, 1), 900);
   on(['kp-a', 'kp-T'], kupiec); P('kp-play', 'kp-T', range(250, 5000, 250), 500);
   on(['pp-T'], pofPower); P('pp-play', 'pp-T', range(250, 5000, 250), 500);
   on(['br-l', 'br-y'], breachRates); P('br-play', 'br-y', range(2007, 2024, 1), 700);
@@ -678,7 +681,7 @@ function init() {
   on(['fz-y'], fz0); P('fz-play', 'fz-y', range(2007, 2025, 1), 700);
   on(['dm-q', 'dm-y'], dmMatrix); P('dm-play', 'dm-q', range(0, 40, 1), 300);
   on(['mc-a'], mcsBlock); P('mc-play', 'mc-a', range(0.01, 0.3, 0.01), 250);
-  on(['cp-g', 'cp-a'], conformal); P('cp-play', 'cp-g', range(0.001, 0.05, 0.001), 200);
+  on(['cp-s', 'cp-g', 'cp-a'], conformal); P('cp-play', 'cp-g', range(0.001, 0.05, 0.001), 200);
   on(['cr-q'], conformalRegimes); P('cr-play', 'cr-q', range(0.75, 0.95, 0.05), 900);
   on(['bd-r', 'bd-s'], bdTable); P('bd-play', 'bd-r', range(0, 4, 1), 1000);
   on(['eb-m', 'eb-s'], ebBlock); P('eb-play', 'eb-s', range(1, 1.3, 0.01), 400);
