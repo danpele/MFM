@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261016e">
-<link rel="stylesheet" href="interactive.css?v=20261106c">
+<link rel="stylesheet" href="interactive.css?v=20261210a">
 <script>window.MFM_LANG = 'ro';</script>
-<link rel="preload" as="script" href="ch12.js?v=20261106c">
+<link rel="preload" as="script" href="ch12.js?v=20261210a">
 <script>
 (function (early, page, rest) {
   'use strict';
@@ -34,7 +34,7 @@
   early.forEach(src => add(src, 0, r => { ok = ok && r; left--; go(); }, false));
   if (!parsed) document.addEventListener('DOMContentLoaded', () => { parsed = true; go(); });
   go();
-})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch12_data.js?v=20261106c", "ch12_text_ro.js?v=20261106c", "common.js?v=20261109m"], "ch12.js?v=20261106c", []);
+})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch12_data.js?v=20261210a", "ch12_text_ro.js?v=20261210a", "common.js?v=20261109m"], "ch12.js?v=20261210a", []);
 </script>
 </head>
 <body>
@@ -58,18 +58,18 @@
 <section class="blk" id="greeks">
   <h3>Senzitivitățile: o identitate, toate derivatele</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=13" target="_blank" rel="noopener"><img src="slides/ch12_greeks_ro.jpg" alt="Slide-ul 12: Senzitivitățile: o identitate, toate derivatele" loading="lazy"></a>
-      <figcaption>Slide-ul 12</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=17" target="_blank" rel="noopener"><img src="slides/ch12_greeks_ro.jpg" alt="Slide-ul 16: Senzitivitățile: o identitate, toate derivatele" loading="lazy"></a>
+      <figcaption>Slide-ul 16</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="gk-sig">Volatilitatea σ (%): <b id="gk-sig-v"></b></label><input type="range" id="gk-sig" min="5" max="60" step="1" value="20"></div><div class="ctl"><label for="gk-S">Prețul suportului S: <b id="gk-S-v"></b></label><input type="range" id="gk-S" min="60" max="140" step="1" value="100"></div><button class="btn play" id="gk-play" type="button"></button></div><div class="charts "><div class="chart" id="gk-d"></div><div class="chart" id="gk-g"></div><div class="chart" id="gk-v"></div><div class="chart" id="gk-t"></div></div><ul class="out" id="gk-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pornim ▶: volatilitatea σ crește de la 10% la 50%. Ce se întîmplă cu gamma call-ului pe trei luni la S = K = 100?</div>
   <details><summary>Răspuns</summary><p>Scade de la 0,078 la 0,016, aproape ca 1/σ, în timp ce vega rămîne aproape constantă (0,194 la σ = 10%, 0,197 la σ = 50%). La K = 100 și σ = 20%, call-ul pe o lună are cea mai mare gamma (0,069, față de 0,039 pe trei luni și 0,019 pe un an) și cel mai rapid time decay (theta −0,043 pe zi), iar call-ul pe un an are cea mai mare vega (0,381 pe punct de volatilitate). Vega exprimată pe unitate de σ este ΓS²στ. Pe un punct procentual de volatilitate, vega este ΓS²στ/100: pentru call-ul pe trei luni, la S = K = 100 și σ = 20%, valoarea este 0,197.</p></details>
 </section><h2 class="sec" id="s-dh">Delta hedging în practică</h2>
 <section class="blk" id="hedge-error">
-  <h3>Delta hedging discret: algoritm și eroare</h3>
+  <h3>Acoperirea discretă prin delta: algoritm și eroare</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=16" target="_blank" rel="noopener"><img src="slides/ch12_hedge_error_ro.jpg" alt="Slide-ul 15: Delta hedging discret: algoritm și eroare" loading="lazy"></a>
-      <figcaption>Slide-ul 15</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=19" target="_blank" rel="noopener"><img src="slides/ch12_hedge_error_ro.jpg" alt="Slide-ul 18: Acoperirea discretă prin delta: algoritm și eroare" loading="lazy"></a>
+      <figcaption>Slide-ul 18</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="he-n">Numărul de reechilibrări N: <b id="he-n-v"></b></label><input type="range" id="he-n" min="0" max="7" step="1" value="5"></div><button class="btn play" id="he-play" type="button"></button></div><div class="charts "><div class="chart" id="he-hist"></div><div class="chart" id="he-sd"></div></div><ul class="out" id="he-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Cu reechilibrare zilnică, abaterea standard a erorii este 9,5% din primă. De cîte ori mai des trebuie ajustată acoperirea ca eroarea să scadă la jumătate?</div>
@@ -78,18 +78,18 @@
 <section class="blk" id="vol-mismatch">
   <h3>Vînzarea volatilității la 20%: trei rezultate</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=19" target="_blank" rel="noopener"><img src="slides/ch12_vol_mismatch_ro.jpg" alt="Slide-ul 18: Vînzarea volatilității la 20%: trei rezultate" loading="lazy"></a>
-      <figcaption>Slide-ul 18</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=23" target="_blank" rel="noopener"><img src="slides/ch12_vol_mismatch_ro.jpg" alt="Slide-ul 22: Vînzarea volatilității la 20%: trei rezultate" loading="lazy"></a>
+      <figcaption>Slide-ul 22</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="vm-s">Volatilitatea realizată: <b id="vm-s-v"></b></label><input type="range" id="vm-s" min="10" max="30" step="1" value="20"></div><button class="btn play" id="vm-play" type="button"></button></div><div class="charts "><div class="chart" id="vm-chart"></div></div><ul class="out" id="vm-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Un call pe trei luni este vîndut la volatilitatea implicită de 20% și acoperit zilnic. Pe ce parte din traiectorii cîștigă vînzătorul dacă volatilitatea realizată este 25%?</div>
   <details><summary>Răspuns</summary><p>În această simulare, vînzătorul cîștigă pe 2,2% dintre traiectorii. P&amp;L-ul mediu este −0,99 pe opțiune, iar abaterea standard este 0,68. Aproximarea de ordinul întîi este vega × (σ implicită − σ realizată), adică 0,197 × (20 − 25) ≈ −0,99. Reechilibrarea zilnică lasă o eroare discretă, astfel încît unele traiectorii au totuși P&amp;L pozitiv. Cu volatilitatea realizată de 15%, media este +0,98, pozitivă pe 99,8% dintre traiectorii.</p></details>
 </section><h2 class="sec" id="s-iv">Volatilitatea implicită și zîmbetul</h2>
 <section class="blk" id="smile-models">
-  <h3>Trei surse ale zîmbetului</h3>
+  <h3>Zîmbetul din date și din două modele</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=24" target="_blank" rel="noopener"><img src="slides/ch12_smile_models_ro.jpg" alt="Slide-ul 23: Trei surse ale zîmbetului" loading="lazy"></a>
-      <figcaption>Slide-ul 23</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=25" target="_blank" rel="noopener"><img src="slides/ch12_smile_models_ro.jpg" alt="Slide-ul 24: Zîmbetul din date și din două modele" loading="lazy"></a>
+      <figcaption>Slide-ul 24</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="sm-rho">Heston: corelația ρ preț–varianță: <b id="sm-rho-v"></b></label><input type="range" id="sm-rho" min="-0.9" max="0.9" step="0.1" value="-0.7"></div><div class="ctl"><label for="sm-j">Merton: saltul mediu (log): <b id="sm-j-v"></b></label><input type="range" id="sm-j" min="-20" max="10" step="1" value="-8"></div><button class="btn play" id="sm-play" type="button"></button></div><div class="charts "><div class="chart" id="sm-chart"></div></div><ul class="out" id="sm-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pornim ▶: corelația Heston ρ trece de la −0,9 la +0,9. Ce se întîmplă cu zîmbetul Heston?</div>
@@ -98,8 +98,8 @@
 <section class="blk" id="btc-smile">
   <h3>Zîmbetul Bitcoin</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=29" target="_blank" rel="noopener"><img src="slides/ch12_btc_smile_ro.jpg" alt="Slide-ul 28: Zîmbetul Bitcoin" loading="lazy"></a>
-      <figcaption>Slide-ul 28</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=32" target="_blank" rel="noopener"><img src="slides/ch12_btc_smile_ro.jpg" alt="Slide-ul 31: Zîmbetul Bitcoin" loading="lazy"></a>
+      <figcaption>Slide-ul 31</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="bs-e">Scadența: <b id="bs-e-v"></b></label><input type="range" id="bs-e" min="0" max="8" step="1" value="4"></div><div class="ctl"><label for="bs-rho">Înclinarea ρ: <b id="bs-rho-v"></b></label><input type="range" id="bs-rho" min="-0.95" max="0.95" step="0.01" value="-0.26"></div><div class="ctl"><label for="bs-b">Panta aripilor b, față de estimare: <b id="bs-b-v"></b></label><input type="range" id="bs-b" min="0.5" max="1.5" step="0.05" value="1"></div><button class="btn play" id="bs-play" type="button"></button></div><div class="charts "><div class="chart" id="bs-chart"></div><div class="chart" id="bs-w"></div></div><ul class="out" id="bs-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pornim ▶ prin cele nouă scadențe. Ce rezultat anticipați pentru verificarea g(k) ≥ 0 pe grila k ∈ [−1,5; 1,5]?</div>
@@ -108,18 +108,18 @@
 <section class="blk" id="btc-rnd">
   <h3>Distribuția neutră la risc a Bitcoin</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=31" target="_blank" rel="noopener"><img src="slides/ch12_btc_rnd_ro.jpg" alt="Slide-ul 30: Distribuția neutră la risc a Bitcoin" loading="lazy"></a>
-      <figcaption>Slide-ul 30</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=36" target="_blank" rel="noopener"><img src="slides/ch12_btc_rnd_ro.jpg" alt="Slide-ul 35: Distribuția neutră la risc a Bitcoin" loading="lazy"></a>
+      <figcaption>Slide-ul 35</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="rn-x">Pragul de scădere, S<sub>T</sub>/F: <b id="rn-x-v"></b></label><input type="range" id="rn-x" min="0.5" max="0.95" step="0.01" value="0.7"></div><button class="btn play" id="rn-play" type="button"></button></div><div class="charts "><div class="chart" id="rn-chart"></div></div><ul class="out" id="rn-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Sub măsura neutră la risc Q, care este probabilitatea ca Bitcoin să încheie scadența de 38 de zile sub 0,7F, unde F este forward-ul acelei scadențe?</div>
-  <details><summary>Răspuns</summary><p>Probabilitatea estimată este 1,24%, cu interval bootstrap de 95% [1,16%; 1,27%], de aproximativ 9 ori mai mare decît sub distribuția lognormală. Valoarea 0,14% provine din reperul lognormal cu volatilitatea ATM de 36,4%. Valoarea 1,08% omite cele 0,16 puncte procentuale extrapolate sub cel mai mic strike cotat (0,47F). Acestea fac parte din probabilitatea estimată, dar depind de extrapolarea SVI.</p></details>
+  <details><summary>Răspuns</summary><p>Probabilitatea estimată este 1,24%, cu interval bootstrap de 95% [1,16%; 1,27%], de aproximativ 9 ori mai mare decît sub distribuția lognormală. Valoarea 0,14% provine din reperul log-normal cu volatilitatea ATM de 36,4%. Valoarea 1,08% omite cele 0,16 puncte procentuale extrapolate sub cel mai mic strike cotat (0,47F). Acestea fac parte din probabilitatea estimată, dar depind de extrapolarea SVI.</p></details>
 </section><h2 class="sec" id="s-vix">VIX și prima de risc a varianței</h2>
 <section class="blk" id="vix-history">
   <h3>VIX, 1990–2026</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=35" target="_blank" rel="noopener"><img src="slides/ch12_vix_history_ro.jpg" alt="Slide-ul 34: VIX, 1990–2026" loading="lazy"></a>
-      <figcaption>Slide-ul 34</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=40" target="_blank" rel="noopener"><img src="slides/ch12_vix_history_ro.jpg" alt="Slide-ul 39: VIX, 1990–2026" loading="lazy"></a>
+      <figcaption>Slide-ul 39</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="vh-l">Nivelul VIX: <b id="vh-l-v"></b></label><input type="range" id="vh-l" min="10" max="80" step="1" value="30"></div><button class="btn play" id="vh-play" type="button"></button></div><div class="charts "><div class="chart" id="vh-chart"></div></div><ul class="out" id="vh-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Cît de des a fost VIX peste 30 între 1990 și 2026?</div>
@@ -128,8 +128,8 @@
 <section class="blk" id="vrp">
   <h3>Volatilitatea implicită față de cea realizată, S&P 500</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=37" target="_blank" rel="noopener"><img src="slides/ch12_vrp_ro.jpg" alt="Slide-ul 36: Volatilitatea implicită față de cea realizată, S&P 500" loading="lazy"></a>
-      <figcaption>Slide-ul 36</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=42" target="_blank" rel="noopener"><img src="slides/ch12_vrp_ro.jpg" alt="Slide-ul 41: Volatilitatea implicită față de cea realizată, S&P 500" loading="lazy"></a>
+      <figcaption>Slide-ul 41</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="vr-y">Eșantionul începe în: <b id="vr-y-v"></b></label><input type="range" id="vr-y" min="1990" max="2020" step="1" value="1990"></div><button class="btn play" id="vr-play" type="button"></button></div><div class="charts "><div class="chart" id="vr-chart"></div></div><ul class="out" id="vr-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> În ce proporție din zile este VIX peste volatilitatea realizată în următoarele 21 de zile de tranzacționare?</div>
@@ -138,8 +138,8 @@
 <section class="blk" id="mincer-zarnowitz">
   <h3>Calitatea VIX ca prognoză</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=39" target="_blank" rel="noopener"><img src="slides/ch12_vix_rv_mz_ro.jpg" alt="Slide-ul 38: Calitatea VIX ca prognoză" loading="lazy"></a>
-      <figcaption>Slide-ul 38</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=44" target="_blank" rel="noopener"><img src="slides/ch12_vix_rv_mz_ro.jpg" alt="Slide-ul 43: Calitatea VIX ca prognoză" loading="lazy"></a>
+      <figcaption>Slide-ul 43</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="mz-c">Doar zilele cu VIX pînă la: <b id="mz-c-v"></b></label><input type="range" id="mz-c" min="20" max="90" step="1" value="90"></div><button class="btn play" id="mz-play" type="button"></button></div><div class="charts "><div class="chart" id="mz-chart"></div></div><ul class="out" id="mz-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> În regresia varianței realizate pe VIX², testele separate nu resping α = 0 și β = 1. Ce putem conchide numai din aceste două rezultate?</div>
@@ -148,8 +148,8 @@
 <section class="blk" id="odte">
   <h3>Gamma și erodarea în timp aproape de scadență</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=41" target="_blank" rel="noopener"><img src="slides/ch12_0dte_gamma_ro.jpg" alt="Slide-ul 40: Gamma și erodarea în timp aproape de scadență" loading="lazy"></a>
-      <figcaption>Slide-ul 40</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=46" target="_blank" rel="noopener"><img src="slides/ch12_0dte_gamma_ro.jpg" alt="Slide-ul 45: Gamma și erodarea în timp aproape de scadență" loading="lazy"></a>
+      <figcaption>Slide-ul 45</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="od-d">Zile de tranzacționare pînă la scadență: <b id="od-d-v"></b></label><input type="range" id="od-d" min="1" max="21" step="1" value="1"></div><div class="ctl"><label for="od-sig">Volatilitatea σ (%): <b id="od-sig-v"></b></label><input type="range" id="od-sig" min="8" max="40" step="1" value="16"></div><button class="btn play" id="od-play" type="button"></button></div><div class="charts "><div class="chart" id="od-g"></div><div class="chart" id="od-t"></div></div><ul class="out" id="od-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> De cîte ori este mai mare gamma ATM cu o zi de tranzacționare înainte de scadență decît cu o lună înainte?</div>
@@ -158,8 +158,8 @@
 <section class="blk" id="bounds">
   <h3>Studiu de caz: limita și prima realizată</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=49" target="_blank" rel="noopener"><img src="slides/ch12_bck_bound_ro.jpg" alt="Slide-ul 48: Studiu de caz: limita și prima realizată" loading="lazy"></a>
-      <figcaption>Slide-ul 48</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=50" target="_blank" rel="noopener"><img src="slides/ch12_bck_bound_ro.jpg" alt="Slide-ul 49: Studiu de caz: limita și prima realizată" loading="lazy"></a>
+      <figcaption>Slide-ul 49</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="bk-h">Orizontul: <b id="bk-h-v"></b></label><input type="range" id="bk-h" min="0" max="3" step="1" value="3"></div><button class="btn play" id="bk-play" type="button"></button></div><div class="charts "><div class="chart" id="bk-chart"></div></div><ul class="out" id="bk-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Randamentul în exces realizat pe 12 luni este sub limita Martin la 33% dintre date. Contrazice acest lucru validitatea limitei?</div>
@@ -168,8 +168,8 @@
 <section class="blk" id="vol-expectations">
   <h3>Răspunsul VIX la un șoc al varianței așteptate</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=53" target="_blank" rel="noopener"><img src="slides/ch12_lm_vrp_irf_ro.jpg" alt="Slide-ul 52: Răspunsul VIX la un șoc al varianței așteptate" loading="lazy"></a>
-      <figcaption>Slide-ul 52</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol12_optiuni_suprafata_volatilitate.pdf#page=60" target="_blank" rel="noopener"><img src="slides/ch12_lm_vrp_irf_ro.jpg" alt="Slide-ul 59: Răspunsul VIX la un șoc al varianței așteptate" loading="lazy"></a>
+      <figcaption>Slide-ul 59</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="lm-y">Eșantionul se termină în: <b id="lm-y-v"></b></label><input type="range" id="lm-y" min="2005" max="2026" step="1" value="2026"></div><button class="btn play" id="lm-play" type="button"></button></div><div class="charts "><div class="chart" id="lm-irf"></div><div class="chart" id="lm-w"></div></div><ul class="out" id="lm-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Păstrăm aceeași ordonare Cholesky, cu varianța așteptată prima. Pornim ▶ și extindem eșantionul de la decembrie 2005 la august 2026. Cum se schimbă semnul răspunsului VRP în luna șocului?</div>

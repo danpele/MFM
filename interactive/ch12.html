@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261016e">
-<link rel="stylesheet" href="interactive.css?v=20261106c">
+<link rel="stylesheet" href="interactive.css?v=20261210a">
 <script>window.MFM_LANG = 'en';</script>
-<link rel="preload" as="script" href="ch12.js?v=20261106c">
+<link rel="preload" as="script" href="ch12.js?v=20261210a">
 <script>
 (function (early, page, rest) {
   'use strict';
@@ -34,7 +34,7 @@
   early.forEach(src => add(src, 0, r => { ok = ok && r; left--; go(); }, false));
   if (!parsed) document.addEventListener('DOMContentLoaded', () => { parsed = true; go(); });
   go();
-})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch12_data.js?v=20261106c", "ch12_text_en.js?v=20261106c", "common.js?v=20261109m"], "ch12.js?v=20261106c", []);
+})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch12_data.js?v=20261210a", "ch12_text_en.js?v=20261210a", "common.js?v=20261109m"], "ch12.js?v=20261210a", []);
 </script>
 </head>
 <body>
@@ -58,8 +58,8 @@
 <section class="blk" id="greeks">
   <h3>The Greeks: One Identity, All Sensitivities</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=13" target="_blank" rel="noopener"><img src="slides/ch12_greeks_en.jpg" alt="Slide 12: The Greeks: One Identity, All Sensitivities" loading="lazy"></a>
-      <figcaption>Slide 12</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=17" target="_blank" rel="noopener"><img src="slides/ch12_greeks_en.jpg" alt="Slide 16: The Greeks: One Identity, All Sensitivities" loading="lazy"></a>
+      <figcaption>Slide 16</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="gk-sig">Volatility σ (%): <b id="gk-sig-v"></b></label><input type="range" id="gk-sig" min="5" max="60" step="1" value="20"></div><div class="ctl"><label for="gk-S">Price of the underlying S: <b id="gk-S-v"></b></label><input type="range" id="gk-S" min="60" max="140" step="1" value="100"></div><button class="btn play" id="gk-play" type="button"></button></div><div class="charts "><div class="chart" id="gk-d"></div><div class="chart" id="gk-g"></div><div class="chart" id="gk-v"></div><div class="chart" id="gk-t"></div></div><ul class="out" id="gk-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Press ▶: volatility σ rises from 10% to 50%. What happens to the gamma of the three-month call at S = K = 100?</div>
@@ -68,8 +68,8 @@
 <section class="blk" id="hedge-error">
   <h3>Discrete Delta Hedging: Algorithm and Error</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=16" target="_blank" rel="noopener"><img src="slides/ch12_hedge_error_en.jpg" alt="Slide 15: Discrete Delta Hedging: Algorithm and Error" loading="lazy"></a>
-      <figcaption>Slide 15</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=19" target="_blank" rel="noopener"><img src="slides/ch12_hedge_error_en.jpg" alt="Slide 18: Discrete Delta Hedging: Algorithm and Error" loading="lazy"></a>
+      <figcaption>Slide 18</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="he-n">Number of rebalancings N: <b id="he-n-v"></b></label><input type="range" id="he-n" min="0" max="7" step="1" value="5"></div><button class="btn play" id="he-play" type="button"></button></div><div class="charts "><div class="chart" id="he-hist"></div><div class="chart" id="he-sd"></div></div><ul class="out" id="he-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> With daily rebalancing, the standard deviation of the error is 9.5% of the premium. How much more often must the hedge be adjusted to halve it?</div>
@@ -78,8 +78,8 @@
 <section class="blk" id="vol-mismatch">
   <h3>Selling Volatility at 20%: Three Outcomes</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=19" target="_blank" rel="noopener"><img src="slides/ch12_vol_mismatch_en.jpg" alt="Slide 18: Selling Volatility at 20%: Three Outcomes" loading="lazy"></a>
-      <figcaption>Slide 18</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=23" target="_blank" rel="noopener"><img src="slides/ch12_vol_mismatch_en.jpg" alt="Slide 22: Selling Volatility at 20%: Three Outcomes" loading="lazy"></a>
+      <figcaption>Slide 22</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="vm-s">Realised volatility: <b id="vm-s-v"></b></label><input type="range" id="vm-s" min="10" max="30" step="1" value="20"></div><button class="btn play" id="vm-play" type="button"></button></div><div class="charts "><div class="chart" id="vm-chart"></div></div><ul class="out" id="vm-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> A three-month call is sold at 20% implied volatility and hedged daily. On what share of the paths does the seller gain if realised volatility is 25%?</div>
@@ -88,8 +88,8 @@
 <section class="blk" id="smile-models">
   <h3>Three Sources of a Smile</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=24" target="_blank" rel="noopener"><img src="slides/ch12_smile_models_en.jpg" alt="Slide 23: Three Sources of a Smile" loading="lazy"></a>
-      <figcaption>Slide 23</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=25" target="_blank" rel="noopener"><img src="slides/ch12_smile_models_en.jpg" alt="Slide 24: Three Sources of a Smile" loading="lazy"></a>
+      <figcaption>Slide 24</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="sm-rho">Heston: price–variance correlation ρ: <b id="sm-rho-v"></b></label><input type="range" id="sm-rho" min="-0.9" max="0.9" step="0.1" value="-0.7"></div><div class="ctl"><label for="sm-j">Merton: mean jump (log): <b id="sm-j-v"></b></label><input type="range" id="sm-j" min="-20" max="10" step="1" value="-8"></div><button class="btn play" id="sm-play" type="button"></button></div><div class="charts "><div class="chart" id="sm-chart"></div></div><ul class="out" id="sm-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Press ▶: the Heston correlation ρ moves from −0.9 to +0.9. What happens to the Heston smile?</div>
@@ -98,8 +98,8 @@
 <section class="blk" id="btc-smile">
   <h3>The Bitcoin Smile</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=30" target="_blank" rel="noopener"><img src="slides/ch12_btc_smile_en.jpg" alt="Slide 29: The Bitcoin Smile" loading="lazy"></a>
-      <figcaption>Slide 29</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=33" target="_blank" rel="noopener"><img src="slides/ch12_btc_smile_en.jpg" alt="Slide 32: The Bitcoin Smile" loading="lazy"></a>
+      <figcaption>Slide 32</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="bs-e">Expiry: <b id="bs-e-v"></b></label><input type="range" id="bs-e" min="0" max="8" step="1" value="4"></div><div class="ctl"><label for="bs-rho">Tilt ρ: <b id="bs-rho-v"></b></label><input type="range" id="bs-rho" min="-0.95" max="0.95" step="0.01" value="-0.26"></div><div class="ctl"><label for="bs-b">Wing slope b, relative to the fit: <b id="bs-b-v"></b></label><input type="range" id="bs-b" min="0.5" max="1.5" step="0.05" value="1"></div><button class="btn play" id="bs-play" type="button"></button></div><div class="charts "><div class="chart" id="bs-chart"></div><div class="chart" id="bs-w"></div></div><ul class="out" id="bs-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Press ▶ through the nine expiries. What do you expect from checking g(k) ≥ 0 on the grid k ∈ [−1.5, 1.5]?</div>
@@ -108,8 +108,8 @@
 <section class="blk" id="btc-rnd">
   <h3>What the Market Prices for Bitcoin</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=32" target="_blank" rel="noopener"><img src="slides/ch12_btc_rnd_en.jpg" alt="Slide 31: What the Market Prices for Bitcoin" loading="lazy"></a>
-      <figcaption>Slide 31</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=37" target="_blank" rel="noopener"><img src="slides/ch12_btc_rnd_en.jpg" alt="Slide 36: What the Market Prices for Bitcoin" loading="lazy"></a>
+      <figcaption>Slide 36</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="rn-x">Fall threshold, S<sub>T</sub>/F: <b id="rn-x-v"></b></label><input type="range" id="rn-x" min="0.5" max="0.95" step="0.01" value="0.7"></div><button class="btn play" id="rn-play" type="button"></button></div><div class="charts "><div class="chart" id="rn-chart"></div></div><ul class="out" id="rn-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Under the risk-neutral measure Q, what is the probability that Bitcoin ends the 38-day maturity below 0.7F, where F is that maturity’s forward price?</div>
@@ -118,8 +118,8 @@
 <section class="blk" id="vix-history">
   <h3>The VIX, 1990–2026</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=36" target="_blank" rel="noopener"><img src="slides/ch12_vix_history_en.jpg" alt="Slide 35: The VIX, 1990–2026" loading="lazy"></a>
-      <figcaption>Slide 35</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=41" target="_blank" rel="noopener"><img src="slides/ch12_vix_history_en.jpg" alt="Slide 40: The VIX, 1990–2026" loading="lazy"></a>
+      <figcaption>Slide 40</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="vh-l">VIX level: <b id="vh-l-v"></b></label><input type="range" id="vh-l" min="10" max="80" step="1" value="30"></div><button class="btn play" id="vh-play" type="button"></button></div><div class="charts "><div class="chart" id="vh-chart"></div></div><ul class="out" id="vh-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> How often was the VIX above 30 between 1990 and 2026?</div>
@@ -128,8 +128,8 @@
 <section class="blk" id="vrp">
   <h3>Implied vs Realised Volatility, S&P 500</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=38" target="_blank" rel="noopener"><img src="slides/ch12_vrp_en.jpg" alt="Slide 37: Implied vs Realised Volatility, S&P 500" loading="lazy"></a>
-      <figcaption>Slide 37</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=43" target="_blank" rel="noopener"><img src="slides/ch12_vrp_en.jpg" alt="Slide 42: Implied vs Realised Volatility, S&P 500" loading="lazy"></a>
+      <figcaption>Slide 42</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="vr-y">Sample starts in: <b id="vr-y-v"></b></label><input type="range" id="vr-y" min="1990" max="2020" step="1" value="1990"></div><button class="btn play" id="vr-play" type="button"></button></div><div class="charts "><div class="chart" id="vr-chart"></div></div><ul class="out" id="vr-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> On what share of days is the VIX above the volatility realised over the next 21 trading days?</div>
@@ -138,8 +138,8 @@
 <section class="blk" id="mincer-zarnowitz">
   <h3>Is the VIX a Good Forecast?</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=40" target="_blank" rel="noopener"><img src="slides/ch12_vix_rv_mz_en.jpg" alt="Slide 39: Is the VIX a Good Forecast?" loading="lazy"></a>
-      <figcaption>Slide 39</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=45" target="_blank" rel="noopener"><img src="slides/ch12_vix_rv_mz_en.jpg" alt="Slide 44: Is the VIX a Good Forecast?" loading="lazy"></a>
+      <figcaption>Slide 44</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="mz-c">Only days with VIX up to: <b id="mz-c-v"></b></label><input type="range" id="mz-c" min="20" max="90" step="1" value="90"></div><button class="btn play" id="mz-play" type="button"></button></div><div class="charts "><div class="chart" id="mz-chart"></div></div><ul class="out" id="mz-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> In the regression of realised variance on VIX², the separate tests do not reject α = 0 and β = 1. What can we conclude from these two results alone?</div>
@@ -148,8 +148,8 @@
 <section class="blk" id="odte">
   <h3>Gamma and Time Decay Near Expiry</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=42" target="_blank" rel="noopener"><img src="slides/ch12_0dte_gamma_en.jpg" alt="Slide 41: Gamma and Time Decay Near Expiry" loading="lazy"></a>
-      <figcaption>Slide 41</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=47" target="_blank" rel="noopener"><img src="slides/ch12_0dte_gamma_en.jpg" alt="Slide 46: Gamma and Time Decay Near Expiry" loading="lazy"></a>
+      <figcaption>Slide 46</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="od-d">Trading days to expiry: <b id="od-d-v"></b></label><input type="range" id="od-d" min="1" max="21" step="1" value="1"></div><div class="ctl"><label for="od-sig">Volatility σ (%): <b id="od-sig-v"></b></label><input type="range" id="od-sig" min="8" max="40" step="1" value="16"></div><button class="btn play" id="od-play" type="button"></button></div><div class="charts "><div class="chart" id="od-g"></div><div class="chart" id="od-t"></div></div><ul class="out" id="od-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> How much larger is the ATM gamma one trading day before expiry than one month before?</div>
@@ -158,8 +158,8 @@
 <section class="blk" id="bounds">
   <h3>Case Study: the Bound and the Realised Premium</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=50" target="_blank" rel="noopener"><img src="slides/ch12_bck_bound_en.jpg" alt="Slide 49: Case Study: the Bound and the Realised Premium" loading="lazy"></a>
-      <figcaption>Slide 49</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=51" target="_blank" rel="noopener"><img src="slides/ch12_bck_bound_en.jpg" alt="Slide 50: Case Study: the Bound and the Realised Premium" loading="lazy"></a>
+      <figcaption>Slide 50</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="bk-h">Horizon: <b id="bk-h-v"></b></label><input type="range" id="bk-h" min="0" max="3" step="1" value="3"></div><button class="btn play" id="bk-play" type="button"></button></div><div class="charts "><div class="chart" id="bk-chart"></div></div><ul class="out" id="bk-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> The realised 12-month excess return is below the Martin bound on 33% of dates. Does this contradict the validity of the bound?</div>
@@ -168,8 +168,8 @@
 <section class="blk" id="vol-expectations">
   <h3>How the VIX Responds to a Shock to Expected Variance</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=54" target="_blank" rel="noopener"><img src="slides/ch12_lm_vrp_irf_en.jpg" alt="Slide 53: How the VIX Responds to a Shock to Expected Variance" loading="lazy"></a>
-      <figcaption>Slide 53</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter12_options_volatility_surface.pdf#page=61" target="_blank" rel="noopener"><img src="slides/ch12_lm_vrp_irf_en.jpg" alt="Slide 60: How the VIX Responds to a Shock to Expected Variance" loading="lazy"></a>
+      <figcaption>Slide 60</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="lm-y">Sample ends in: <b id="lm-y-v"></b></label><input type="range" id="lm-y" min="2005" max="2026" step="1" value="2026"></div><button class="btn play" id="lm-play" type="button"></button></div><div class="charts "><div class="chart" id="lm-irf"></div><div class="chart" id="lm-w"></div></div><ul class="out" id="lm-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Keep the same Cholesky ordering, with expected variance first. Press ▶ to extend the sample from December 2005 to August 2026. How does the sign of the impact response of the VRP change?</div>
