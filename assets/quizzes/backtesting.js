@@ -508,12 +508,12 @@ window.MFM_DATA.quizzes['backtesting'] = {
                 "incorrectExplanation": "The assumption that breaks is exchangeability, and conditional coverage was never guaranteed: split conformal controls only average coverage."
             },
             "ro": {
-                "title": "exchangeability",
+                "title": "Exchangeability",
                 "text": "De ce garanția conformală split nu poate fi invocată direct pentru VaR pe randamente financiare și de ce nu spune nimic despre zilele de criză?",
                 "options": [
                     "Pentru că randamentele au media zero",
                     "Pentru că metoda cere date Normale",
-                    "Pentru că volatility clustering face scorurile neschimbabile, iar chiar sub exchangeability garanția este doar marginală",
+                    "Pentru că volatility clustering face scorurile non-exchangeable, iar chiar sub exchangeability garanția este doar marginală",
                     "Pentru că mulțimea de calibrare este prea mare"
                 ],
                 "correctExplanation": "Garanția în eșantion finit cere scoruri exchangeable, iar volatility clustering distruge această proprietate; chiar cu scoruri exchangeable, garanția este marginală, nu condiționată de zilele de criză. După perioade agitate, VaR conformal split 5% pe S&P 500 este depășit în circa 7% dintre zile, iar depășirile se grupează.",
