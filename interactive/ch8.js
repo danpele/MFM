@@ -663,6 +663,8 @@ function init() {
   const on = (ids, f) => ids.forEach(id => $(id).addEventListener('input', f));
   const players = {}, P = (btn, id, vals, ms) => (players[btn] = new Player(btn, $(id), vals, ms));
   $('fa-chart').style.height = '560px'; $('cp-chart').style.height = '470px'; $('tl-chart').style.height = '300px'; $('br-chart').style.height = '400px';
+  // web lecture: the returns version is the static chart just above, so the live chart on the loss slide opens on losses
+  if (location.pathname.indexOf('/web/') >= 0) ['fa-s', 'sv-s', 'cp-s'].forEach(i => { if ($(i)) $(i).value = 'loss'; });
   on(['fa-s', 'fa-l', 'fa-y'], fourAssets); P('fa-play', 'fa-y', range(2007, 2026, 1), 700);
   on(['sv-s', 'sv-y'], spVar); P('sv-play', 'sv-y', range(2007, 2026, 1), 900);
   on(['kp-a', 'kp-T'], kupiec); P('kp-play', 'kp-T', range(250, 5000, 250), 500);
