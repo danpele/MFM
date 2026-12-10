@@ -2,9 +2,9 @@
 ai_discovery_case.py -- Capitolul 4, sectiunea "AI for Scientific Discovery": mini-studiu de caz
 ================================================================================================
 Ipoteza: o regula de optimizare bate 1/N out of sample (diferenta de Sharpe > 0).
-Pasul 1 (replicare): diferenta MV-LO minus 1/N pe universul multi-activ si valoarea p bootstrap.
+Pasul 1 (replicare): diferenta MV-LO minus 1/N pe universul multi-activ si p-value bootstrap.
 Pasul 2 (inferenta pe familia de teste): cele 18 teste ale capitolului (6 reguli implementabile x 3 universuri; MV, lichidata, nu intra),
-corectii Holm (FWER) si Benjamini-Hochberg (FDR) pe valorile p HAC bilaterale (H0: Delta = 0) si
+corectii Holm (FWER) si Benjamini-Hochberg (FDR) pe p-value-urile HAC bilaterale (H0: Delta = 0) si
 unilaterale (H0: Delta <= 0, ipoteza de superioritate); puterea testului unilateral la 5% si la 5%/m.
 Intrare: ch4_results.json (produs de generate_all_charts.py din data/market); iesire: ai_discovery_case.json.
 Modelarea Pietelor Financiare - Daniel Traian PELE

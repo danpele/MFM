@@ -41,7 +41,7 @@ def hits(ci, p, horizon, fall):
 
 
 def rotation_test(on, hit):
-    """Diferenta p_on - p_off si valoarea p unilaterala prin rotatii circulare ale semnalului."""
+    """Diferenta p_on - p_off si p-value unilaterala prin rotatii circulare ale semnalului."""
     def stat(s):
         return hit[s].mean() - hit[~s].mean()
     obs = stat(on)
@@ -51,7 +51,7 @@ def rotation_test(on, hit):
 
 
 def rotation_lower(on, hit):
-    """Valoarea p unilaterala pentru o diferenta negativa (p_on < p_off), din aceleasi rotatii."""
+    """P-value unilaterala pentru o diferenta negativa (p_on < p_off), din aceleasi rotatii."""
     def stat(s):
         return hit[s].mean() - hit[~s].mean()
     obs = stat(on)

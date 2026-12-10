@@ -79,7 +79,7 @@ def rates(hit, crisis, a):
 
 
 def holm(p):
-    """Valori p ajustate Holm (control FWER), pe familia dată."""
+    """P-value-uri ajustate Holm (control FWER), pe familia dată."""
     keys = sorted(p, key=p.get)
     m, out, run = len(keys), {}, 0.0
     for i, k in enumerate(keys):

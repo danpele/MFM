@@ -406,7 +406,7 @@ window.MFM_DATA.quizzes['bubbles'] = {
                     "R-pătrat-ul unei ajustări LPPLS",
                     "Ponderea ferestrelor de estimare care se termină la t2 a căror ajustare trece filtrul de calificare",
                     "Probabilitatea unui crah mîine",
-                    "p-value-ul testului GSADF"
+                    "p-value testului GSADF"
                 ],
                 "correctExplanation": "Se ajustează multe ferestre [t2 - L, t2]; indicatorul este fracția celor ale căror parametri sînt în intervalele admise, o măsură a robusteții semnalului de bulă.",
                 "incorrectExplanation": "Indicatorul agregă multe ajustări în loc să se bazeze pe una singură și se calculează doar cu datele pînă la t2."

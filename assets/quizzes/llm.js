@@ -270,7 +270,7 @@ window.MFM_DATA.quizzes['llm'] = {
                 "options": [
                     "Este semnificativă la 1%, pentru că t > 1,96 cu 18 282 de observații",
                     "Cu 16 grupuri SE grupată este subestimată și t nu este N(0, 1): wild cluster bootstrap dă p = 0,061, iar 0,37 după Holm pe cele nouă regresii",
-                    "Gruparea pe acțiuni este mereu conservatoare, deci p-value-ul adevărat este și mai mic",
+                    "Gruparea pe acțiuni este mereu conservatoare, deci p-value adevărată este și mai mic",
                     "Gruparea este necesară doar cînd regresorul este o variabilă binară"
                 ],
                 "correctExplanation": "Inferența se sprijină pe 16 sume pe grupuri, nu pe 18 282 de observații: folosiți valori critice t15 sau un wild cluster bootstrap cu ipoteza nulă impusă (Cameron, Gelbach & Miller, 2008) și numărați toate regresiile încercate.",
@@ -355,7 +355,7 @@ window.MFM_DATA.quizzes['llm'] = {
                     "Testul nu este valid, deoarece cele două modele au arhitecturi diferite"
                 ],
                 "correctExplanation": "Atît testul pe perechi, cît și intervalul sînt compatibile cu diferența zero. Modelele mari de limbaj ajută în altă parte: fără etichete, alte limbi, documente mai lungi.",
-                "incorrectExplanation": "Un p-value de 0,154 și un interval de încredere care conține 0 arată că diferența de 1,7 puncte poate fi zgomot; niciun model nu se dovedește mai bun."
+                "incorrectExplanation": "O p-value de 0,154 și un interval de încredere care conține 0 arată că diferența de 1,7 puncte poate fi zgomot; niciun model nu se dovedește mai bun."
             }
         },
         {
@@ -651,7 +651,7 @@ window.MFM_DATA.quizzes['llm'] = {
                     "Media celor 36 de statistici t, pentru că media elimină zgomotul",
                     "Întreaga curbă, cu testul comun: dovezile sînt compatibile cu lipsa predictibilității la 5%"
                 ],
-                "correctExplanation": "O curbă a specificațiilor (Simonsohn, Simmons & Nelson, 2020) raportează toate specificațiile rezonabile și le testează împreună. Schimbările comune, pe blocuri, păstrează dependența dintre variante și dependența serială pe termen scurt; testul presupune, sub ipoteza nulă, randamente cu semn simetrice și blocuri aproximativ independente. Aici p-value-ul comun este 0,113, iar t median este 0,50.",
+                "correctExplanation": "O curbă a specificațiilor (Simonsohn, Simmons & Nelson, 2020) raportează toate specificațiile rezonabile și le testează împreună. Schimbările comune, pe blocuri, păstrează dependența dintre variante și dependența serială pe termen scurt; testul presupune, sub ipoteza nulă, randamente cu semn simetrice și blocuri aproximativ independente. Aici p-value comună este 0,113, iar t median este 0,50.",
                 "incorrectExplanation": "Variantele folosesc aceleași zile și acțiuni, deci statisticile lor t sînt dependente; selecția sau media lor ignoră căutarea. Este nevoie de un test comun, sub o ipoteză nulă comună."
             }
         },

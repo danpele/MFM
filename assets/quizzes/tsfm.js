@@ -158,15 +158,15 @@ window.MFM_DATA.quizzes['tsfm'] = {
                 },
                 "ro": {
                     "title": "Multe modele, o singură perioadă de test",
-                    "text": "Șase modele sînt testate față de prognoza zero pe trei piețe (18 teste). Cel mai mic p-value DM unilateral este 0,008, pentru LSTM pe BET. Ce concluzionați?",
+                    "text": "Șase modele sînt testate față de prognoza zero pe trei piețe (18 teste). Cea mai mică p-value DM unilaterală este 0,008, pentru LSTM pe BET. Ce concluzionați?",
                     "options": [
                         "Semnalul LSTM pe BET este real, pentru că 0,008 este sub 0,05",
                         "Pentru familia de 18 teste nu este semnificativ (pragul Bonferroni 0,05/18 ≈ 0,0028; p ajustat Holm ≈ 0,14); trebuie aplicată o metodă pentru familia de teste, precum Romano–Wolf sau SPA, familiei declarate",
-                        "Un p-value sub 0,05 nu poate fi un fals pozitiv",
-                        "Folosiți un test unilateral ca să înjumătățiți p-value-ul și problema dispare"
+                        "O p-value sub 0,05 nu poate fi un fals pozitiv",
+                        "Folosiți un test unilateral ca să înjumătățiți p-value și problema dispare"
                     ],
                     "correctExplanation": "Probabilitatea ca cel mai mic dintre 18 p-value-uri să cadă sub 0,05 din noroc este mare. În familia BET de șase modele, Romano–Wolf dă p ≈ 0,017 și SPA p ≈ 0,02; pe toate cele 18 teste, Holm dă circa 0,14.",
-                    "incorrectExplanation": "Cu multe teste, cel mai mic p-value este deplasat în jos; controlați eroarea pe familie (Holm, Romano–Wolf, SPA) pentru familia declarată înainte de a vedea rezultatele."
+                    "incorrectExplanation": "Cu multe teste, cea mai mică p-value este deplasat în jos; controlați eroarea pe familie (Holm, Romano–Wolf, SPA) pentru familia declarată înainte de a vedea rezultatele."
                 }
             },
             {
@@ -239,7 +239,7 @@ window.MFM_DATA.quizzes['tsfm'] = {
                 },
                 "ro": {
                     "title": "Acoperire și independență",
-                    "text": "Un model VaR 1% are numărul corect de depășiri (p Kupiec = 0,70), dar p-value-ul testului de independență Christoffersen este 0,02, iar al testului DQ 0,001. Ce concluzionați?",
+                    "text": "Un model VaR 1% are numărul corect de depășiri (p Kupiec = 0,70), dar p-value testului de independență Christoffersen este 0,02, iar al testului DQ 0,001. Ce concluzionați?",
                     "options": [
                         "Acoperirea este corectă în medie, dar depășirile se grupează: VaR reacționează prea încet după salturile volatilității, deci acoperirea condiționată este respinsă",
                         "Modelul trece, pentru că testul Kupiec este testul de reglementare",
@@ -701,7 +701,7 @@ window.MFM_DATA.quizzes['tsfm'] = {
                     "text": "Un asistent AI scrie: „Pe 1.500 de zile, VaR 1% al Chronos a avut doar 5 depășiri față de 15 așteptate: modelul este prudent, deci trece ușor testul Kupiec.” Ce este greșit?",
                     "options": [
                         "Testul Kupiec verifică doar dacă depășirile sînt independente",
-                        "Testul Kupiec este bilateral: 5 depășiri în 1.500 de zile dau LR = 9,1 și un p-value de aproximativ 0,003, deci acoperirea corectă este respinsă",
+                        "Testul Kupiec este bilateral: 5 depășiri în 1.500 de zile dau LR = 9,1 și o p-value de aproximativ 0,003, deci acoperirea corectă este respinsă",
                         "Numărul așteptat de depășiri este 1,5, nu 15",
                         "5 depășiri sînt prea multe, deci VaR este prea mic"
                     ],

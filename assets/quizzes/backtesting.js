@@ -481,8 +481,8 @@ window.MFM_DATA.quizzes['backtesting'] = {
                 "incorrectExplanation": "The finite-sample guarantee requires exchangeability; 1/(n + 1) is only the upper slack of coverage under exchangeability, and gamma belongs to ACI."
             },
             "ro": {
-                "title": "Acoperirea conformală fără schimbabilitate",
-                "text": "VaR 5% conformal split este depășit în circa 7% dintre zilele de criză S&P 500. Fără schimbabilitate, abaterea acoperirii conformale split este mărginită de",
+                "title": "Acoperirea conformală fără exchangeability",
+                "text": "VaR 5% conformal split este depășit în circa 7% dintre zilele de criză S&P 500. Fără exchangeability, abaterea acoperirii conformale split este mărginită de",
                 "options": [
                     "1/(n + 1)",
                     "pasul ACI gamma",
@@ -490,7 +490,7 @@ window.MFM_DATA.quizzes['backtesting'] = {
                     "distanțe ponderate în variație totală între vectorul comun al scorurilor și vectorii obținuți schimbînd scorul de test cu fiecare scor de calibrare (Barber et al., 2023)"
                 ],
                 "correctExplanation": "Barber, Candès, Ramdas și Tibshirani (2023) mărginesc pierderea de acoperire marginală prin distanțe ponderate în variație totală între vectorul comun al scorurilor și versiunile lui cu scoruri schimbate; marginea privește acoperirea marginală, nu acoperirea în zilele de criză.",
-                "incorrectExplanation": "Garanția în eșantion finit cere schimbabilitate; 1/(n + 1) este doar marja superioară a acoperirii sub schimbabilitate, iar gamma ține de ACI."
+                "incorrectExplanation": "Garanția în eșantion finit cere exchangeability; 1/(n + 1) este doar marja superioară a acoperirii sub exchangeability, iar gamma ține de ACI."
             }
         },
         {
@@ -508,16 +508,16 @@ window.MFM_DATA.quizzes['backtesting'] = {
                 "incorrectExplanation": "The assumption that breaks is exchangeability, and conditional coverage was never guaranteed: split conformal controls only average coverage."
             },
             "ro": {
-                "title": "Schimbabilitate",
+                "title": "exchangeability",
                 "text": "De ce garanția conformală split nu poate fi invocată direct pentru VaR pe randamente financiare și de ce nu spune nimic despre zilele de criză?",
                 "options": [
                     "Pentru că randamentele au media zero",
                     "Pentru că metoda cere date Normale",
-                    "Pentru că volatility clustering face scorurile neschimbabile, iar chiar sub schimbabilitate garanția este doar marginală",
+                    "Pentru că volatility clustering face scorurile neschimbabile, iar chiar sub exchangeability garanția este doar marginală",
                     "Pentru că mulțimea de calibrare este prea mare"
                 ],
-                "correctExplanation": "Garanția în eșantion finit cere scoruri schimbabile, iar volatility clustering distruge această proprietate; chiar cu scoruri schimbabile, garanția este marginală, nu condiționată de zilele de criză. După perioade agitate, VaR conformal split 5% pe S&P 500 este depășit în circa 7% dintre zile, iar depășirile se grupează.",
-                "incorrectExplanation": "Ipoteza care cade este schimbabilitatea, iar acoperirea condiționată nu a fost niciodată garantată: conformal split controlează doar acoperirea medie."
+                "correctExplanation": "Garanția în eșantion finit cere scoruri exchangeable, iar volatility clustering distruge această proprietate; chiar cu scoruri exchangeable, garanția este marginală, nu condiționată de zilele de criză. După perioade agitate, VaR conformal split 5% pe S&P 500 este depășit în circa 7% dintre zile, iar depășirile se grupează.",
+                "incorrectExplanation": "Ipoteza care cade este exchangeability, iar acoperirea condiționată nu a fost niciodată garantată: conformal split controlează doar acoperirea medie."
             }
         },
         {

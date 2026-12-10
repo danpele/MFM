@@ -15,7 +15,7 @@ window.CH19_TEXT = {
  bv2: (xf, m, xm) => `Depășiri efective: FHS ${xf}, ${m} ${xm}.`,
  bv3: (v, dv, d, f, m, fm) => `VaR-ul FHS maxim: ${v}, pe ${dv}. Prognoza pentru ${d}: FHS ${f}, ${m} ${fm}.`,
  br: (d0, d1, n, l, lo, hi, inn) => `${d0} – ${d1}, T = ${n} ${de(n)}zile. Intervalul binomial de 95% dacă rata adevărată este ${l}: [${lo}; ${hi}]. În interval: ${inn}.`,
- br2: s => `Rata depășirilor și p-value-ul testului Kupiec: ${s}.`,
+ br2: s => `Rata depășirilor și p-value testului Kupiec: ${s}.`,
  br3: (a, s) => `Respinse la 5% (${a}): ${s}.`,
  adj: { none: 'fiecare test separat', holm: 'Holm, FWER', bh: 'Benjamini–Hochberg, FDR 5%' },
  kp: (n, pi, a, pw) => `T = ${n} ${de(n)}zile, rata reală ${pi}: testul Kupiec de ${a} respinge modelul cu probabilitatea ${pw}.`,

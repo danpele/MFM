@@ -326,7 +326,7 @@ def fig_holm_bh(m=50, seed=6):
     ax.axhline(0.05, color=Amber, lw=0.9, ls='-.', label='0.05')
     ax.set_yscale('log'); ax.set_ylim(max(p.min() / 3, 1e-9), 1.5)
     ax.set_xlabel('Rank $k$')
-    ax.set_ylabel('$p$-value (log)')
+    ax.set_ylabel('p-value (log)')
     ax.set_title(f'$m$ = {m}: raw {int((p <= 0.05).sum())}, Holm {n_holm}, BH {n_bh}', loc='left')
     bottom_legend(fig, ax, ncol=2)
     save_fig(fig, 'ch20_sem_primer_holm_bh')

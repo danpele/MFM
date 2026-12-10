@@ -23,14 +23,14 @@ window.MFM_DATA.quizzes['stylized'] = {
             },
             "ro": {
                 "title": "Interpretarea unei respingeri Jarque-Bera",
-                "text": "Estimarea Hill a tail index-ului pentru randamentele zilnice S&P 500 este aproximativ 3, iar statistica Jarque-Bera este aproximativ 45.800, cu p-value-ul chi-pătrat(2) sub 10^-10. Ce stabilește acest rezultat?",
+                "text": "Estimarea Hill a tail index-ului pentru randamentele zilnice S&P 500 este aproximativ 3, iar statistica Jarque-Bera este aproximativ 45.800, cu p-value chi-pătrat(2) sub 10^-10. Ce stabilește acest rezultat?",
                 "options": [
-                    "Nimic: p-value-ul este invalid, deoarece momentul de ordinul opt al randamentelor este infinit",
+                    "Nimic: p-value este invalid, deoarece momentul de ordinul opt al randamentelor este infinit",
                     "Că randamentele sînt corelate serial",
                     "Că ipoteza nulă comună „randamente i.i.d. din distribuția Normală” este respinsă; testul, singur, nu arată dacă este încălcată ipoteza despre distribuția marginală sau cea de independență",
                     "Că randamentele au varianță infinită"
                 ],
-                "correctExplanation": "Limita chi-pătrat(2) este derivată sub ipoteza nulă a randamentelor i.i.d. din distribuția Normală, în care toate momentele există, deci p-value-ul este valid pentru această ipoteză. Sub alternativa cu cozi groase, JB crește odată cu T: acesta este un efect al puterii testului. Dependența (GARCH) este un alt motiv de respingere; pentru a testa distribuția marginală a unei serii de timp folosiți teste studentizate HAC (Bai și Ng, 2005) și raportați măsuri bazate pe cuantile și tail index-ul.",
+                "correctExplanation": "Limita chi-pătrat(2) este derivată sub ipoteza nulă a randamentelor i.i.d. din distribuția Normală, în care toate momentele există, deci p-value este validă pentru această ipoteză. Sub alternativa cu cozi groase, JB crește odată cu T: acesta este un efect al puterii testului. Dependența (GARCH) este un alt motiv de respingere; pentru a testa distribuția marginală a unei serii de timp folosiți teste studentizate HAC (Bai și Ng, 2005) și raportați măsuri bazate pe cuantile și tail index-ul.",
                 "incorrectExplanation": "Calibrarea sub ipoteza nulă nu depinde de momentele alternativei; o respingere JB privește ipoteza nulă comună a randamentelor i.i.d. din distribuția Normală."
             }
         },
@@ -701,7 +701,7 @@ window.MFM_DATA.quizzes['stylized'] = {
                 "text": "Un asistent AI scrie: „Testul Ljung–Box pe randamentele zilnice la pătrat dă Q(10) = 714, p < 0,001: randamentele sînt autocorelate, deci indicele este predictibil.” Ce este greșit?",
                 "options": [
                     "Ljung–Box necesită cel puțin 50 de laguri pentru a fi valid",
-                    "Un p-value sub 0,001 înseamnă că ipoteza nulă este adevărată",
+                    "O p-value sub 0,001 înseamnă că ipoteza nulă este adevărată",
                     "Randamentele la pătrat nu pot fi folosite în niciun test, pentru că sînt mereu pozitive",
                     "Testul pe r² detectează volatility clustering; autocorelația randamentelor se testează pe r, cu versiunea robustă"
                 ],

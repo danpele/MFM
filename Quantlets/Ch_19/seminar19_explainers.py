@@ -347,7 +347,7 @@ def fig_holm_bh(m=20, seed=5):
     ax.set_yscale('log'); ax.set_ylim(1e-5, 1.5)
     ax.set_xticks([1, 5, 10, 15, 20])
     ax.set_xlabel('Rank $k$')
-    ax.set_ylabel('$p$-value (log)')
+    ax.set_ylabel('p-value (log)')
     ax.set_title(f'Rejections: Bonf. {n_bonf}, Holm {n_holm}, BH {n_bh}, raw {int((p <= 0.05).sum())}', loc='left')
     bottom_legend(fig, ax, ncol=3)
     save_fig(fig, 'ch19_sem_primer_holm_bh')

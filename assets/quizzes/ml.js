@@ -567,7 +567,7 @@ window.MFM_DATA.quizzes['ml'] = {
                 options: [
                     'Probabilitatea ca o strategie să piardă bani în anul următor',
                     'Ponderea tranzacțiilor cu pierdere',
-                    'P-value-ul raportului Sharpe al celei mai bune strategii',
+                    'P-value raportului Sharpe al celei mai bune strategii',
                     'Probabilitatea ca în afara eșantionului configurația cea mai bună in-sample să se claseze sub mediana tuturor configurațiilor'
                 ],
                 correctExplanation: 'CSCV împarte datele în numeroase combinații in-sample / out-of-sample și numără cît de des cîștigătorul in-sample are rezultate sub mediana out-of-sample.',

@@ -9858,5 +9858,37 @@
    "p_sim": 0.004995004995004995,
    "p_asy": 0.00011480098132044106
   }
+ },
+ "returns_charts": {
+  "four_assets": {
+   "sp500": {
+    "breaches": 57,
+    "available_days": 4959
+   },
+   "bet": {
+    "breaches": 48,
+    "available_days": 4937
+   },
+   "btc": {
+    "breaches": 14,
+    "available_days": 1724
+   },
+   "eurron": {
+    "breaches": 34,
+    "available_days": 4332
+   }
+  },
+  "sp500": {
+   "HS": 83,
+   "GARCH-t": 88
+  },
+  "covid": {
+   "min_return": -12.76521830653392,
+   "min_return_day": "2020-03-16",
+   "max_return": 8.96832425038081,
+   "max_return_day": "2020-03-24",
+   "T": 104
+  },
+  "conformal": {}
  }
 }

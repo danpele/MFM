@@ -494,7 +494,7 @@ def fig_tests(m=15, seed=12, W=8.0, df=5):
     ax.plot(k[~rej], p[~rej], 'o', color=MainBlue, ms=5, mfc='none', mew=1.2, label='Not rejected')
     ax.set_yscale('log'); ax.set_ylim(1e-4, 1.2)
     ax.set_xticks([1, 5, 10, 15])
-    ax.set_xlabel('Rank $k$ of the $p$-value')
+    ax.set_xlabel('Rank $k$ of the p-value')
     ax.set_ylabel('$p_{(k)}$ (log scale)')
     ax.set_title(f'Holm, $m$ = {m} tests', loc='left')
     ax = axes[1]

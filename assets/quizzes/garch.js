@@ -702,11 +702,11 @@ window.MFM_DATA.quizzes['garch'] = {
                 options: [
                     "Testul Ljung-Box nu se poate aplica reziduurilor standardizate",
                     "Q(10) = 8,1 este prea mare; cu 10 laguri trebuie să fie sub 1",
-                    "Un p-value de 0,62 înseamnă că ipoteza nulă nu este respinsă: nu există dovezi de efecte ARCH rămase",
-                    "Un p-value de 0,62 înseamnă că modelul explică 62% din dispersie"
+                    "O p-value de 0,62 înseamnă că ipoteza nulă nu este respinsă: nu există dovezi de efecte ARCH rămase",
+                    "O p-value de 0,62 înseamnă că modelul explică 62% din dispersie"
                 ],
-                correctExplanation: "Ipoteza nulă a testului este absența autocorelației în pătratele reziduurilor standardizate. Un p-value de 0,62 este mult peste 5%, deci ipoteza nulă nu este respinsă: testul nu găsește dovezi de volatility clustering rămas.",
-                incorrectExplanation: "Testul și statistica sînt corecte; p-value-ul este interpretat greșit: 0,62 este mult peste 5%, deci nu există dovezi de efecte ARCH rămase."
+                correctExplanation: "Ipoteza nulă a testului este absența autocorelației în pătratele reziduurilor standardizate. O p-value de 0,62 este mult peste 5%, deci ipoteza nulă nu este respinsă: testul nu găsește dovezi de volatility clustering rămas.",
+                incorrectExplanation: "Testul și statistica sînt corecte; p-value este interpretat greșit: 0,62 este mult peste 5%, deci nu există dovezi de efecte ARCH rămase."
             }
         }
     ]

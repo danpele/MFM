@@ -19,7 +19,7 @@ window.CH8_TEXT = {
  tfNA: m => `${m}: încă nu sînt 250 de zile cu prognoză`,
  tfSh: (m, r, y, mx) => `${m}: zona roșie ${r}, zona galbenă ${y}, maximul ${mx}`,
  tf2: (s, list) => `${s}, toată perioada, ponderea zilelor din fiecare zonă: ${list}.`,
- mf: (s, a, b, full) => `${s}, zilele de depășire a VaR 2,5% între ${a} și ${b}. Pentru fiecare model: numărul reziduurilor, media, statistica t și p-value-ul bootstrap (5 000 de replicări)${full ? '' : ', recalculat pe perioada aleasă'}:`,
+ mf: (s, a, b, full) => `${s}, zilele de depășire a VaR 2,5% între ${a} și ${b}. Pentru fiecare model: numărul reziduurilor, media, statistica t și p-value bootstrap (5 000 de replicări)${full ? '' : ', recalculat pe perioada aleasă'}:`,
  mf0: (s, d) => `${s}: evaluarea începe la ${d}; alegeți un an ulterior.`,
  mfRow: (m, n, mu, t, p) => `${m}: N = ${n}, media ${mu}, t = ${t}, p ${p}`,
  z2: (s, w) => `${s}, Z₂ pentru ES 2,5% pe ultimele ${w} zile. Pragurile −0,70 și −1,8 aproximează valorile critice de 5% și 0,01% pentru T = 250. Minimul, data lui și ponderea ferestrelor sub −0,70 și sub −1,8:`,

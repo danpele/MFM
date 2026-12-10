@@ -1004,6 +1004,115 @@ def fig_conformal_path():
                 covid_T=len(cc), covid_inf=int(np.isinf(cc['VaR_aci']).sum()), alpha_min=float(c['alpha_t'].min()))
 
 
+# =============================================================================
+# 10 Dec 2026 (user request): the four loss charts redrawn on returns, r_t = -L_t, with -VaR_t as the lower line;
+# a breach is r_t < -VaR_t (the same days as L_t > VaR_t)
+# =============================================================================
+def _ret_size(base):
+    if base in slide_fit.SIZES:
+        slide_fit.SIZES[base + '_returns'] = slide_fit.SIZES[base]
+
+
+def fig_four_assets_returns():
+    fig,axs=plt.subplots(2,2,figsize=(7.0,4.2),sharex=False)
+    out={}
+    for ax,name in zip(axs.flat,M.ASSETS):
+        df=fc(name)[0]['GARCH-EVT']
+        available=df['VaR1'].notna()
+        r=-df['L']
+        ax.plot(df.index,100*r,color=Orange,lw=.5,alpha=.7,label='Daily log return')
+        ax.plot(df.index,-100*df['VaR1'],color=IDAred,lw=.7,label='$-$VaR 1% (GARCH-EVT)')
+        br=(available & (df['L']>df['VaR1'])).fillna(False).astype(bool)
+        ax.scatter(df.index[br],100*r[br],s=4,color=MainBlue,zorder=3,label='Breach (available forecasts)')
+        missing=int((~available).sum())
+        if missing:
+            ax.text(.02,.96,f'{missing} days without a forecast',transform=ax.transAxes,ha='left',va='top',fontsize=7,
+                    bbox=dict(facecolor='white',edgecolor='none',alpha=.85))
+        ax.axhline(0,color='black',lw=.4)
+        ax.set_title(M.LABELS[name],fontsize=9)
+        ax.set_ylabel('Return (%)',fontsize=8);ax.tick_params(labelsize=7)
+        ax.xaxis.set_major_locator(mdates.YearLocator(4 if name!='btc' else 2))
+        ax.xaxis.set_major_formatter(mdates.DateFormatter('%Y'))
+        out[name]=dict(breaches=int(br.sum()),available_days=int(available.sum()))
+    handles,labels=axs[0,0].get_legend_handles_labels()
+    fig.legend(handles,labels,loc='lower center',ncol=3,frameon=False,fontsize=8)
+    fig.tight_layout(rect=(0,.08,1,1))
+    save_fig('ch8_four_assets_returns')
+    return out
+
+
+def fig_sp500_var_returns():
+    _ret_size('ch8_sp500_var')
+    F = fc('sp500')[0]
+    fig, ax = plt.subplots(figsize=(6.8, 3.2))
+    r = -F['HS']['L']
+    ax.plot(r.index, 100 * r, color=Orange, lw=0.5, alpha=0.6, label='Daily log return of the S&P 500')
+    for m in ('HS', 'GARCH-t'):
+        ax.plot(r.index, -100 * F[m]['VaR1'], color=MCOL[m], lw=0.8, label=f'$-$VaR 1%, {m}')
+    for m, mk in (('HS', 'o'), ('GARCH-t', 'x')):
+        h = hits('sp500', m).astype(bool)
+        ax.scatter(r.index[h], 100 * r[h] - (0.4 if m == 'GARCH-t' else 0), s=7, marker=mk, color=MCOL[m],
+                   zorder=3, label=f'Breach, {m}' + (' ($-$0.4 pp)' if m == 'GARCH-t' else ''))
+    ax.axhline(0, color='black', lw=0.4)
+    ax.set_ylabel('Return (%)')
+    ax.autoscale(enable=True, axis='y')
+    ax.margins(y=0.05)
+    legend_outside_bottom(ax, ncol=3, y=-0.12)
+    save_fig('ch8_sp500_var_returns')
+    return {m: int(hits('sp500', m).sum()) for m in ('HS', 'GARCH-t')}
+
+
+def fig_covid_zoom_returns():
+    _ret_size('ch8_covid_zoom')
+    F = fc('sp500')[0]
+    a, b = '2020-02-01', '2020-06-30'
+    fig, ax = plt.subplots(figsize=(6.8, 3.2))
+    r = -F['HS']['L'].loc[a:b]
+    ax.bar(r.index, 100 * r, color=Orange, alpha=0.5, width=1.0, label='Daily log return')
+    for m in M.MODELS:
+        v = F[m]['VaR1'].loc[a:b]
+        ax.plot(v.index, -100 * v, color=MCOL[m], lw=1.0, label=m)
+    ax.axhline(0, color='black', lw=0.4)
+    ax.set_ylabel('Return / $-$VaR 1% (%)')
+    legend_outside_bottom(ax, ncol=7, y=-0.12)
+    save_fig('ch8_covid_zoom_returns')
+    return dict(min_return=float(100 * r.min()), min_return_day=str(r.idxmin().date()),
+                max_return=float(100 * r.max()), max_return_day=str(r.idxmax().date()), T=len(r))
+
+
+def fig_conformal_path_returns():
+    _ret_size('ch8_conformal_path')
+    r = M.load_returns('sp500')
+    c = M.conformal_var(r, a=0.01).loc['2019-07-01':'2021-06-30']
+    g = fc('sp500')[0]['GARCH-t']['VaR1'].loc[c.index]
+    fig, axs = plt.subplots(2, 1, figsize=(6.8, 3.6), sharex=True, gridspec_kw=dict(height_ratios=[2.2, 1]))
+    ax = axs[0]
+    ax.bar(c.index, -100 * c['L'], color=Orange, alpha=0.5, width=1.0, label='Daily log return')
+    ax.plot(c.index, -100 * c['VaR_split'], color=MainBlue, lw=1.0, label='$-$Split conformal VaR 1%')
+    va = np.where(np.isinf(c['VaR_aci']), np.nan, c['VaR_aci'])
+    ax.plot(c.index, -100 * va, color=IDAred, lw=1.0, label='$-$ACI VaR 1% (gaps: infinite)')
+    if bool(np.isfinite(g).all()):
+        ax.plot(c.index, -100 * g, color=Forest, lw=.9, ls='--', label='$-$GARCH-t VaR 1%')
+    ax.axhline(0, color='black', lw=0.4)
+    ax.set_ylabel('Return (%)')
+    ax.autoscale(enable=True, axis="y")
+    ax.margins(y=0.05)
+    ax = axs[1]
+    ax.plot(c.index, 100 * c['alpha_t'], color=IDAred, lw=1.0, label=r'ACI level $\alpha_t$')
+    ax.axhline(1.0, color='black', ls='--', lw=0.8, label=r'Target $\alpha$ = 1%')
+    ax.set_ylabel(r'$\alpha_t$ (%)')
+    h1, l1 = axs[0].get_legend_handles_labels()
+    h2, l2 = axs[1].get_legend_handles_labels()
+    axs[1].legend(h1 + h2, l1 + l2, loc='upper center', bbox_to_anchor=(0.5, -0.3), ncol=3, frameon=False)
+    save_fig('ch8_conformal_path_returns')
+    return {}
+
+
+def returns_charts():
+    return dict(four_assets=fig_four_assets_returns(), sp500=fig_sp500_var_returns(), covid=fig_covid_zoom_returns(),
+                conformal=fig_conformal_path_returns())
+
+
 def fig_conformal_regimes(tab):
     fig, ax = plt.subplots(figsize=(6.8, 3.0))
     labels, x = [], 0
@@ -1715,6 +1824,12 @@ if __name__ == '__main__' and '--case' in sys.argv:
     with open(os.path.join(HERE, 'ch8_results.json'), 'w') as f:
         json.dump(to_py(R), f, indent=1, default=str)
     print('case study done')
+elif __name__ == '__main__' and '--returns' in sys.argv:
+    R = json.load(open(os.path.join(HERE, 'ch8_results.json')))
+    R['returns_charts'] = returns_charts()
+    with open(os.path.join(HERE, 'ch8_results.json'), 'w') as f:
+        json.dump(to_py(R), f, indent=1, default=str)
+    print('returns charts done')
 elif __name__ == '__main__' and '--extras' in sys.argv:
     # only the inference blocks, added to the existing results
     R = json.load(open(os.path.join(HERE, 'ch8_results.json')))
@@ -1727,6 +1842,7 @@ elif __name__ == '__main__':
     R['assets'] = fig_four_assets()
     R['sp500_var'] = fig_sp500_var()
     R['covid'] = fig_covid_zoom()
+    R['returns_charts'] = returns_charts()
     tab = breach_table()
     tab975 = breach_table('VaR2.5', 0.025)
     R['var99'] = tab

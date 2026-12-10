@@ -33,7 +33,7 @@ window.CH17_TEXT = {
  ms3: (p, d, s) => `Estimările modelului: p₂₂ = ${p}, durata ${d} săptămîni, σ₂ = ${s}%.`,
  lrName: { btc_1v2: 'Bitcoin, un regim față de două', ndx_1v2: 'Nasdaq 100, un regim față de două', btc_2v3: 'Bitcoin, două regimuri față de trei' },
  lr: (n, l, b, q, m, p, c, df) => `${n}: LR = ${l}; cu primele ${b}${de(b)} replici, valoarea critică de 95% este ${q}, cea mai mare replică ${m}, p = ${p} (χ²${df === 4 ? '₄' : '₆'} naiv: ${c}).`,
- lr2: (b, p) => `Cu B = ${b}${de(b)} replici, cel mai mic p-value posibil este 1/(B + 1) = ${p}.`,
+ lr2: (b, p) => `Cu B = ${b}${de(b)} replici, cea mai mică p-value posibilă este 1/(B + 1) = ${p}.`,
  aiName: { csco: 'Cisco', nvda: 'NVIDIA', ndx95: 'Nasdaq 100 (anii 1990)', ndx23: 'Nasdaq 100 (era AI)' },
  ai: (n, s, m, d, x, k, xk, past) => `${n}, semnal în ${s}: ${past ? `datele se opresc după ${m}${de(m)} luni (${d}), la` : `după ${m}${de(m)} luni (${d}),`} ${x} ori nivelul de la semnal; maximul pînă atunci, ${xk} ori, după ${k}${de(k)} luni.`,
  dz: (d, p, v, dv, pv, dp, pp, q, raw) => `Pînă în ${d}: vîrful volumului ${pv} în ${dv}, vîrful prețurilor ${pp} în ${dp}${q > 0 ? `; acalmie de ${q} luni` : ''}. În ${d}: prețuri ${p}, volum ${v}${raw ? ' (neajustat)' : ''}.`,
