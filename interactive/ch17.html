@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261016e">
-<link rel="stylesheet" href="interactive.css?v=20261106c">
+<link rel="stylesheet" href="interactive.css?v=20261210a">
 <script>window.MFM_LANG = 'en';</script>
-<link rel="preload" as="script" href="ch17.js?v=20261106c">
+<link rel="preload" as="script" href="ch17.js?v=20261210a">
 <script>
 (function (early, page, rest) {
   'use strict';
@@ -34,7 +34,7 @@
   early.forEach(src => add(src, 0, r => { ok = ok && r; left--; go(); }, false));
   if (!parsed) document.addEventListener('DOMContentLoaded', () => { parsed = true; go(); });
   go();
-})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch17_data.js?v=20261106c", "ch17_text_en.js?v=20261106c", "common.js?v=20261109m"], "ch17.js?v=20261106c", []);
+})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch17_data.js?v=20261210a", "ch17_text_en.js?v=20261210a", "common.js?v=20261109m"], "ch17.js?v=20261210a", []);
 </script>
 </head>
 <body>
@@ -58,8 +58,8 @@
 <section class="blk" id="rational-bubble">
   <h3>A Simulated Rational Bubble</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=12" target="_blank" rel="noopener"><img src="slides/ch17_rational_bubble_en.jpg" alt="Slide 11: A Simulated Rational Bubble" loading="lazy"></a>
-      <figcaption>Slide 11</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=11" target="_blank" rel="noopener"><img src="slides/ch17_rational_bubble_en.jpg" alt="Slide 10: A Simulated Rational Bubble" loading="lazy"></a>
+      <figcaption>Slide 10</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="rb-pi">Survival probability π: <b id="rb-pi-v"></b></label><input type="range" id="rb-pi" min="0.9" max="0.995" step="0.005" value="0.97"></div><div class="ctl"><label for="rb-b">Restart value δ: <b id="rb-b-v"></b></label><input type="range" id="rb-b" min="1" max="20" step="1" value="5"></div><button class="btn play" id="rb-play" type="button"></button></div><div class="charts "><div class="chart" id="rb-chart"></div></div><ul class="out" id="rb-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> For an Evans bubble much larger than its restart value δ, with r = 1%, how does the mean growth rate conditional on survival change when ▶ raises π from 0.97 to 0.995?</div>
@@ -68,8 +68,8 @@
 <section class="blk" id="episodes">
   <h3>Run-Ups and Crashes Aligned at the Peak</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=16" target="_blank" rel="noopener"><img src="slides/ch17_episodes_en.jpg" alt="Slide 15: Run-Ups and Crashes Aligned at the Peak" loading="lazy"></a>
-      <figcaption>Slide 15</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=15" target="_blank" rel="noopener"><img src="slides/ch17_episodes_en.jpg" alt="Slide 14: Run-Ups and Crashes Aligned at the Peak" loading="lazy"></a>
+      <figcaption>Slide 14</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ep-sel">Highlighted episode</label><select id="ep-sel"><option value="all" selected>All</option><option value="0">Nasdaq 100, 2000</option><option value="1">Cisco, 2000</option><option value="2">BET, 2007</option><option value="3">Bitcoin, 2017</option><option value="4">Ethereum, 2018</option><option value="5">Bitcoin, 2021</option><option value="6">Dogecoin, 2021</option><option value="7">GameStop, 2021</option><option value="8">Tesla, 2021</option></select></div><div class="ctl"><label for="ep-h">Horizon after the peak (years): <b id="ep-h-v"></b></label><input type="range" id="ep-h" min="0.25" max="2" step="0.25" value="2"></div><button class="btn play" id="ep-play" type="button"></button></div><div class="charts "><div class="chart" id="ep-chart"></div></div><ul class="out" id="ep-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> All nine selected episodes were followed by crashes. Can we use the proportion 9/9 to estimate the probability of a crash after a rapid run-up?</div>
@@ -78,8 +78,8 @@
 <section class="blk" id="bubbles-for-fama">
   <h3>What Do Sharp Run-Ups Predict?</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=19" target="_blank" rel="noopener"><img src="slides/ch17_gsy_en.jpg" alt="Slide 18: What Do Sharp Run-Ups Predict?" loading="lazy"></a>
-      <figcaption>Slide 18</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=18" target="_blank" rel="noopener"><img src="slides/ch17_gsy_en.jpg" alt="Slide 17: What Do Sharp Run-Ups Predict?" loading="lazy"></a>
+      <figcaption>Slide 17</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="gs-c">Crash: fall from a previous peak: <b id="gs-c-v"></b></label><input type="range" id="gs-c" min="0" max="8" step="1" value="4"></div><button class="btn play" id="gs-play" type="button"></button></div><div class="charts "><div class="chart" id="gs-chart"></div></div><ul class="out" id="gs-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Among the 53 episodes selected by the Greenwood, Shleifer and You rule, a crash of at least 40% follows in 45% of the cases. The mean return over the next two years is +2%, with a 95% CI of [−13%, 20%]. Which conclusion about the mean return do the data support?</div>
@@ -98,8 +98,8 @@
 <section class="blk" id="null">
   <h3>Null Distributions and Critical Values</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=27" target="_blank" rel="noopener"><img src="slides/ch17_null_en.jpg" alt="Slide 26: Null Distributions and Critical Values" loading="lazy"></a>
-      <figcaption>Slide 26</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=25" target="_blank" rel="noopener"><img src="slides/ch17_null_en.jpg" alt="Slide 24: Null Distributions and Critical Values" loading="lazy"></a>
+      <figcaption>Slide 24</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="nu-k">Minimum window w₀ (months): <b id="nu-k-v"></b></label><input type="range" id="nu-k" min="0" max="6" step="1" value="2"></div><button class="btn play" id="nu-play" type="button"></button></div><div class="charts "><div class="chart" id="nu-chart"></div></div><ul class="out" id="nu-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> With a minimum window w₀ = 42 months, the 95% critical value of GSADF is 2.19, against −0.06 for a single ADF. ▶ raises w₀ to 132 months. What happens to the GSADF critical value?</div>
@@ -108,8 +108,8 @@
 <section class="blk" id="sp-pd">
   <h3>S&P Composite (Shiller) Price-Dividend Ratio, 1871–2026</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=31" target="_blank" rel="noopener"><img src="slides/ch17_sp_pd_en.jpg" alt="Slide 30: S&P Composite (Shiller) Price-Dividend Ratio, 1871–2026" loading="lazy"></a>
-      <figcaption>Slide 30</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=32" target="_blank" rel="noopener"><img src="slides/ch17_sp_pd_en.jpg" alt="Slide 31: S&P Composite (Shiller) Price-Dividend Ratio, 1871–2026" loading="lazy"></a>
+      <figcaption>Slide 31</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="pd-t">Date: <b id="pd-t-v"></b></label><input type="range" id="pd-t" min="0" max="1864" step="1" value="1864"></div><div class="ctl"><label for="pd-L">Minimum duration L (months): <b id="pd-L-v"></b></label><input type="range" id="pd-L" min="1" max="24" step="1" value="8"></div><button class="btn play" id="pd-play" type="button"></button></div><div class="charts "><div class="chart" id="pd-chart"></div></div><ul class="out" id="pd-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> In May 2026, the S&amp;P Composite price-dividend ratio is at its sample maximum, 91.2, but BSADF does not exceed its critical value. What does this comparison establish?</div>
@@ -118,8 +118,8 @@
 <section class="blk" id="bitcoin">
   <h3>Bitcoin: Explosive Episodes</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=35" target="_blank" rel="noopener"><img src="slides/ch17_btc_en.jpg" alt="Slide 34: Bitcoin: Explosive Episodes" loading="lazy"></a>
-      <figcaption>Slide 34</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=36" target="_blank" rel="noopener"><img src="slides/ch17_btc_en.jpg" alt="Slide 35: Bitcoin: Explosive Episodes" loading="lazy"></a>
+      <figcaption>Slide 35</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="bt-cv">95% critical value</label><select id="bt-cv"><option value="mc" selected>Monte Carlo</option><option value="wild">Wild bootstrap</option></select></div><div class="ctl"><label for="bt-t">Date: <b id="bt-t-v"></b></label><input type="range" id="bt-t" min="0" max="625" step="1" value="625"></div><div class="ctl"><label for="bt-L">Minimum duration L (weeks): <b id="bt-L-v"></b></label><input type="range" id="bt-L" min="1" max="20" step="1" value="7"></div><button class="btn play" id="bt-play" type="button"></button></div><div class="charts "><div class="chart" id="bt-chart"></div></div><ul class="out" id="bt-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Bitcoin: we keep the Monte Carlo critical values and reduce only the minimum duration from L = 7 to L = 3 weeks. Which March–April 2024 episode is retained?</div>
@@ -148,8 +148,8 @@
 <section class="blk" id="critical-time">
   <h3>How Stable Is the Critical Time?</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=46" target="_blank" rel="noopener"><img src="slides/ch17_tc_instability_en.jpg" alt="Slide 45: How Stable Is the Critical Time?" loading="lazy"></a>
-      <figcaption>Slide 45</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=47" target="_blank" rel="noopener"><img src="slides/ch17_tc_instability_en.jpg" alt="Slide 46: How Stable Is the Critical Time?" loading="lazy"></a>
+      <figcaption>Slide 46</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="tc-s">Start of the window t₁</label><select id="tc-s"><option value="0">6 months earlier (1 Jul 2016; 8 Apr 1998)</option><option value="1" selected>As on the slide (1 Jan 2017; 8 Oct 1998)</option><option value="2">3 months later (1 Apr 2017; 8 Jan 1999)</option></select></div><div class="ctl"><label for="tc-k">Fits shown (every 7 days): <b id="tc-k-v"></b></label><input type="range" id="tc-k" min="1" max="44" step="1" value="44"></div><button class="btn play" id="tc-play" type="button"></button></div><div class="charts "><div class="chart" id="tc-chart"></div></div><ul class="out" id="tc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> Four of the 20 LPPLS fits on Bitcoin before the peak put t<sub>c</sub> within 30 days of the peak. What does the 20% proportion represent?</div>
@@ -158,8 +158,8 @@
 <section class="blk" id="confidence">
   <h3>Bitcoin: LPPLS Confidence Indicator</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=49" target="_blank" rel="noopener"><img src="slides/ch17_lppls_ci_price_en.jpg" alt="Slide 48: Bitcoin: LPPLS Confidence Indicator" loading="lazy"></a>
-      <figcaption>Slide 48</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=50" target="_blank" rel="noopener"><img src="slides/ch17_lppls_ci_price_en.jpg" alt="Slide 49: Bitcoin: LPPLS Confidence Indicator" loading="lazy"></a>
+      <figcaption>Slide 49</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ci-f">Fall that defines a crash (%): <b id="ci-f-v"></b></label><input type="range" id="ci-f" min="10" max="50" step="5" value="20"></div><div class="ctl"><label for="ci-h">Horizon (days)</label><select id="ci-h"><option value="30">30</option><option value="60">60</option><option value="90" selected>90</option><option value="180">180</option></select></div><button class="btn play" id="ci-play" type="button"></button></div><div class="charts "><div class="chart" id="ci-chart"></div></div><ul class="out" id="ci-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> After an LPPLS signal (positive indicator), is a 20% fall within 90 days more frequent than without one?</div>
@@ -168,8 +168,8 @@
 <section class="blk" id="filters">
   <h3>LPPLS: Qualification Filters</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=50" target="_blank" rel="noopener"><img src="slides/ch17_lppls_ci_filters_en.jpg" alt="Slide 49: LPPLS: Qualification Filters" loading="lazy"></a>
-      <figcaption>Slide 49</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=95" target="_blank" rel="noopener"><img src="slides/ch17_lppls_ci_filters_en.jpg" alt="Slide 94: LPPLS: Qualification Filters" loading="lazy"></a>
+      <figcaption>Slide 94</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="fl-y">Year of the date t₂: <b id="fl-y-v"></b></label><input type="range" id="fl-y" min="0" max="30" step="1" value="0"></div><button class="btn play" id="fl-play" type="button"></button></div><div class="charts "><div class="chart" id="fl-chart"></div></div><ul class="out" id="fl-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> For Bitcoin, 10.2% of the windows pass the relative-error filter on its own, while 0.4% pass all the conditions up to and including the Lomb test. What percentage of all windows does the Lomb test reject on its own?</div>
@@ -206,20 +206,20 @@
   <details><summary>Answer</summary><p>23.8% = 2.6/2.1 − 1. The difference of 50 percentage points compares the cumulative returns, 160% and 110%; 45.5% = 160/110 − 1 relates the returns to each other, not the levels. The first signal is in Jun 1995 and May 2023 respectively. In the 1990s the peak came after 57 months, at 8.2 times the level at the signal. NVIDIA stands at 9.6 times after 43 months; Cisco peaked after 16 months, at 4.1 times.</p></details>
 </section><h2 class="sec" id="s-case">Case Studies: Housing Speculators and Predictable Crises</h2>
 <section class="blk" id="housing">
-  <h3>Case Study (3/5): Prices and Volume, 2000–2011</h3>
+  <h3>Case Study (2/5): Prices and Volume, 2000–2011</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=66" target="_blank" rel="noopener"><img src="slides/ch17_dnz_cycle_en.jpg" alt="Slide 65: Case Study (3/5): Prices and Volume, 2000–2011" loading="lazy"></a>
-      <figcaption>Slide 65</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=65" target="_blank" rel="noopener"><img src="slides/ch17_dnz_cycle_en.jpg" alt="Slide 64: Case Study (2/5): Prices and Volume, 2000–2011" loading="lazy"></a>
+      <figcaption>Slide 64</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="dz-v">Volume</label><select id="dz-v"><option value="adj" selected>Calendar-month adjusted</option><option value="raw">Not adjusted</option></select></div><div class="ctl"><label for="dz-t">Up to month: <b id="dz-t-v"></b></label><input type="range" id="dz-t" min="0" max="143" step="1" value="143"></div><button class="btn play" id="dz-play" type="button"></button></div><div class="charts "><div class="chart" id="dz-chart"></div></div><ul class="out" id="dz-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> In the US housing boom, the peak of adjusted volume precedes the price peak by 12 months in retrospect. Is this result sufficient to validate a real-time warning rule?</div>
   <details><summary>Answer</summary><p>No. The date of the maximum over the whole interval is identified in retrospect; an alarm must be computable at the decision date and then evaluated out of sample. Seasonal adjustment does not solve this problem. New-home sales, adjusted for the calendar month, peak at 157 in Jul 2005, while prices rise to 176 in Jul 2006, with sales already down to 110. With unadjusted sales the lead is 16 months.</p></details>
 </section>
 <section class="blk" id="crises">
-  <h3>Second Case Study (2/4): Crisis Probability After the R-Zone</h3>
+  <h3>Second Case Study (3/4): Crisis Probability After the R-Zone</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=70" target="_blank" rel="noopener"><img src="slides/ch17_ghss_rzone_en.jpg" alt="Slide 69: Second Case Study (2/4): Crisis Probability After the R-Zone" loading="lazy"></a>
-      <figcaption>Slide 69</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../EN/Courses/chapter17_bubbles_crashes.pdf#page=71" target="_blank" rel="noopener"><img src="slides/ch17_ghss_rzone_en.jpg" alt="Slide 70: Second Case Study (3/4): Crisis Probability After the R-Zone" loading="lazy"></a>
+      <figcaption>Slide 70</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="gh-q">Credit threshold of the R-zone (panel percentile): <b id="gh-q-v"></b></label><input type="range" id="gh-q" min="50" max="95" step="5" value="80"></div><button class="btn play" id="gh-play" type="button"></button></div><div class="charts "><div class="chart" id="gh-chart"></div></div><ul class="out" id="gh-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Question for the room</span> For households, we compare the 50th and 95th percentiles of credit growth, with the house-price threshold held fixed. What trade-off appears in this sample for crises within the next three years?</div>
