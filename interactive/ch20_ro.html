@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=20261016e">
-<link rel="stylesheet" href="interactive.css?v=20261106c">
+<link rel="stylesheet" href="interactive.css?v=20261210a">
 <script>window.MFM_LANG = 'ro';</script>
-<link rel="preload" as="script" href="ch20.js?v=20261106c">
+<link rel="preload" as="script" href="ch20.js?v=20261210a">
 <script>
 (function (early, page, rest) {
   'use strict';
@@ -34,7 +34,7 @@
   early.forEach(src => add(src, 0, r => { ok = ok && r; left--; go(); }, false));
   if (!parsed) document.addEventListener('DOMContentLoaded', () => { parsed = true; go(); });
   go();
-})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch20_data.js?v=20261106c", "ch20_text_ro.js?v=20261106c", "common.js?v=20261109m"], "ch20.js?v=20261106c", []);
+})(["https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js", "ch20_data.js?v=20261210a", "ch20_text_ro.js?v=20261210a", "common.js?v=20261109m"], "ch20.js?v=20261210a", []);
 </script>
 </head>
 <body>
@@ -58,8 +58,8 @@
 <section class="blk" id="volare">
   <h3>Volatilitatea realizată în clasele de active</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=13" target="_blank" rel="noopener"><img src="slides/ch20_volare_rv_ro.jpg" alt="Slide-ul 12: Volatilitatea realizată în clasele de active" loading="lazy"></a>
-      <figcaption>Slide-ul 12</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=14" target="_blank" rel="noopener"><img src="slides/ch20_volare_rv_ro.jpg" alt="Slide-ul 13: Volatilitatea realizată în clasele de active" loading="lazy"></a>
+      <figcaption>Slide-ul 13</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="vr-k">Media mobilă: <b id="vr-k-v"></b></label><input type="range" id="vr-k" min="1" max="13" step="1" value="1"></div><div class="ctl"><label for="vr-s">Scala</label><select id="vr-s"><option value="log" selected>logaritmică</option><option value="lin">liniară</option></select></div><button class="btn play" id="vr-play" type="button"></button></div><div class="charts three"><div class="chart" id="vr-stocks"></div><div class="chart" id="vr-futures"></div><div class="chart" id="vr-forex"></div></div><ul class="out" id="vr-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Păstrăm aceeași scală. Cînd ▶ mărește fereastra mediei mobile a volatilității anualizate de la 5 la 65 de zile, ce se întîmplă cu maximul petrolului (CL) din prima jumătate a lui 2020?</div>
@@ -68,8 +68,8 @@
 <section class="blk" id="qlike">
   <h3>QLIKE relativ la HAR, activ cu activ</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=42" target="_blank" rel="noopener"><img src="slides/ch20_qlike_ratio_ro.jpg" alt="Slide-ul 41: QLIKE relativ la HAR, activ cu activ" loading="lazy"></a>
-      <figcaption>Slide-ul 41</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=45" target="_blank" rel="noopener"><img src="slides/ch20_qlike_ratio_ro.jpg" alt="Slide-ul 44: QLIKE relativ la HAR, activ cu activ" loading="lazy"></a>
+      <figcaption>Slide-ul 44</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="qr-b">Reperul</label><select id="qr-b"><option value="HAR" selected>HAR</option><option value="logHAR">log-HAR</option></select></div><div class="ctl"><label for="qr-g">Activele</label><select id="qr-g"><option value="all" selected>Toate cele 50 de active</option><option value="stocks">Acțiuni americane (40)</option><option value="futures">Futures (5)</option><option value="forex">FX (5)</option></select></div><div class="ctl"><label for="qr-k">Active excluse, cu cele mai mari rapoarte: <b id="qr-k-v"></b></label><input type="range" id="qr-k" min="0" max="10" step="1" value="0"></div><button class="btn play" id="qr-play" type="button"></button></div><div class="charts three"><div class="chart" id="qr-1"></div><div class="chart" id="qr-5"></div><div class="chart" id="qr-22"></div></div><ul class="out" id="qr-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> La h = 1, pentru toate cele 50 de active, media rapoartelor QLIKE ale Sig-L față de HAR este 0,886. Schimbăm reperul din HAR în log-HAR. Unde se va afla media rapoartelor Sig-L?</div>
@@ -78,8 +78,8 @@
 <section class="blk" id="mcs">
   <h3>Mulțimi de încredere pentru modele</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=47" target="_blank" rel="noopener"><img src="slides/ch20_mcs_ro.jpg" alt="Slide-ul 46: Mulțimi de încredere pentru modele" loading="lazy"></a>
-      <figcaption>Slide-ul 46</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=51" target="_blank" rel="noopener"><img src="slides/ch20_mcs_ro.jpg" alt="Slide-ul 50: Mulțimi de încredere pentru modele" loading="lazy"></a>
+      <figcaption>Slide-ul 50</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="mc-l">Pierderea</label><select id="mc-l"><option value="ql" selected>QLIKE</option><option value="se">MSE</option></select></div><div class="ctl"><label for="mc-g">Activele</label><select id="mc-g"><option value="all" selected>Toate cele 50 de active</option><option value="stocks">Acțiuni americane (40)</option><option value="futures">Futures (5)</option><option value="forex">FX (5)</option></select></div><div class="ctl"><label for="mc-a">Nivelul MCS: <b id="mc-a-v"></b></label><input type="range" id="mc-a" min="75" max="99" step="1" value="90"></div><button class="btn play" id="mc-play" type="button"></button></div><div class="charts "><div class="chart" id="mc-chart"></div></div><ul class="out" id="mc-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Păstrăm QLIKE și toate cele 50 de active. Cînd ▶ ridică nivelul de încredere al MCS de la 90% la 99%, ce se întîmplă cu proporția activelor pentru care Sig-LK rămîne în mulțime?</div>
@@ -88,8 +88,8 @@
 <section class="blk" id="covid">
   <h3>În crahul din pandemia COVID-19: JPM, ziua următoare</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=51" target="_blank" rel="noopener"><img src="slides/ch20_covid_forecasts_ro.jpg" alt="Slide-ul 50: În crahul din pandemia COVID-19: JPM, ziua următoare" loading="lazy"></a>
-      <figcaption>Slide-ul 50</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=56" target="_blank" rel="noopener"><img src="slides/ch20_covid_forecasts_ro.jpg" alt="Slide-ul 55: În crahul din pandemia COVID-19: JPM, ziua următoare" loading="lazy"></a>
+      <figcaption>Slide-ul 55</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="cv-h">Orizontul</label><select id="cv-h"><option value="1" selected>h = 1</option><option value="5">h = 5</option><option value="22">h = 22</option></select></div><div class="ctl"><label for="cv-t">Pînă la: <b id="cv-t-v"></b></label><input type="range" id="cv-t" min="0" max="999" step="1" value="999"></div><button class="btn play" id="cv-play" type="button"></button></div><div class="charts "><div class="chart" id="cv-chart"></div></div><ul class="out" id="cv-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> La h = 1, care dintre cele trei prognoze afișate surprinde amplitudinea saltului țintei pentru originea din 11 martie 2020 a volatilității JPM?</div>
@@ -98,8 +98,8 @@
 <section class="blk" id="subperiods">
   <h3>Perioade de stres față de perioade normale (H4)</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=53" target="_blank" rel="noopener"><img src="slides/ch20_subperiod_ro.jpg" alt="Slide-ul 52: Perioade de stres față de perioade normale (H4)" loading="lazy"></a>
-      <figcaption>Slide-ul 52</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=58" target="_blank" rel="noopener"><img src="slides/ch20_subperiod_ro.jpg" alt="Slide-ul 57: Perioade de stres față de perioade normale (H4)" loading="lazy"></a>
+      <figcaption>Slide-ul 57</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="sp-g">Activele: <b id="sp-g-v"></b></label><input type="range" id="sp-g" min="0" max="3" step="1" value="0"></div><div class="ctl"><label for="sp-st">Agregarea pe active</label><select id="sp-st"><option value="mean" selected>media</option><option value="median">mediana</option></select></div><button class="btn play" id="sp-play" type="button"></button></div><div class="charts "><div class="chart" id="sp-chart"></div></div><ul class="out" id="sp-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> La h = 1, în crahul COVID-19, media rapoartelor QLIKE Sig-LK/HAR este 0,73. Este suficient pentru a atribui procedurii cu semnături un cîștig față de log-HAR?</div>
@@ -108,8 +108,8 @@
 <section class="blk" id="weights">
   <h3>Ponderile nucleului la originea din 16 martie 2020</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=55" target="_blank" rel="noopener"><img src="slides/ch20_weights_2020_ro.jpg" alt="Slide-ul 54: Ponderile nucleului la originea din 16 martie 2020" loading="lazy"></a>
-      <figcaption>Slide-ul 54</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=60" target="_blank" rel="noopener"><img src="slides/ch20_weights_2020_ro.jpg" alt="Slide-ul 59: Ponderile nucleului la originea din 16 martie 2020" loading="lazy"></a>
+      <figcaption>Slide-ul 59</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="kw-N">Adîncimea de trunchiere N: <b id="kw-N-v"></b></label><input type="range" id="kw-N" min="1" max="3" step="1" value="3"></div><div class="ctl"><label for="kw-c">Temperatura c, γ = c / mediana distanțelor: <b id="kw-c-v"></b></label><input type="range" id="kw-c" min="0" max="10" step="1" value="2"></div><button class="btn play" id="kw-play" type="button"></button><div style="flex-basis:100%;height:0"></div><div class="ctl"><label for="kw-k">Puncte desenate din fereastra originii: <b id="kw-k-v"></b></label><input type="range" id="kw-k" min="2" max="22" step="1" value="22"></div><button class="btn play" id="kw-play2" type="button"></button></div><div class="charts "><div class="chart" id="kw-chart"></div></div><div class="charts "><div class="chart" id="kw-path"></div></div><ul class="out" id="kw-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> La originea din 16 martie 2020, cu N = 3, ▶ crește c de la 0,5 la 8. Ce se întîmplă cu mărimea efectivă medie a eșantionului pe cele 40 de acțiuni?</div>
@@ -118,8 +118,8 @@
 <section class="blk" id="ablation">
   <h3>Ablația 2 × 2</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=57" target="_blank" rel="noopener"><img src="slides/ch20_ablation_ro.jpg" alt="Slide-ul 56: Ablația 2 × 2" loading="lazy"></a>
-      <figcaption>Slide-ul 56</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=43" target="_blank" rel="noopener"><img src="slides/ch20_ablation_ro.jpg" alt="Slide-ul 42: Ablația 2 × 2" loading="lazy"></a>
+      <figcaption>Slide-ul 42</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ab-g">Activele</label><select id="ab-g"><option value="all" selected>Toate cele 50 de active</option><option value="stocks">Acțiuni americane (40)</option><option value="futures">Futures (5)</option><option value="forex">FX (5)</option></select></div><div class="ctl"><label for="ab-x">Activ exclus: <b id="ab-x-v"></b></label><input type="range" id="ab-x" min="0" max="50" step="1" value="0"></div><button class="btn play" id="ab-play" type="button"></button><div class="ctl"><label for="ab-h">Orizontul</label><select id="ab-h"><option value="1" selected>h = 1</option><option value="5">h = 5</option><option value="22">h = 22</option></select></div></div><div class="charts "><div class="chart" id="ab-chart"></div><div class="chart" id="ab-assets"></div></div><ul class="out" id="ab-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> La h = 1, media rapoartelor QLIKE Sig-LK/log-HAR pe cele 50 de active este 1,045, iar cel mai mare raport este al petrolului (CL). Dacă excludem CL, coboară media sub 1?</div>
@@ -128,8 +128,8 @@
 <section class="blk" id="leadlag">
   <h3>SPY și Bitcoin la 5 minute: cine se mișcă primul?</h3>
   <div class="pair">
-    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=64" target="_blank" rel="noopener"><img src="slides/ch20_leadlag_ro.jpg" alt="Slide-ul 63: SPY și Bitcoin la 5 minute: cine se mișcă primul?" loading="lazy"></a>
-      <figcaption>Slide-ul 63</figcaption></figure>
+    <figure class="slide"><a href="../pdfjs/web/viewer.html?file=../../RO/Cursuri/capitol20_signaturi_volatilitate_realizata.pdf#page=68" target="_blank" rel="noopener"><img src="slides/ch20_leadlag_ro.jpg" alt="Slide-ul 67: SPY și Bitcoin la 5 minute: cine se mișcă primul?" loading="lazy"></a>
+      <figcaption>Slide-ul 67</figcaption></figure>
     <div class="live"><div class="ctls"><div class="ctl"><label for="ll-p">Perioada</label><select id="ll-p"><option value="all" selected>toate zilele</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select></div><div class="ctl"><label for="ll-m">Fereastra ariei Lévy: <b id="ll-m-v"></b></label><input type="range" id="ll-m" min="0" max="7" step="1" value="0"></div><button class="btn play" id="ll-play" type="button"></button></div><div class="charts "><div class="chart" id="ll-ccf"></div><div class="chart" id="ll-t"></div></div><ul class="out" id="ll-out"></ul></div>
   </div>
   <div class="ask"><span class="ask-tag">Întrebare pentru sală</span> Pe toate cele 489 de zile, care este cea mai lungă fereastră testată pentru care aria Lévy medie dintre SPY și Bitcoin este pozitivă și semnificativă la 5% după corecția Holm pentru cele 20 de teste?</div>
